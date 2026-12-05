@@ -352,6 +352,166 @@ D.anastasi = () => {
   return {html: svg(480, 260, 'A dispersão da coleção Anastasi', o), leg: 'Os papiros comprados por Giovanni Anastasi em Tebas foram repartidos entre museus europeus.'};
 };
 
+/* ───── Diagramas para os artigos da expansão. Um diagrama de artigo que ainda não existe simplesmente não aparece. ───── */
+
+/* Árvore das sefirot em coordenadas de grade (coluna 0 = esquerda, 2 = direita), como em index.html */
+const SEF = [['Keter', 1, 0], ['Chokhmah', 2, .6], ['Binah', 0, .6], ['Chesed', 2, 1.6], ['Gevurah', 0, 1.6], ['Tiferet', 1, 2.1], ['Netzach', 2, 3.1], ['Hod', 0, 3.1], ['Yesod', 1, 3.6], ['Malkhut', 1, 4.6]];
+const CAM = [[0, 1], [0, 2], [0, 5], [1, 2], [1, 5], [1, 3], [2, 5], [2, 4], [3, 4], [3, 5], [3, 6], [4, 5], [4, 7], [5, 6], [5, 8], [5, 7], [6, 7], [6, 8], [6, 9], [7, 8], [7, 9], [8, 9]];
+const arvore = (X0, Y0, dx, dy, cor, r = 17) => {
+  const P = SEF.map(([, c, l]) => [X0 + c * dx, Y0 + l * dy]);
+  return {P, svg: CAM.map(([a, b]) => `<line x1="${f(P[a][0])}" y1="${f(P[a][1])}" x2="${f(P[b][0])}" y2="${f(P[b][1])}" stroke="var(--rule)" stroke-width="3"/>`).join('') + P.map(([x, y], k) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${cor ? cor(k) : 'var(--bg)'}" stroke="var(--ink)" stroke-width="1.4"/>`).join('')};
+};
+
+D.hierarquiaCeleste = () => {
+  const H = [['Primeira hierarquia', 'a mais próxima de Deus', [['Serafins', 'seraphim'], ['Querubins', 'cherubim'], ['Tronos', 'thronoi']]],
+    ['Segunda hierarquia', '', [['Dominações', 'kyriotētes'], ['Virtudes', 'dynameis'], ['Potestades', 'exousiai']]],
+    ['Terceira hierarquia', 'a mais próxima dos homens', [['Principados', 'archai'], ['Arcanjos', 'archangeloi'], ['Anjos', 'angeloi']]]];
+  let o = arrowDef;
+  H.forEach(([n, s, L], k) => {
+    const y = 20 + k * 118, op = (.32 - k * .09).toFixed(2);
+    o += `<rect x="40" y="${y}" width="420" height="104" rx="12" fill="var(--gold)" fill-opacity="${op}" stroke="var(--gold)"/>${T(56, y + 22, n, {s: 14, a: 'start', w: 700, c: 'var(--rub)'})}${s ? T(444, y + 22, s, {s: 12, a: 'end', c: 'var(--soft)', i: 1}) : ''}`;
+    L.forEach(([pt_, gr], j) => { const x = 110 + j * 140; o += `<circle cx="${x}" cy="${y + 52}" r="7" fill="var(--bg)" stroke="var(--ink)"/>${T(x, y + 78, pt_, {s: 16, w: 700})}${T(x, y + 95, gr, {s: 12, c: 'var(--soft)', i: 1})}`; });
+  });
+  o += `<path d="M20 30L20 350" stroke="var(--rub)" stroke-width="1.6" marker-end="url(#seta)"/>${T(14, 190, 'a luz desce de ordem em ordem', {s: 12, c: 'var(--rub)', i: 1}).replace('<text ', '<text transform="rotate(-90 14 190)" ')}`;
+  o += T(250, 384, 'cada ordem purifica, ilumina e aperfeiçoa a seguinte', {s: 13, c: 'var(--soft)', i: 1});
+  return {html: svg(480, 396, 'As nove ordens angélicas do Pseudo-Dionísio em três hierarquias', o),
+    leg: 'As nove ordens da *Hierarquia celeste* do Pseudo-Dionísio, em três tríades, com os nomes gregos. Cada ordem recebe a luz divina da que está acima e a transmite à que está abaixo, pelas três operações da hierarquia: purificação, iluminação e perfeição. Gregório Magno conhecia outra ordem; foi a de Dionísio que a teologia latina consagrou.'};
+};
+
+D.procloTriade = () => {
+  const C0 = [240, 150], R0 = 92, V = [['permanência', 'monē', 0], ['procissão', 'proodos', 120], ['conversão', 'epistrophē', 240]];
+  let o = arrowDef + `<circle cx="${C0[0]}" cy="${C0[1]}" r="${R0}" fill="none" stroke="var(--rule)" stroke-dasharray="4 6"/>`;
+  V.forEach(([n, g, a], k) => {
+    const [x, y] = pt(C0[0], C0[1], R0, a), [x1, y1] = pt(C0[0], C0[1], R0, a + 22), [x2, y2] = pt(C0[0], C0[1], R0, a + 98);
+    o += `<path d="M${f(x1)} ${f(y1)}A${R0} ${R0} 0 0 1 ${f(x2)} ${f(y2)}" fill="none" stroke="var(--rub)" stroke-width="1.8" marker-end="url(#seta)"/>`;
+    o += `<circle cx="${f(x)}" cy="${f(y)}" r="20" fill="var(--bg)" stroke="var(--gold)" stroke-width="1.6"/>${T(x, y, k + 1, {s: 15, w: 700, b: 1, c: 'var(--gold)'})}`;
+    const dy = a === 0 ? -48 : 44, dx = a === 0 ? 0 : a === 120 ? 34 : -34;
+    o += T(x + dx, y + dy, n, {s: 16, w: 700, a: a === 0 ? 'middle' : a === 120 ? 'start' : 'end'}) + T(x + dx, y + dy + 18, g, {s: 13, c: 'var(--soft)', i: 1, a: a === 0 ? 'middle' : a === 120 ? 'start' : 'end'});
+  });
+  o += T(C0[0], C0[1] - 6, 'todo efeito', {s: 13, c: 'var(--soft)', i: 1}) + T(C0[0], C0[1] + 12, 'e sua causa', {s: 13, c: 'var(--soft)', i: 1});
+  return {html: svg(480, 330, 'A tríade de Proclo: permanência, procissão e conversão', o),
+    leg: '\"Todo efeito permanece em sua causa, procede dela e se converte a ela\" (*Elementos de teologia*, proposição 35). O ciclo vale para cada nível da realidade: o que é produzido nunca se separa por inteiro de sua origem e deseja voltar a ela.'};
+};
+
+D.procloNiveis = () => ({html: cascata([['O Uno', 'além do ser'], ['Hênadas', 'os deuses: unidades acima do ser'], ['Intelecto', 'ser · vida · intelecto'], ['Alma', 'move-se no tempo'], ['Corpo', 'a natureza e o mundo visível']], 'A escala de Proclo, do Uno aos corpos', 'procissão', 'conversão'),
+  leg: 'Os níveis do real nos *Elementos de teologia*: acima dos corpos, a alma; acima das almas, o intelecto; acima de tudo, o Uno (proposição 20). Proclo põe entre o Uno e o ser as hênadas, que identifica com os deuses, e desdobra o Intelecto na tríade ser, vida e intelecto.'});
+
+D.tzimtzum = () => ({html: passos([
+  ['Ein Sof', 'o infinito, que tudo preenche'],
+  ['Tzimtzum', 'a contração: Deus se retira e abre um espaço vazio'],
+  ['Kav', 'um raio de luz penetra o vazio, onde ficou um resíduo, o *reshimu*'],
+  ['Adam Kadmon', 'o Homem Primordial, primeira configuração da luz'],
+  ['Quebra dos vasos', '*shevirat ha-kelim*: os vasos não suportam a luz, e centelhas caem entre as cascas, as *qelipot*'],
+  ['Tikkun', 'a reparação: a luz se reordena em *partzufim*, e os atos humanos elevam as centelhas']
+]), leg: 'O drama cósmico de Isaac Luria (1534–1572), ensinado em Safed e registrado por seu discípulo Hayyim Vital no *Etz Hayyim* (Árvore da Vida).'});
+
+D.partzufim = () => {
+  const GR = [['Arikh Anpin', 'o Longo de Face', [0], 'var(--gold)'], ['Abba', 'o Pai', [1], 'var(--rub)'], ['Imma', 'a Mãe', [2], 'var(--lapis)'], ['Ze\'ir Anpin', 'o Curto de Face', [3, 4, 5, 6, 7, 8], 'var(--verde)'], ['Nukva', 'a Feminina, sua parceira', [9], 'var(--soft)']];
+  const corDe = k => GR.find(g => g[2].includes(k))[3];
+  const A = arvore(40, 34, 70, 80, corDe, 15);
+  let o = A.svg + A.P.map(([x, y], k) => T(x, y + 30, SEF[k][0], {s: 11, c: 'var(--soft)'})).join('');
+  GR.forEach(([n, s, ks, c], k) => { const y = 46 + k * 74; o += `<rect x="250" y="${y - 22}" width="214" height="58" rx="8" fill="var(--tint)" stroke="${c}" stroke-width="1.6"/><circle cx="268" cy="${y - 2}" r="7" fill="${c}"/>${T(282, y + 3, n, {s: 17, a: 'start', w: 700})}${T(262, y + 24, `${s} · ${ks.length > 1 ? 'Chesed a Yesod' : SEF[ks[0]][0]}`, {s: 12, a: 'start', c: 'var(--soft)', i: 1})}`; });
+  return {html: svg(480, 420, 'Os cinco partzufim da Cabala luriana e as sefirot que reúnem', o),
+    leg: 'Na reparação luriana, as sefirot se reorganizam em \"faces\" (*partzufim*): Arikh Anpin em Keter, Abba em Chokhmah, Imma em Binah, Ze\'ir Anpin nas seis sefirot de Chesed a Yesod, e Nukva em Malkhut. A união de Ze\'ir Anpin e Nukva é o tema central do *tikkun*.'};
+};
+
+D.quatroMundos = () => {
+  const M = [['Atzilut', 'emanação', 'o mundo das próprias sefirot', 'var(--gold)'], ['Beriah', 'criação', 'o Trono e as inteligências mais altas', 'var(--rub)'], ['Yetzirah', 'formação', 'o mundo dos anjos', 'var(--lapis)'], ['Assiah', 'ação', 'o mundo do fazer, até a matéria', 'var(--ink)']];
+  let o = '';
+  M.forEach(([n, t, s, c], k) => { const y = 18 + k * 74; o += `<rect x="20" y="${y}" width="440" height="62" rx="10" fill="var(--tint)" stroke="${c}" stroke-width="1.6"/><rect x="20" y="${y}" width="8" height="62" rx="3" fill="${c}"/>${T(44, y + 27, n, {s: 19, a: 'start', w: 700})}${T(150, y + 27, t, {s: 15, a: 'start', c, w: 700})}${T(44, y + 48, s, {s: 13, a: 'start', c: 'var(--soft)', i: 1})}`; });
+  o += T(240, 334, 'Isaías 43,7: \"eu o criei (*barati*), eu o formei (*yetzartiv*), eu o fiz (*asitiv*)\"'.replace(/\*([^*]+)\*/g, '<tspan font-style="italic">$1</tspan>'), {s: 12.5, c: 'var(--soft)'});
+  return {html: svg(480, 346, 'Os quatro mundos da Cabala', o),
+    leg: 'Os quatro mundos, do mais alto ao mais baixo. Os nomes dos três últimos vêm dos verbos de Isaías 43,7. A doutrina se formou na Cabala medieval e se tornou a moldura da cosmologia luriana: cada mundo repete, em grau menor, a estrutura das dez sefirot.'};
+};
+
+D.gdGraus = () => {
+  const G = {9: ['1°=10°', 'Zelator', 'Terra'], 8: ['2°=9°', 'Theoricus', 'Ar'], 7: ['3°=8°', 'Practicus', 'Água'], 6: ['4°=7°', 'Philosophus', 'Fogo'], 5: ['5°=6°', 'Adeptus Minor'], 4: ['6°=5°', 'Adeptus Major'], 3: ['7°=4°', 'Adeptus Exemptus'], 2: ['8°=3°', 'Magister Templi'], 1: ['9°=2°', 'Magus'], 0: ['10°=1°', 'Ipsissimus']};
+  const ordem = k => k >= 6 ? 'var(--ink)' : k >= 3 ? 'var(--rub)' : 'var(--gold)';
+  const A = arvore(190, 34, 90, 76, k => ordem(k), 13), Tb = (...a) => T(...a).replace('<text ', '<text style="paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round" ');
+  let o = A.svg;
+  A.P.forEach(([x, y], k) => { const [g, n, e] = G[k], dir = SEF[k][1] === 0 ? -1 : 1, ax = x + dir * 22; o += Tb(ax, y - 2, `${g} ${n}`, {s: 13, a: dir < 0 ? 'end' : 'start', w: 700}) + Tb(ax, y + 14, `${SEF[k][0]}${e ? ' · ' + e : ''}`, {s: 11, a: dir < 0 ? 'end' : 'start', c: 'var(--soft)', i: 1}); });
+  const [mx, my] = A.P[9];
+  o += `<rect x="${mx - 40}" y="${my + 30}" width="80" height="26" rx="13" fill="var(--bg)" stroke="var(--ink)" stroke-dasharray="3 3"/>${T(mx, my + 47, '0°=0° Neófito', {s: 11.5})}`;
+  [['Terceira Ordem', 'var(--gold)', 26, 92], ['Segunda Ordem', 'var(--rub)', 146, 204], ['Primeira Ordem', 'var(--ink)', 258, 440]].forEach(([n, c, y1, y2]) => { o += `<line x1="548" y1="${y1}" x2="548" y2="${y2}" stroke="${c}" stroke-width="3"/>${T(562, (y1 + y2) / 2, n, {s: 12, c, w: 700}).replace('<text ', `<text transform="rotate(90 562 ${(y1 + y2) / 2})" `)}`; });
+  return {html: svg(580, 470, 'Os graus da Ordem Hermética da Aurora Dourada na Árvore da Vida', o),
+    leg: 'Os graus da Golden Dawn sobem a Árvore da Vida: no grau 1°=10° o iniciado \"está\" em Malkhut, a décima sefirá, e assim por diante. Os quatro primeiros graus correspondem aos elementos. A Segunda Ordem (*Rosae Rubeae et Aureae Crucis*) começava em Adeptus Minor; os graus da Terceira Ordem eram, em teoria, reservados aos \"Chefes Secretos\".'};
+};
+
+D.taro = () => {
+  const MA = [['0', 'O Louco'], ['I', 'O Mago'], ['II', 'A Papisa'], ['III', 'A Imperatriz'], ['IV', 'O Imperador'], ['V', 'O Papa'], ['VI', 'O Enamorado'], ['VII', 'O Carro'], ['VIII', 'A Justiça'], ['IX', 'O Eremita'], ['X', 'A Roda da Fortuna'], ['XI', 'A Força'], ['XII', 'O Enforcado'], ['XIII', 'sem nome (a Morte)'], ['XIIII', 'A Temperança'], ['XV', 'O Diabo'], ['XVI', 'A Casa de Deus'], ['XVII', 'A Estrela'], ['XVIII', 'A Lua'], ['XIX', 'O Sol'], ['XX', 'O Julgamento'], ['XXI', 'O Mundo']];
+  const sy = id => window.SIMBOLOS ? SIMBOLOS.svg(id) : '';
+  return {html: `<div class="taro"><div><h4>22 trunfos (arcanos maiores)</h4><div class="taro-maiores">${MA.map(([n, t]) => `<span><b>${n}</b>${t}</span>`).join('')}</div></div>
+    <div><h4>56 cartas de naipe (arcanos menores)</h4><div class="taro-naipes">${[['copas', 'Copas'], ['espadas', 'Espadas'], ['paus', 'Paus'], ['ouros', 'Ouros']].map(([id, n]) => `<div>${sy(id)}<span><b>${n}</b>ás a dez, valete, cavaleiro, rainha e rei</span></div>`).join('')}</div></div></div>`,
+    leg: 'Os 78 arcanos no padrão do Tarô de Marselha: 22 trunfos e quatro naipes de 14 cartas. O Louco não tem número, e o XIII não tem nome. O baralho nasceu como jogo nas cortes do norte da Itália no século XV; a leitura esotérica começa com Court de Gébelin (1781), e Eliphas Lévi associou os 22 trunfos às 22 letras hebraicas.'};
+};
+
+D.trigramas = () => {
+  const TG = [['Qian', 'céu', [1, 1, 1]], ['Dui', 'lago', [1, 1, 0]], ['Li', 'fogo', [1, 0, 1]], ['Zhen', 'trovão', [1, 0, 0]], ['Xun', 'vento', [0, 1, 1]], ['Kan', 'água', [0, 1, 0]], ['Gen', 'montanha', [0, 0, 1]], ['Kun', 'terra', [0, 0, 0]]];
+  let o = '';
+  TG.forEach(([n, s, L], k) => {
+    const cx = 62 + (k % 4) * 118, y0 = 30 + Math.floor(k / 4) * 150;
+    L.forEach((b, i) => { const y = y0 + 64 - i * 22; o += b ? `<rect x="${cx - 36}" y="${y}" width="72" height="11" fill="var(--ink)"/>` : `<rect x="${cx - 36}" y="${y}" width="31" height="11" fill="var(--ink)"/><rect x="${cx + 5}" y="${y}" width="31" height="11" fill="var(--ink)"/>`; });
+    o += T(cx, y0 + 102, n, {s: 16, w: 700}) + T(cx, y0 + 120, s, {s: 13, c: 'var(--soft)', i: 1});
+  });
+  return {html: svg(480, 330, 'Os oito trigramas do Yijing', o),
+    leg: 'Os oito trigramas na sequência atribuída a Fu Xi, que Leibniz comparou à sua aritmética binária em 1703. Cada um dos 64 hexagramas do *Yijing* sobrepõe dois trigramas (8 × 8 = 64). As linhas se leem de baixo para cima; a inteira é *yang*, a partida, *yin*.'};
+};
+
+D.gematria = () => {
+  const L = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ', 'ק', 'ר', 'ש', 'ת'];
+  const v = k => k < 9 ? k + 1 : k < 18 ? (k - 8) * 10 : (k - 17) * 100;
+  return {html: `<div class="gem" dir="rtl" lang="he">${L.map((l, k) => `<span class="${k >= 9 && k < 18 ? 'd' : ''}"><i>${l}</i><b dir="ltr">${v(k)}</b></span>`).join('')}</div><p class="gem-ex"><span lang="he" dir="rtl">חי</span> = ח (8) + י (10) = <b>18</b> · <em>ḥai</em>, \"vivo\"</p>`,
+    leg: 'O valor numérico das 22 letras hebraicas: unidades, dezenas e centenas. A gematria compara palavras cuja soma coincide; o exemplo mais popular é *ḥai*, \"vivo\", que vale 18. O grego fazia o mesmo com a isopsefia.'};
+};
+
+D.vesica = () => {
+  const r = 110, c1 = [185, 150], c2 = [295, 150], h = r * Math.sqrt(3) / 2;
+  let o = `<path d="M240 ${f(150 - h)}A${r} ${r} 0 0 1 240 ${f(150 + h)}A${r} ${r} 0 0 1 240 ${f(150 - h)}Z" fill="var(--gold)" fill-opacity=".25"/>`;
+  o += `<circle cx="${c1[0]}" cy="150" r="${r}" fill="none" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${c2[0]}" cy="150" r="${r}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+  o += `<path d="M${c1[0]} 150L${c2[0]} 150L240 ${f(150 - h)}Z" fill="none" stroke="var(--rub)" stroke-width="1.6"/><path d="M${c1[0]} 150L${c2[0]} 150L240 ${f(150 + h)}Z" fill="none" stroke="var(--rub)" stroke-width="1" stroke-dasharray="4 4"/>`;
+  o += `<line x1="240" y1="${f(150 - h)}" x2="240" y2="${f(150 + h)}" stroke="var(--gold)" stroke-width="2"/>`;
+  [c1, c2].forEach(([x]) => { o += `<circle cx="${x}" cy="150" r="4" fill="var(--ink)"/>`; });
+  o += T(240, 168, 'r', {s: 14, c: 'var(--rub)', i: 1}) + T(252, 70, 'r√3', {s: 14, c: 'var(--gold)', a: 'start', w: 700});
+  return {html: svg(480, 300, 'A vesica piscis e o triângulo equilátero de Euclides', o),
+    leg: 'Dois círculos de mesmo raio, cada um passando pelo centro do outro: é a construção com que Euclides abre os *Elementos* (livro I, proposição 1) para traçar um triângulo equilátero. A amêndoa central, a *vesica piscis*, tem altura igual à largura vezes √3.'};
+};
+
+D.templarios = () => ({html: passos([
+  ['c. 1120', 'Hugo de Payens e companheiros se instalam em Jerusalém'],
+  ['1129', 'o Concílio de Troyes aprova a Regra'],
+  ['1307', '13 de outubro: prisões na França por ordem de Filipe IV'],
+  ['1312', 'Clemente V suprime a Ordem pela bula *Vox in excelso*'],
+  ['1314', 'Jacques de Molay morre na fogueira em Paris'],
+  ['séc. XVIII', 'lendas maçônicas de uma herança templária']
+]), leg: 'Da fundação à supressão. O último passo já não é história da Ordem, mas da sua lenda, nascida quatro séculos depois.'});
+
+D.manifestos = () => ({html: passos([
+  ['1614', '*Fama Fraternitatis*, impressa em Kassel'],
+  ['1615', '*Confessio Fraternitatis*, também em Kassel'],
+  ['1616', '*Núpcias químicas de Christian Rosenkreutz*, em Estrasburgo']
+]), leg: 'Os três textos que lançaram a lenda rosa-cruz. Johann Valentin Andreae reconheceu, na autobiografia, a autoria das *Núpcias químicas*; a dos outros dois continua discutida.'});
+
+D.lemegeton = () => ({html: passos([
+  ['Ars Goetia', 'os 72 espíritos e seus selos'],
+  ['Ars Theurgia-Goetia', 'espíritos dos pontos cardeais'],
+  ['Ars Paulina', 'anjos das horas e dos signos'],
+  ['Ars Almadel', 'a tábua de cera e os anjos das alturas'],
+  ['Ars Notoria', 'orações para obter saber e memória']
+]), leg: 'As cinco partes da *Lemegeton*, ou *Chave Menor de Salomão*, como aparecem em manuscritos ingleses do século XVII da coleção Sloane, na British Library.'});
+
+D.grausMaconicos = () => ({html: passos([
+  ['Aprendiz', 'primeiro grau'],
+  ['Companheiro', 'segundo grau'],
+  ['Mestre', 'terceiro grau: a lenda de Hiram']
+], 'cadeia'), leg: 'Os três graus simbólicos da Maçonaria especulativa. A lenda de Hiram, encenada no terceiro grau, aparece impressa pela primeira vez em *Masonry Dissected*, de Samuel Prichard (1730).'});
+
+D.atalanta = () => ({html: passos([
+  ['Gravura', 'o emblema, gravado por Matthäus Merian'],
+  ['Epigrama', 'versos latinos, com versão alemã'],
+  ['Fuga', 'cânone a três vozes: Atalanta, Hipômenes e a maçã'],
+  ['Discurso', 'comentário em prosa sobre o sentido alquímico']
+]), leg: 'Cada um dos 50 emblemas da *Atalanta fugiens* (Oppenheim, 1617), de Michael Maier, reúne quatro partes: para ver, ler, ouvir e meditar.'});
+
 window.DIAGRAMAS = D;
 /* Quais diagramas cada artigo mostra, na ordem */
 window.DIAGRAMAS_ARTIGO = {
@@ -363,6 +523,13 @@ window.DIAGRAMAS_ARTIGO = {
   'abraxas': ['abraxas'], 'agrippa': ['mundos', 'kamea'], 'marsilio-ficino': ['prisca'], 'hermes-trismegisto': ['prisca'],
   'misterios-eleusis': ['ritos'], 'orfismo': ['hiponio'], 'maria-judia': ['axioma', 'alambique'], 'zosimo': ['alambique'],
   'john-dee': ['monas'], 'tabua-esmeralda': ['tabua'], 'livro-dos-mortos': ['livroLinhagem'], 'picatrix': ['talisma'],
-  'papiros-magicos': ['anastasi'], 'cabala': [], 'arvore-da-vida': []
+  'papiros-magicos': ['anastasi'], 'cabala': [], 'arvore-da-vida': ['quatroMundos'],
+  /* artigos da expansão (dev/reservas.json): só aparecem quando o artigo existir */
+  'pseudo-dionisio': ['hierarquiaCeleste'], 'proclo': ['procloTriade', 'procloNiveis'], 'teurgia': ['almas'],
+  'cabala-luriana': ['tzimtzum', 'partzufim', 'quatroMundos'], 'golden-dawn': ['gdGraus'],
+  'monada-hieroglifica': ['monas'], 'tria-prima': ['tria'], 'taro': ['taro'], 'i-ching': ['trigramas'],
+  'gematria': ['gematria', 'abraxas'], 'vesica-piscis': ['vesica'], 'templarios': ['templarios'],
+  'rosacrucianismo': ['manifestos'], 'fama-fraternitatis': ['manifestos'], 'lemegeton': ['lemegeton'],
+  'maconaria': ['grausMaconicos'], 'atalanta-fugiens': ['atalanta']
 };
 })();

@@ -4,18 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Templo Esotérico</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%278%27 fill=%27%23151110%27/%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%2716%27 fill=%27none%27 stroke=%27%23e2b955%27 stroke-width=%272%27/%3E%3Cpath d=%27M20 6 32 27H8Z%27 fill=%27none%27 stroke=%27%23ef6450%27 stroke-width=%272%27/%3E%3Ccircle cx=%2720%27 cy=%2721%27 r=%274%27 fill=%27%23e2b955%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="recursos/ferramentas.css">
+<link rel="stylesheet" href="recursos/interativo.css">
 <style>
 /* VOICE  everyday reference, hushed and learned, like a scholar's codex
    IDEA   an alchemical codex: white page (albedo), black ink (nigredo), vermilion rubrics (rubedo), gold leaf (citrinitas)
    PICTURE the Rota: zodiac ring around the heptagram of the seven planets, each planet a door into the wiki
    COLOUR white page, near-black ink, vermilion rubric #b3261e, gold #9a6f0c; at night a nigredo ground with bone ink
    TYPE   Cormorant Garamond for titles, Alegreya for reading text
-   LAYOUT ink header band; Rota left with title and planet table right; categories in four columns; timeline band; article = text + infobox */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#110e0d);--ink:light-dark(#1a1614,#ece5d9);--soft:light-dark(#5b524c,#b4aa9c);--rule:light-dark(#e4ddd4,#2e2724);--tint:light-dark(#faf6f1,#1a1513);--rub:light-dark(#b3261e,#ef6450);--gold:light-dark(#9a6f0c,#d9ae4c);--band:#151110;--bandink:#efe8dc}
+   LAYOUT ink header band; Rota left with title and planet table right; categories in four columns; timeline band; article = text + infobox
+   SCALE  a library that grows: four rooms (categorias) → shelves (subcategorias) → index cards (fichas) with filter and order;
+          each article shows its web of citations both ways (remete a / citado por), so new entries reach the old ones;
+          the "Fatos, interpretações e crenças" section is set apart as source criticism, with three registers (ink, gold, vermilion) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#110e0d);--ink:light-dark(#1a1614,#ece5d9);--soft:light-dark(#5b524c,#b4aa9c);--rule:light-dark(#e4ddd4,#2e2724);--tint:light-dark(#faf6f1,#1a1513);--rub:light-dark(#b3261e,#ef6450);--gold:light-dark(#8a6309,#d9ae4c);--band:#151110;--bandink:#efe8dc}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -311,6 +316,194 @@ dialog#lb::backdrop{background:rgb(12 9 8/.88)}
 .btn.sec{background:var(--bg);color:var(--rub)}
 .btn:hover{filter:brightness(1.08)}
 .nota{font-size:14px;color:var(--soft)}
+
+/* ════════ REDESENHO EDITORIAL: a biblioteca que cresce (salas, estantes, fichas, relações) ════════ */
+:root{--c-tradicoes:var(--rub);--c-textos:var(--gold);--c-figuras:var(--verde);--c-simbolos:var(--lapis);--papel:light-dark(#fffdf9,#130f0e)}
+::selection{background:light-dark(#f2dcc0,#4a2a22)}
+.k{font-feature-settings:"lnum"}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c,var(--soft));flex:none}
+.selo-novo{display:inline-block;font:700 11px/1 Alegreya,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rub);border:1px solid currentColor;border-radius:999px;padding:3px 7px 2px;vertical-align:2px}
+/* página inicial */
+.hero .k{margin-bottom:10px}
+.colofao{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 24px;padding:12px 0;border-block:1px solid var(--rule);font-size:15px;color:var(--soft);list-style:none}
+.colofao li{display:flex;align-items:baseline;gap:6px}
+.colofao b{font:700 26px/1 "Cormorant Garamond",Georgia,serif;color:var(--ink);font-feature-settings:"lnum"}
+.salas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.sala{display:flex;flex-direction:column;gap:10px;padding:22px clamp(14px,1.8vw,26px) 26px;border-left:1px solid var(--rule)}
+.sala:first-child{border-left:0;padding-left:0}
+.sala:last-child{padding-right:0}
+.sala-h{display:block;color:inherit;text-decoration:none}
+.sala-h .k{color:var(--c);margin-bottom:6px}
+.sala .sala-h h2{font-size:clamp(32px,2.8vw,40px);color:var(--ink);transition:color .2s}
+.sala-h:hover h2{color:var(--c)}
+.sala .sala-d{margin:0;color:var(--soft);font-size:15px}
+.sala .sala-d b{color:var(--ink);font-weight:500}
+.sala ul{list-style:none;margin:0;padding:0}
+.sala .sala-subs li{border:0}
+.sala .sala-subs a{display:flex;align-items:baseline;gap:8px;padding:5px 0;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.3}
+.sala .sala-subs a i{flex:1 1 12px;border-bottom:1px dotted light-dark(#c9beb1,#4a3f3a);transform:translateY(-4px)}
+.sala .sala-subs small{display:inline;color:var(--soft);font-size:14px;font-feature-settings:"lnum"}
+.sala .sala-subs a:hover span{color:var(--c);text-decoration:underline;text-underline-offset:3px}
+.sala-k{margin:8px 0 0!important;color:var(--soft)!important}
+.sala .sala-top li{border-top:1px solid var(--rule)}
+.sala .sala-top a{display:block;padding:6px 0;color:var(--ink);text-decoration:none;font-size:15.5px;line-height:1.3}
+.sala .sala-top a:hover{color:var(--c)}
+.sala-mais{margin-top:auto;padding-top:10px;font-weight:500;text-decoration:none;color:var(--c)}
+.sala-mais:hover{text-decoration:underline}
+@media(max-width:1000px){.salas{grid-template-columns:repeat(2,minmax(0,1fr))}.sala:nth-child(odd){border-left:0;padding-left:0}.sala:nth-child(even){padding-right:0}.sala:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media(max-width:600px){.salas{grid-template-columns:minmax(0,1fr)}.sala{border-left:0;padding-inline:0}.sala+.sala{border-top:1px solid var(--rule)}.sala-k,.sala .sala-top{display:none}}
+/* fichas (cartões de verbete) */
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16.5em),1fr));gap:14px}
+.ficha{position:relative;display:flex;flex-direction:column;gap:6px;padding:15px 18px 12px;border:1px solid var(--rule);border-top:3px solid var(--c,var(--rule));border-radius:2px 2px 8px 8px;background:var(--bg);color:var(--ink);text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.ficha:hover{border-color:var(--c,var(--gold));box-shadow:0 10px 24px rgb(40 25 10/.08);transform:translateY(-2px)}
+.ficha:hover b{color:var(--rub)}
+.ficha-k{font:700 11.5px/1.2 Alegreya,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.ficha b{font:700 23px/1.08 "Cormorant Garamond",Georgia,serif;text-wrap:balance;transition:color .2s}
+.ficha.has-sym b,.ficha.has-sym .ficha-k{padding-right:34px}
+.ficha>small{color:var(--soft);font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ficha-m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:auto;padding-top:9px;border-top:1px dotted var(--rule);font-size:13.5px;color:var(--soft);font-feature-settings:"lnum"}
+.ficha>.sym{position:absolute;top:14px;right:14px;width:auto;height:24px;max-width:30px;color:var(--gold);opacity:.85}
+.ficha[hidden]{display:none}
+/* barra de filtro e ordem (categorias e índice) */
+.barra{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 10px;padding:10px 0;border-block:1px solid var(--rule);background:var(--bg)}
+@media(min-width:761px){.barra{position:sticky;top:var(--hh,96px);z-index:6}}
+.filtro{position:relative;flex:1 1 230px;max-width:380px}
+.filtro input{width:100%;min-height:44px;padding:8px 12px 8px 40px;font:16px Alegreya,Georgia,serif;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+.filtro input:focus{border-color:var(--gold)}
+.filtro svg{position:absolute;left:13px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--soft);pointer-events:none}
+.barra .chips{margin:0}
+.barra-n{margin-left:auto;font-size:14px;color:var(--soft)}
+.vazio{padding:24px 0;color:var(--soft)}
+.subnav{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px}
+.subnav .chip small{color:var(--soft);font-size:13px}
+.subnav .chip:hover small{color:inherit}
+.outras{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:44px;padding-top:16px;border-top:1px solid var(--ink);font-size:16px}
+.outras .k{width:100%;margin:0;color:var(--soft)}
+.subcat-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.subcat .subcat-h h2{font-size:clamp(28px,3vw,34px)}
+.subcat-h p{margin:0;color:var(--soft);font-size:15.5px;flex:1 1 18em}
+.subcat-h .n{font:italic 500 19px/1 "Cormorant Garamond",Georgia,serif;color:var(--soft);font-feature-settings:"lnum"}
+.subcat[hidden]{display:none}
+.pageh .k{margin-bottom:8px}
+.pageh .stats{font-size:15.5px;margin-top:-16px}
+/* artigo: cabeçalho, medida de leitura, sumário */
+.art-cab{max-width:56em;margin-bottom:22px}
+.art-cab h1{font-size:clamp(40px,5.6vw,64px);letter-spacing:-.015em}
+.art-cab .alt{margin:10px 0 6px;font-size:19px}
+.crumb{font-size:14px;letter-spacing:.03em}
+.crumb a{text-decoration-color:light-dark(#c9beb1,#4a3f3a)}
+.body{max-width:40em}
+@media(min-width:900px){.body p,.body li{font-size:18px;line-height:1.68}.body .lead{font-size:20.5px;line-height:1.6}}
+.body .lead{color:var(--ink)}
+.body h2{font-size:clamp(27px,2.8vw,33px);margin:46px 0 14px;padding-bottom:8px}
+.body h2[id^="s-"]::before{content:counter(sec,upper-roman);display:block;font:600 13px/1 Alegreya,serif;letter-spacing:.2em;color:var(--rub);margin-bottom:8px}
+.body h2[id^="s-"]+p::first-line{font-variant-caps:all-small-caps;letter-spacing:.04em}
+.toc.sumario{display:block;margin:28px 0 8px;padding:14px 18px 12px;border:1px solid var(--rule);border-left:3px solid var(--rub);border-radius:2px 8px 8px 2px;background:var(--tint)}
+.sumario b{display:block;font:700 12px/1.2 Alegreya,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.sumario ol{list-style:none;margin:0;padding:0;columns:2 15em;column-gap:30px}
+.sumario li{break-inside:avoid;display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:4px;padding:3px 0}
+.sumario li span{font:600 15px/1.5 "Cormorant Garamond",Georgia,serif;color:var(--rub);text-align:right;padding-right:6px}
+.sumario a{color:var(--ink);text-decoration:none;font-size:16px;line-height:1.35}
+.sumario a:hover{color:var(--rub);text-decoration:underline}
+.sumario li.fic-item a::after{content:" · crítica das fontes";color:var(--soft);font-style:italic;font-size:14px}
+/* ficha lateral */
+.box h3{font-size:25px;line-height:1.05}
+.box dl{padding:4px 16px 14px}
+.box dt{font:700 11.5px/1.3 Alegreya,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:12px}
+.box dd{margin:3px 0 0;padding-bottom:10px;border-bottom:1px solid var(--rule);font-size:15.5px;line-height:1.45}
+.box dd:last-of-type{border-bottom:0;padding-bottom:0}
+.box dd a[data-ir]{font-feature-settings:"lnum"}
+@media(max-width:899px){.box .figb svg{max-height:360px}.box dl{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);column-gap:14px;padding:4px 16px 12px}.box dt{margin:0;padding:10px 0 8px;border-bottom:1px solid var(--rule)}.box dd,.box dd:last-of-type{margin:0;padding:7px 0;border-bottom:1px solid var(--rule)}.box dt:last-of-type,.box dd:last-of-type{border-bottom:0}}
+/* Fatos, interpretações e crenças: a crítica das fontes */
+.fic{position:relative;margin:48px 0 30px;padding:22px clamp(16px,3vw,28px) 8px;border:1px solid var(--rule);border-radius:4px;background:var(--tint);box-shadow:var(--sombra)}
+.fic::before{content:"";position:absolute;inset:5px;border:1px solid var(--rule);border-radius:2px;pointer-events:none}
+.fic>*{position:relative}
+.fic-k{display:flex;align-items:center;gap:10px;font:700 12px/1.2 Alegreya,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.fic-k svg{width:22px;height:22px;flex:none}
+.body .fic h2{margin:8px 0 10px;padding:0;border:0}
+.fic-leg{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0 0 18px;padding:0 0 12px;border-bottom:1px solid var(--rule);font-size:14px;color:var(--soft)}
+.fic-leg li{display:flex;align-items:center;gap:8px}
+.fic-leg li::before{content:"";width:18px;height:0;border-top:3px solid var(--r)}
+.fic-leg .r-interp::before{border-top-style:dashed}
+.fic-leg .r-crenca::before{border-top-style:dotted}
+.fic-leg .fic-nota{flex-basis:100%}
+.fic-leg .fic-nota::before{display:none}
+.r-fato{--r:var(--ink)}
+.r-interp{--r:var(--gold)}
+.r-crenca{--r:var(--rub)}
+.fic p{margin:0 0 16px}
+.fic p.reg{padding-left:16px;border-left:3px solid var(--r)}
+.fic p.r-interp{border-left-style:dashed}
+.fic p.r-crenca{border-left-style:dotted}
+.fic .rot{display:inline;margin-right:.6em;font:700 12.5px/1.4 Alegreya,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--r)}
+.fic .r-fato .rot{color:var(--soft)}
+.body .fic h2[id^="s-"]+p::first-line{font-variant-caps:normal;letter-spacing:0}
+/* relações: rede de citações nos dois sentidos */
+.rel{margin-top:10px}
+.rel-sum{color:var(--soft);margin:0 0 6px}
+.rel-sum a{white-space:nowrap}
+.rel-rede{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.72fr) minmax(0,1fr);grid-template-areas:"in eu out";gap:18px clamp(36px,5vw,64px);align-items:start;margin-top:22px}
+.rel-svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.rel-svg path{fill:none;stroke:light-dark(#d6cbbf,#3e3430);stroke-width:1.2;transition:stroke .2s,stroke-width .2s}
+.rel-svg path.on{stroke:var(--gold);stroke-width:2.2}
+.rel-svg marker path{fill:light-dark(#b8ab9d,#5a4c46);stroke:none}
+.rel-col.in{grid-area:in}
+.rel-col.out{grid-area:out}
+.rel-col h3,.rel-mut h3{font:700 12px/1.3 Alegreya,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0 0 8px}
+.rel-col h3 span,.rel-mut h3 span{color:var(--rub);font-feature-settings:"lnum"}
+.rel ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rel li a{position:relative;z-index:1;display:flex;align-items:baseline;gap:9px;padding:7px 11px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:15.5px;line-height:1.25;transition:border-color .2s}
+.rel li a:hover,.rel li a:focus-visible,.rel li a.on{border-color:var(--gold)}
+.rel li a:hover b{color:var(--rub)}
+.rel li b{font-weight:500}
+.rel li small{display:block;color:var(--soft);font-size:13px;margin-top:2px;font-feature-settings:"lnum"}
+.rel li[hidden]{display:none}
+.rel .dot{transform:translateY(-1px)}
+.rel-vazio{font-size:15px;color:var(--soft);font-style:italic;padding:8px 11px;border:1px dashed var(--rule);border-radius:6px;margin:0}
+.rel-mais{margin-top:8px;min-height:36px;padding:4px 12px;border:1px dashed var(--rule);border-radius:999px;background:none;color:var(--rub);font:inherit;font-size:14.5px;cursor:pointer}
+.rel-mais:hover{border-color:var(--rub)}
+.rel-eu{grid-area:eu;align-self:center;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.rel-selo{position:relative;z-index:1;display:grid;place-items:center;align-content:center;gap:6px;width:100%;max-width:178px;aspect-ratio:1;padding:20px;border-radius:50%;border:1px solid var(--gold);background:var(--tint);box-shadow:inset 0 0 0 5px var(--bg),inset 0 0 0 6px var(--rule)}
+.rel-selo .sym{width:30px;height:30px;color:var(--gold)}
+.rel-selo b{font:700 19px/1.05 "Cormorant Garamond",Georgia,serif;text-wrap:balance}
+.rel-selo small{font-size:12.5px;color:var(--soft);font-feature-settings:"lnum"}
+.rel-mut{width:100%;position:relative;z-index:1;text-align:left}
+.rel-mut li a{border-color:light-dark(#d8c08a,#5a4a2c)}
+@media(max-width:760px){.rel-rede{grid-template-columns:minmax(0,1fr);grid-template-areas:"eu" "out" "in"}.rel-svg{display:none}.rel-eu{flex-direction:column}.rel-selo{max-width:none;aspect-ratio:auto;border-radius:8px;padding:12px 16px;grid-template-columns:auto 1fr;justify-items:start;text-align:left}.rel-selo .sym{grid-row:span 2}}
+/* fontes */
+ol.fontes{list-style:none;counter-reset:fn;padding:0;margin:6px 0 0;font-size:15.5px;color:var(--ink)}
+ol.fontes li{counter-increment:fn;display:grid;grid-template-columns:2.2em minmax(0,1fr);padding:7px 0;border-top:1px dotted var(--rule);line-height:1.5;font-size:15.5px}
+ol.fontes li::before{content:counter(fn)".";color:var(--rub);font-feature-settings:"lnum"}
+/* linha do tempo da página inicial */
+.tl .fig svg circle[data-e]{cursor:pointer}
+.tl-det{margin-top:18px;border-top:1px solid #3a302c}
+.tl-det summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;color:#e2b955;font-size:16px;list-style:none}
+.tl-det summary::-webkit-details-marker{display:none}
+.tl-det summary::before{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+.tl-det[open] summary::before{transform:rotate(45deg)}
+.tl-det summary:hover{color:#ffd27a}
+.tl-eras{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16em),1fr));gap:18px 30px;margin:8px 0 4px}
+.tl-era h3{font-size:22px;color:var(--bandink);padding-bottom:6px;border-bottom:1px solid #6b5a3a}
+.tl-era h3 small{font:13px Alegreya,serif;color:#b9ad9e;margin-left:6px;font-feature-settings:"lnum"}
+.tl .tl-era ol{display:block;margin:4px 0 0}
+.tl .tl-era li a{border-top:0;border-bottom:1px solid #2e2522;padding:6px 0}
+.tl li b{font-feature-settings:"lnum"}
+/* índice */
+.az h2 small{font:italic 500 18px/1 "Cormorant Garamond",serif;color:var(--soft);margin-left:8px}
+.az li{display:flex;align-items:baseline;gap:8px;line-height:1.35}
+.az li .dot{transform:translateY(-2px)}
+.az li small{margin-left:auto;text-align:right;white-space:nowrap;font-size:13.5px}
+.az li[hidden],.az section[hidden]{display:none}
+.az li a{text-decoration:none}
+.az li a:hover{text-decoration:underline}
+.barra.solta{position:static}
+.letras-az a[aria-disabled=true]{opacity:.3;pointer-events:none}
+.legenda-cat{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--soft);margin:-4px 0 14px}
+.legenda-cat span{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:600px){.ficha{padding:12px 14px 10px}.ficha b{font-size:21px}.ficha>small{-webkit-line-clamp:2;line-clamp:2}.az li small{display:none}.colofao b{font-size:22px}.barra-n{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){.ficha,.ficha:hover{transition:none;transform:none}}
+/* contraste AA no tema escuro: texto escuro sobre o vermelho claro */
+.chip[aria-pressed=true],.chip.on,.btn:not(.sec){color:light-dark(#fff,#170f0d)}
 @media print{header,footer,#topo,.box-toc,.box-acts,.pn,.meta-art button{display:none!important}body{background:none}.art{grid-template-columns:1fr}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -327,6 +520,8 @@ dialog#lb::backdrop{background:rgb(12 9 8/.88)}
       <a href="#inicio">Início</a>
       <a href="#indice">Índice</a>
       <a href="#explorar">Explorar</a>
+      <a href="#biblioteca">Biblioteca</a>
+      <a href="#rede">Rede</a>
       <a href="#estante">Estante</a>
       <button id="rand" type="button">Aleatório</button>
     </nav>
@@ -348,7 +543,7 @@ dialog#lb::backdrop{background:rgb(12 9 8/.88)}
   <div class="wrap">
     <div>
       <b>Templo Esotérico</b>
-      <p>Enciclopédia do esoterismo e do ocultismo antigos, do Egito faraônico ao Renascimento. Os artigos foram escritos para esta enciclopédia e resumem o consenso acadêmico; cada um indica leituras para aprofundar. Onde a tradição e a história divergem, o texto diz qual é qual.</p>
+      <p>Enciclopédia do esoterismo e da história das ideias ocultas, do Egito faraônico às ordens iniciáticas modernas. Os artigos foram escritos para esta enciclopédia e resumem o consenso acadêmico; cada um indica leituras para aprofundar. Onde a tradição e a história divergem, o texto diz qual é qual.</p>
     </div>
     <div>
       <p><a href="#indice">Índice de A a Z</a><br><a href="#cat-tradicoes">Tradições</a> · <a href="#cat-textos">Textos</a><br><a href="#cat-figuras">Figuras</a> · <a href="#cat-simbolos">Símbolos</a></p>
@@ -363,6 +558,12 @@ dialog#lb::backdrop{background:rgb(12 9 8/.88)}
 
 <script src="artigos.js"></script>
 <script src="recursos/dados.js"></script>
+<script src="recursos/ampliar.js"></script>
+<script src="conteudo/historia.js"></script>
+<script src="conteudo/filosofia.js"></script>
+<script src="conteudo/ordens.js"></script>
+<script src="conteudo/textos.js"></script>
+<script src="conteudo/simbolos.js"></script>
 <script src="recursos/diagramas.js"></script>
 <script src="recursos/ferramentas.js"></script>
 <script>
@@ -463,8 +664,72 @@ const ICO = {
   elo: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
   sol: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
   lua: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4a8 8 0 1 0 5 13.5A7 7 0 0 1 15 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
-  auto: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>`
+  auto: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>`,
+  lupa: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+  balanca: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M7 20h10M5 6h14M12 4.5 5 6m7-1.5L19 6M5 6l-3 7a3 3 0 0 0 6 0L5 6zm14 0-3 7a3 3 0 0 0 6 0l-3-7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>`
 };
+
+/* ───── Redesenho editorial: a biblioteca que cresce ───── */
+/* verbetes acrescentados pelos lotes de conteudo/ */
+const NOVOS = new Set((window.TEMPLO_LOTES || []).flatMap(l => l.artigos || []));
+/* cor de cada categoria (a mesma dos instrumentos) */
+const CORC = {tradicoes: 'var(--c-tradicoes)', textos: 'var(--c-textos)', figuras: 'var(--c-figuras)', simbolos: 'var(--c-simbolos)'};
+const corCat = c => CORC[c] || 'var(--soft)';
+const grau = id => (OUT[id] ? OUT[id].size : 0) + (INN[id] ? INN[id].size : 0);
+const ROMANO = n => [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce((s, [v, r]) => { while (n >= v) { s += r; n -= v; } return s; }, '');
+const primeira = s => { const p = plain(s), k = p.search(/[.!?](\s|$)/); return k > 0 && k < 220 ? p.slice(0, k + 1) : p.slice(0, 200).replace(/\s+\S*$/, '') + ' …'; };
+const nLig = n => `${n} ${n === 1 ? 'ligação' : 'ligações'}`;
+/* símbolo dos verbetes novos: pelo id, por equivalência ou pelas listas de recursos/dados (DD.simbolos) */
+{
+  const L = window.SIMBOLOS ? SIMBOLOS.lista : {};
+  const EQ = {'olho-de-horus': 'olho-horus', 'olho-da-providencia': 'olho-providencia', 'monada-hieroglifica': 'monada', 'rosacrucianismo': 'rosa-cruz', 'fama-fraternitatis': 'rosa-cruz', 'maconaria': 'compasso-esquadro', 'taro': 'copas', 'cabala-crista': 'arvore-da-vida', 'cabala-luriana': 'arvore-da-vida', 'rosarium-philosophorum': 'rebis', 'atalanta-fugiens': 'tria-prima', 'splendor-solis': 'sol', 'microcosmo': 'pentagrama', 'quadratura-circulo': 'quadratura-circulo'};
+  A.forEach(a => { if (TEMA[a.id]) return; const s = L[a.id] ? a.id : EQ[a.id]; if (s && L[s]) TEMA[a.id] = s; });
+  Object.entries(DD.simbolos || {}).forEach(([s, v]) => { if (L[s]) (v[1] || []).forEach(id => { if (byId[id] && !TEMA[id]) TEMA[id] = s; }); });
+}
+/* parágrafos: o texto de uma seção pode trazer quebras de linha */
+const paras = t => String(t).split(/\n\s*\n|\n/).map(x => x.trim()).filter(Boolean);
+/* "Fatos, interpretações e crenças": três registros, reconhecidos pelo rótulo ou pelo início do parágrafo */
+const FIC = /^\s*fatos\b|interpreta[çc][õo]es\s+e\s+cren[çc]as/i;
+const REG = [
+  ['fato', 'Documentado', /^(fatos?\b|o que (é|está|se sabe)|documenta|documentos?\b|evid[êe]ncias?|historicamente|sabe-se|é certo|comprova|registros?\b|fontes? (prim|antig|contemp))/i],
+  ['interp', 'Interpretação', /^(interpreta|hip[óo]tese|leituras?\b|debates?\b|historiograf|discute-se|é prov[áa]vel|provavelmente|os (historiadores|estudiosos|pesquisadores|especialistas)|para (os|a|muitos) (historiador|estudios|pesquis|especialist)|a (pesquisa|cr[íi]tica|historiografia)|estudos? )/i],
+  ['crenca', 'Crença da tradição', /^(cren[çc]as?\b|a tradi[çc][ãa]o|segundo a (tradi|lenda)|na (tradi|lenda|cren)|para os (adeptos|praticantes|iniciados|crentes|fi[ée]is|membros|seguidores)|os (adeptos|praticantes|iniciados|membros|seguidores)|a lenda|lendas?\b|mitos?\b|esot[ée]ric)/i]
+];
+function ficHTML(texto) {
+  /* os rótulos vêm em linha ("*Documentado:* … *Interpretação acadêmica:* … *Crença:* …"): cada um abre um registro */
+  const RX = /(?:^|(?<=[.!?;»”)]\s))\*?([A-ZÁÉÍÓÚÂÊÔÃÕÇ][^.:*!?]{1,45}?)\*?:\*?\s+/g;
+  const tipo = rot => REG.find(([, , re]) => re.test(rot) || re.test(norm(rot)));
+  let achou = 0;
+  const html = paras(texto).map(p => {
+    const cortes = [...p.matchAll(RX)].map(m => ({i: m.index, fim: m.index + m[0].length, rot: m[1].trim(), r: tipo(m[1].trim())})).filter(c => c.r);
+    if (!cortes.length) return `<p>${fmt(p)}</p>`;
+    achou += cortes.length;
+    const pre = p.slice(0, cortes[0].i).trim();
+    return (pre ? `<p>${fmt(pre)}</p>` : '') + cortes.map((c, k) => `<p class="reg r-${c.r[0]}"><span class="rot">${esc(c.rot)}</span>${fmt(p.slice(c.fim, k + 1 < cortes.length ? cortes[k + 1].i : p.length).trim())}</p>`).join('');
+  }).join('');
+  const leg = achou
+    ? `<li class="r-fato">Documentado</li><li class="r-interp">Interpretação acadêmica</li><li class="r-crenca">Crença da tradição</li>`
+    : `<li class="fic-nota">O que é documentado, o que é hipótese dos estudiosos e o que é crença da tradição.</li>`;
+  return {html, leg};
+}
+/* fichas: cartão de verbete usado em categorias, índice e página inicial */
+function ficha(a, kick) {
+  const s = temaSym(a.id);
+  return `<a class="ficha${s ? ' has-sym' : ''}" href="#${a.id}" style="--c:${corCat(a.c)}" data-id="${a.id}">${kick ? `<span class="ficha-k">${esc(kick)}</span>` : ''}<b>${esc(a.t)}</b><small>${esc(primeira(a.lead))}</small><span class="ficha-m">${a.ano != null ? `<span>${fmtAno(a.ano)}</span>` : ''}<span>${nLig(grau(a.id))}</span>${NOVOS.has(a.id) ? '<span class="selo-novo">novo</span>' : ''}</span>${s}</a>`;
+}
+const chaveBusca = a => norm(a.t + ' ' + (a.alt || '') + ' ' + a.lead + ' ' + (a.info || []).map(i => i[1]).join(' '));
+/* filtro de texto sobre uma lista de elementos [data-id]: devolve a função que aplica (quem chama liga ao input) */
+function filtroTexto(input, itens, depois) {
+  const K = {};
+  itens.forEach(el => { const a = byId[el.dataset.id]; if (a) K[a.id] = K[a.id] || chaveBusca(a); });
+  const aplica = () => {
+    const t = norm(input.value).split(/\s+/).filter(Boolean);
+    let n = 0;
+    itens.forEach(el => { const ok = !t.length || t.every(x => (K[el.dataset.id] || '').includes(x)); el.dataset.txt = ok ? '1' : '0'; if (ok) n++; });
+    depois(n, t.length > 0);
+  };
+  return aplica;
+}
 
 function rotaSVG(full) {
   const R = 190, P = PL.map((p, i) => pt(R, i * 360 / 7));
@@ -519,35 +784,81 @@ function bindPlanets(root, onPick) {
 }
 
 /* ───── Views ───── */
+/* Eras da linha do tempo: as seis originais e, se houver verbetes depois de 1650, as modernas */
+function erasTL(ev) {
+  const anos = ev.map(a => a.ano), min = Math.min(-2400, ...anos), max = Math.max(1650, ...anos);
+  const E = [[-2400, -800, 'Egito faraônico'], [-800, -323, 'Grécia clássica'], [-323, -30, 'Helenismo'], [-30, 476, 'Roma'], [476, 1400, 'Idade Média'], [1400, 1650, 'Renascimento', 'Renasc.']];
+  if (max > 1650) E.push([1650, 1789, 'Era das Luzes', 'Luzes']);
+  if (max >= 1789) E.push([1789, Math.max(1950, max + 10), 'Era moderna', 'Moderna']);
+  E[0][0] = min;
+  return {E, lo: min, hi: E[E.length - 1][1]};
+}
+const eraDe = (E, y) => E.find(([a, b]) => y >= a && y < b) || (y < E[0][0] ? E[0] : E[E.length - 1]);
+
 function home() {
-  const cats = C.map(c => {
-    const items = A.filter(a => a.c === c.id).sort(sortPt);
-    return `<section class="cat"><h2><a href="#cat-${c.id}">${esc(c.nome)}</a></h2><p>${esc(c.desc)} · ${items.length} artigos</p><ul>${items.map(a => `<li><a href="#${a.id}">${esc(a.t)}<small>${esc(plain(a.alt || ''))}</small></a></li>`).join('')}</ul></section>`;
+  /* as quatro salas: subcategorias com contagem e os verbetes mais citados; a lista completa fica na página da categoria */
+  const subsN = Object.values(DD.subcats || {}).reduce((s, L) => s + L.length, 0);
+  const cats = C.map((c, k) => {
+    const items = A.filter(a => a.c === c.id);
+    const subs = ((DD.subcats || {})[c.id] || []).map(s => [s, s.artigos.filter(id => byId[id]).length]).filter(x => x[1]);
+    const top = items.slice().sort((x, y) => INN[y.id].size - INN[x.id].size || grau(y.id) - grau(x.id) || sortPt(x, y)).slice(0, 4);
+    return `<section class="cat sala" style="--c:${corCat(c.id)}">
+      <a class="sala-h" href="#cat-${c.id}"><span class="k">Sala ${ROMANO(k + 1)}</span><h2>${esc(c.nome)}</h2></a>
+      <p class="sala-d">${esc(c.desc)}. <b>${items.length}</b> ${items.length === 1 ? 'verbete' : 'verbetes'}.</p>
+      ${subs.length ? `<ul class="sala-subs" aria-label="Estantes de ${esc(c.nome)}">${subs.map(([s, n]) => `<li><a href="#cat-${c.id}/${s.id}"><span>${esc(s.nome)}</span><i aria-hidden="true"></i><small>${n}</small></a></li>`).join('')}</ul>` : ''}
+      <p class="k sala-k">Mais citados</p>
+      <ul class="sala-top">${top.map(a => `<li><a href="#${a.id}">${esc(a.t)}</a></li>`).join('')}</ul>
+      <a class="sala-mais" href="#cat-${c.id}">Todos os ${items.length} verbetes <span aria-hidden="true">→</span></a>
+    </section>`;
   }).join('');
   const ev = A.filter(a => a.ano != null).sort((x, y) => x.ano - y.ano);
+  const {E} = erasTL(ev), maxAno = ev.length ? ev[ev.length - 1].ano : 0, moderno = maxAno > 1750;
+  const porEra = E.map(e => [e, ev.map((a, k) => [a, k]).filter(([a]) => eraDe(E, a.ano) === e)]).filter(x => x[1].length);
+  const F = window.TEMPLO_FERRAMENTAS || [];
+  const num = (n, rot) => n ? `<li><b>${n}</b>${rot}</li>` : '';
   main.innerHTML = `
   <section class="band"><div class="wrap hero">
     <div class="rota" id="rota">${rotaSVG(true)}</div>
     <div>
-      <h1>A enciclopédia do esoterismo antigo</h1>
-      <p class="lede">${A.length} artigos sobre as tradições ocultas, do Egito dos faraós à Florença dos Médici: hermetismo, gnose, cabala, alquimia, astrologia, mistérios e magia, com fontes e leituras.</p>
+      <span class="k">Enciclopédia · ${moderno ? 'do Egito antigo à era moderna' : 'do Egito antigo ao Renascimento'}</span>
+      <h1>A enciclopédia do esoterismo${moderno ? '' : ' antigo'}</h1>
+      <p class="lede">${A.length} artigos sobre as tradições ocultas, do Egito dos faraós ${moderno ? 'às ordens iniciáticas modernas' : 'à Florença dos Médici'}: hermetismo, gnose, cabala, alquimia, astrologia, mistérios e magia, com fontes e leituras.</p>
+      <ul class="colofao" aria-label="O acervo">${num(A.length, 'verbetes')}${num(subsN, 'estantes')}${num(Object.keys(GRAV).length, 'gravuras')}${num((DD.obras || []).length, 'obras catalogadas')}${num(F.length, 'instrumentos')}</ul>
       <table class="pt"><thead><tr><th></th><th>Planeta</th><th>Metal</th><th>Dia</th></tr></thead><tbody>
       ${PL.map((p, k) => `<tr data-k="${k}"><td class="g">${p.g}${G}</td><td>${p.n}</td><td>${p.m}</td><td><em>${p.d}</em></td></tr>`).join('')}
       </tbody></table>
       <p class="hint">Os sete planetas na ordem caldeia. Toque num deles na roda para ler sobre as correspondências.</p>
     </div>
   </div></section>
-  <section class="band wmh">${wm('flor-da-vida', 'right:-220px;top:60px')}<div class="wrap">${orn()}</div><div class="wrap cats" style="padding-top:28px">${cats}</div></section>
+  <section class="band wmh">${wm('flor-da-vida', 'right:-220px;top:60px')}<div class="wrap">${orn()}
+    <div class="sec-h" style="margin-top:26px"><h2>As quatro salas</h2><p>${A.length} verbetes, distribuídos em ${subsN} estantes temáticas. <a href="#indice">Índice de A a Z →</a></p></div>
+    <div class="cats salas">${cats}</div>
+  </div></section>
+  ${homeNovos()}
   <section class="band tl wmh">${wm('zodiaco', 'left:-240px;top:-200px;color:#e2b955;opacity:.06')}<div class="wrap">
     <h2>Quatro mil anos de saber oculto</h2>
-    <p class="sub">Cada ponto está em sua data real. Repare como a maior parte da produção se concentra nos primeiros séculos da era cristã, no Egito romano, e renasce na Europa do século XV.</p>
-    <div class="fig" id="tlfig"><svg id="tlsvg" aria-hidden="true"></svg></div>
-    <ol>${ev.map((a, k) => `<li><a href="#${a.id}" data-e="${k}"><b>${fmtAno(a.ano)}</b><span>${esc(a.anoTxt || a.t)}</span></a></li>`).join('')}</ol>
+    <p class="sub">Cada ponto está em sua data real; toque num deles para abrir o verbete. Repare como a maior parte da produção se concentra nos primeiros séculos da era cristã, no Egito romano, e renasce na Europa do século XV.</p>
+    <div class="fig" id="tlfig"${ev.length > 55 ? ' style="height:190px"' : ''}><svg id="tlsvg" aria-hidden="true"></svg></div>
+    <details class="tl-det"${ev.length <= 45 ? ' open' : ''}><summary>Os ${ev.length} marcos, era por era</summary>
+      <div class="tl-eras">${porEra.map(([e, L]) => `<section class="tl-era"><h3>${esc(e[2])}<small>${L.length}</small></h3><ol>${L.map(([a, k]) => `<li><a href="#${a.id}" data-e="${k}"><b>${fmtAno(a.ano)}</b><span>${esc(a.anoTxt || a.t)}</span></a></li>`).join('')}</ol></section>`).join('')}</div>
+    </details>
     <p style="margin-top:22px"><a class="btn" href="#cronologia">Abrir a cronologia ilustrada →</a></p>
   </div></section>
   ${homeExtra()}`;
   bindPlanets(main, () => go('sete-planetas'));
   drawTL(ev);
+}
+
+/* Verbetes acrescentados nesta edição: uma seleção que muda a cada dia */
+function homeNovos() {
+  const nv = A.filter(a => NOVOS.has(a.id)).sort(sortPt);
+  if (!nv.length) return '';
+  const hoje = new Date(), d = Math.floor((hoje - new Date(hoje.getFullYear(), 0, 0)) / 864e5);
+  const sel = nv.length <= 8 ? nv : Array.from({length: 8}, (_, k) => nv[(d * 5 + k * Math.ceil(nv.length / 8)) % nv.length]);
+  return `<section class="band" style="padding-top:0"><div class="wrap">
+    <div class="sec-h"><h2>Acréscimos ao códice</h2><p>${nv.length} ${nv.length === 1 ? 'verbete novo' : 'verbetes novos'} nesta edição. <a href="#indice/novos">Ver todos no índice →</a></p></div>
+    <div class="fichas">${[...new Set(sel)].map(a => ficha(a, catOf[a.c].nome + (subOf[a.id] ? ' · ' + subOf[a.id].nome : ''))).join('')}</div>
+  </div></section>`;
 }
 
 /* Acréscimos da página inicial: folha do dia, leituras recentes, instrumentos, gravuras */
@@ -582,40 +893,113 @@ function drawTL(ev) {
   const s = document.getElementById('tlsvg');
   if (tlObs) tlObs.disconnect();
   if (!s) return;
-  const ERAS = [[-2400,-800,'Egito faraônico'],[-800,-323,'Grécia clássica'],[-323,-30,'Helenismo'],[-30,476,'Roma'],[476,1400,'Idade Média'],[1400,1650,'Renascimento']];
+  /* a escala acompanha os dados: se entrarem verbetes modernos, as eras se estendem */
+  const {E: ERAS, lo, hi} = erasTL(ev), span = hi - lo;
   const draw = () => {
     if (!s.isConnected || !s.clientWidth) return;
-    const W = s.clientWidth, H = s.clientHeight, L = 8, Rm = 8, x = y => L + (y + 2400) / 4050 * (W - L - Rm);
-    const narrow = W < 520;
+    const W = s.clientWidth, H = s.clientHeight, L = 8, Rm = 8, x = y => L + (y - lo) / span * (W - L - Rm);
+    const narrow = W < 520, r = ev.length > 60 ? 4.5 : 5.5;
     let o = '';
-    ERAS.forEach(([a, b, n], k) => {
+    ERAS.forEach(([a, b, n, curto], k) => {
       const x1 = x(a), x2 = x(b), w = x2 - x1;
       if (w < 3) return;
       o += `<rect x="${x1}" y="${H - 64}" width="${w - 2}" height="34" fill="${k % 2 ? '#2a2220' : '#3a2e2a'}"/>`;
-      if (w > n.length * 7.6 + 10) o += `<text x="${x1 + 8}" y="${H - 42}" font-size="14" fill="#d8cdbf">${n}</text>`;
+      const rot = w > n.length * 7.6 + 10 ? n : curto && w > curto.length * 7 + 8 ? curto : '';
+      if (rot) o += `<text x="${x1 + (rot === n ? 8 : 4)}" y="${H - 42}" font-size="${rot === n ? 14 : 12.5}" fill="#d8cdbf">${rot}</text>`;
     });
-    [-2000,-1500,-1000,-500,0,500,1000,1500].forEach((t, k) => {
-      if (narrow && k % 2) return;
-      o += `<line x1="${x(t)}" y1="${H - 30}" x2="${x(t)}" y2="${H - 24}" stroke="#8a7e72"/><text x="${x(t)}" y="${H - 6}" font-size="13" text-anchor="middle" fill="#b9ad9e">${t < 0 ? -t + ' a.C.' : t === 0 ? '1 d.C.' : t}</text>`;
-    });
-    const lanes = [];
-    ev.forEach((a, k) => {
+    for (let t = Math.ceil(lo / 500) * 500, k = 0; t <= hi; t += 500, k++) {
+      if (narrow && k % 2) continue;
+      o += `<line x1="${x(t)}" y1="${H - 30}" x2="${x(t)}" y2="${H - 24}" stroke="#8a7e72"/><text x="${x(t)}" y="${H - 6}" font-size="13" text-anchor="${x(t) > W - 30 ? 'end' : 'middle'}" fill="#b9ad9e">${t < 0 ? -t + ' a.C.' : t === 0 ? '1 d.C.' : t}</text>`;
+    }
+    /* empilha os pontos próximos; o passo encolhe se faltar altura */
+    const lanes = [], pos = ev.map(a => {
       const cx = x(a.ano);
       let ln = 0;
-      while (lanes[ln] != null && cx - lanes[ln] < 13) ln++;
+      while (lanes[ln] != null && cx - lanes[ln] < r * 2.4) ln++;
       lanes[ln] = cx;
-      const cy = H - 76 - ln * 14;
-      o += `<line x1="${cx}" y1="${H - 64}" x2="${cx}" y2="${cy}" stroke="#5a4c46"/><circle data-e="${k}" cx="${cx}" cy="${cy}" r="5.5" fill="#ef6450"/>`;
+      return [cx, ln];
+    });
+    const step = Math.min(14, (H - 76 - r - 4) / Math.max(1, lanes.length - 1 || 1));
+    ev.forEach((a, k) => {
+      const [cx, ln] = pos[k], cy = H - 76 - ln * step;
+      o += `<line x1="${cx}" y1="${H - 64}" x2="${cx}" y2="${cy}" stroke="#5a4c46"/><circle data-e="${k}" cx="${cx}" cy="${cy}" r="${r}" fill="#ef6450"><title>${fmtAno(a.ano)} · ${esc(plain(a.anoTxt || a.t))}</title></circle>`;
     });
     s.innerHTML = o;
   };
   tlObs = new ResizeObserver(draw);
   tlObs.observe(s);
+  s.addEventListener('click', e => { const c = e.target.closest('circle[data-e]'); if (c && ev[+c.dataset.e]) go(ev[+c.dataset.e].id); });
+  const rBase = ev.length > 60 ? 4.5 : 5.5;
   document.querySelectorAll('.tl li a').forEach(a => {
-    const on = v => { const c = s.querySelector(`circle[data-e="${a.dataset.e}"]`); if (c) { c.setAttribute('r', v ? 9 : 5.5); c.setAttribute('fill', v ? '#e2b955' : '#ef6450'); } };
+    const on = v => { const c = s.querySelector(`circle[data-e="${a.dataset.e}"]`); if (c) { c.setAttribute('r', v ? 9 : rBase); c.setAttribute('fill', v ? '#e2b955' : '#ef6450'); } };
     a.addEventListener('mouseenter', () => on(true)); a.addEventListener('mouseleave', () => on(false));
     a.addEventListener('focus', () => on(true)); a.addEventListener('blur', () => on(false));
   });
+}
+
+/* Relações: o verbete no centro; à esquerda quem o cita, à direita o que ele cita, ao centro as ligações recíprocas */
+function relacoes(a) {
+  const O = OUT[a.id], I = INN[a.id];
+  const ord = L => L.map(id => byId[id]).sort((x, y) => grau(y.id) - grau(x.id) || sortPt(x, y));
+  const mut = ord([...O].filter(id => I.has(id))), out = ord([...O].filter(id => !I.has(id))), inn = ord([...I].filter(id => !O.has(id)));
+  const total = mut.length + out.length + inn.length;
+  if (!total) return '';
+  const LIM = 10;
+  const item = (x, k) => `<li${k >= LIM ? ' hidden' : ''}><a href="#${x.id}" data-rel="${x.id}"><span class="dot" style="--c:${corCat(x.c)}"></span><span><b>${esc(x.t)}</b><small>${esc(catOf[x.c].nome)}${x.ano != null ? ' · ' + fmtAno(x.ano) : ''}</small></span></a></li>`;
+  const lista = (L, vazio) => L.length ? `<ul>${L.map(item).join('')}</ul>${L.length > LIM ? `<button class="rel-mais" type="button" aria-expanded="false">Mostrar mais ${L.length - LIM}</button>` : ''}` : `<p class="rel-vazio">${vazio}</p>`;
+  const s = temaSym(a.id) || sy('estrela-oito');
+  return `<section class="rel rv" id="rel" aria-labelledby="rel-h">
+    <h2 id="rel-h">Relações</h2>
+    <p class="rel-sum"><i>${esc(a.t)}</i> está ligado a ${total} ${total === 1 ? 'verbete' : 'verbetes'}: remete a ${O.size} e é citado por ${I.size}${mut.length ? `; ${mut.length} ${mut.length === 1 ? 'ligação é recíproca' : 'ligações são recíprocas'}` : ''}. <a href="#conexoes/${a.id}">Ver no mapa de conexões →</a></p>
+    <div class="rel-rede">
+      <svg class="rel-svg" aria-hidden="true"></svg>
+      <div class="rel-col in"><h3>Citado por <span>${inn.length + mut.length}</span></h3>${lista(inn, mut.length ? 'Só as ligações recíprocas, ao centro.' : 'Nenhum verbete cita este ainda.')}</div>
+      <div class="rel-eu"><div class="rel-selo">${s}<b>${esc(a.t)}</b><small>${nLig(total)}</small></div>${mut.length ? `<div class="rel-mut"><h3>Recíprocos <span>${mut.length}</span></h3>${lista(mut, '')}</div>` : ''}</div>
+      <div class="rel-col out"><h3>Remete a <span>${out.length + mut.length}</span></h3>${lista(out, mut.length ? 'Só as ligações recíprocas, ao centro.' : 'Este verbete não remete a outros.')}</div>
+    </div>
+  </section>`;
+}
+/* desenha os fios entre as fichas e o selo central; refeito quando o tamanho muda */
+let relObs = null;
+function ligaRel() {
+  if (relObs) { relObs.disconnect(); relObs = null; }
+  const rede = main.querySelector('.rel-rede'); if (!rede) return;
+  const svg = rede.querySelector('.rel-svg'), selo = rede.querySelector('.rel-selo');
+  const draw = () => {
+    if (!rede.isConnected) return;
+    const R0 = rede.getBoundingClientRect(), S = selo.getBoundingClientRect();
+    const cx = S.left - R0.left + S.width / 2, cy = S.top - R0.top + S.height / 2, r = S.width / 2;
+    let o = '<defs><marker id="rel-pt" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z"/></marker></defs>';
+    const fio = (a, lado) => {
+      const b = a.getBoundingClientRect(); if (!b.height) return;
+      const y = b.top - R0.top + b.height / 2;
+      if (lado < 0 && b.right > S.left - 4) return;
+      if (lado > 0 && b.left < S.right + 4) return;
+      const x = lado < 0 ? b.right - R0.left : b.left - R0.left;
+      const dy = Math.max(-r * .72, Math.min(r * .72, (y - cy) * .35)), ey = cy + dy, ex = cx + lado * Math.sqrt(Math.max(0, r * r - dy * dy));
+      const mx = (x + ex) / 2;
+      o += lado < 0
+        ? `<path data-rel="${a.dataset.rel}" d="M${x.toFixed(1)} ${y.toFixed(1)}C${mx.toFixed(1)} ${y.toFixed(1)} ${mx.toFixed(1)} ${ey.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" marker-end="url(#rel-pt)"/>`
+        : `<path data-rel="${a.dataset.rel}" d="M${ex.toFixed(1)} ${ey.toFixed(1)}C${mx.toFixed(1)} ${ey.toFixed(1)} ${mx.toFixed(1)} ${y.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}" marker-end="url(#rel-pt)"/>`;
+    };
+    rede.querySelectorAll('.rel-col.in li:not([hidden]) a').forEach(a => fio(a, -1));
+    rede.querySelectorAll('.rel-col.out li:not([hidden]) a').forEach(a => fio(a, 1));
+    svg.setAttribute('viewBox', `0 0 ${R0.width.toFixed(1)} ${R0.height.toFixed(1)}`);
+    svg.innerHTML = o;
+  };
+  relObs = new ResizeObserver(() => requestAnimationFrame(draw));
+  relObs.observe(rede);
+  const acende = (id, v) => { svg.querySelectorAll(`path[data-rel="${id}"]`).forEach(p => p.classList.toggle('on', v)); };
+  rede.addEventListener('pointerover', e => { const l = e.target.closest('a[data-rel]'); if (l) acende(l.dataset.rel, true); });
+  rede.addEventListener('pointerout', e => { const l = e.target.closest('a[data-rel]'); if (l) acende(l.dataset.rel, false); });
+  rede.addEventListener('focusin', e => { const l = e.target.closest('a[data-rel]'); if (l) acende(l.dataset.rel, true); });
+  rede.addEventListener('focusout', e => { const l = e.target.closest('a[data-rel]'); if (l) acende(l.dataset.rel, false); });
+  rede.querySelectorAll('.rel-mais').forEach(b => b.addEventListener('click', () => {
+    const ul = b.previousElementSibling, abre = b.getAttribute('aria-expanded') !== 'true';
+    ul.querySelectorAll('li').forEach((li, k) => { if (k >= 10) li.hidden = !abre; });
+    b.setAttribute('aria-expanded', String(abre));
+    b.textContent = abre ? 'Mostrar menos' : `Mostrar mais ${ul.children.length - 10}`;
+  }));
 }
 
 function article(a) {
@@ -633,7 +1017,12 @@ function article(a) {
     let extra = '';
     if (k % 2 === 0) extra = dg[di] ? diag(dg[di++]) : (k > 0 && gv[gi] ? plate(gv[gi++]) : '');
     else extra = gv[gi] ? plate(gv[gi++]) : (dg[di] ? diag(dg[di++]) : '');
-    return `<h2 id="s-${k}">${esc(s[0])}</h2><p>${fmt(s[1])}</p>${extra}`;
+    /* a seção de crítica das fontes ganha moldura e registros próprios */
+    if (FIC.test(s[0])) {
+      const f = ficHTML(s[1]);
+      return `<section class="fic" aria-labelledby="s-${k}"><span class="fic-k">${ICO.balanca}Crítica das fontes</span><h2 id="s-${k}">${esc(s[0])}</h2><ul class="fic-leg" aria-label="Como ler esta seção">${f.leg}</ul>${f.html}</section>${extra}`;
+    }
+    return `<h2 id="s-${k}">${esc(s[0])}</h2>${paras(s[1]).map(p => `<p>${fmt(p)}</p>`).join('')}${extra}`;
   }).join('') + dg.slice(di).map(diag).join('');
   const galeria = gv.slice(gi);
   /* curiosidades documentadas */
@@ -657,8 +1046,7 @@ function article(a) {
   if (lug.length) tools.push(`<a class="chip" href="#mapa/${lug[0].id}">${sy('estrela-oito')}No mapa: ${esc(lug.map(l => l.n).slice(0, 3).join(', '))}</a>`);
   if (DD.genealogia && DD.genealogia.nos.some(n => n.id === a.id)) tools.push(`<a class="chip" href="#genealogia/${a.id}">${sy('arvore-da-vida')}Na genealogia das tradições</a>`);
   if ((DD.quiz || []).some(q => q.art === a.id)) tools.push(`<a class="chip" href="#quiz/${a.id}">${sy('tetraktys')}Teste seus conhecimentos</a>`);
-  /* citado em e recomendações */
-  const citado = [...INN[a.id]].filter(id => !(a.ver || []).includes(id)).map(id => byId[id]).sort(sortPt);
+  /* recomendações (as relações diretas ficam na rede abaixo) */
   const lidos = hist.lidos(), jaVer = new Set([...(a.ver || []), a.id]);
   const rec = A.filter(x => !jaVer.has(x.id)).map(x => {
     let s = 0, why = '';
@@ -670,16 +1058,19 @@ function article(a) {
     if (lidos.has(x.id)) s -= 2.5;
     return {x, s, why: why || catOf[x.c].nome};
   }).filter(r => r.s > 0.5).sort((p, q) => q.s - p.s).slice(0, 3);
+  const nO = OUT[a.id].size, nI = INN[a.id].size;
   main.innerHTML = `<section class="band"><div class="wrap">
-    <div class="crumb"><a href="#inicio">Início</a> › <a href="#cat-${c.id}">${esc(c.nome)}</a>${sc ? ` › ${esc(sc.nome)}` : ''}</div>
+    <div class="crumb"><a href="#inicio">Início</a> › <a href="#cat-${c.id}">${esc(c.nome)}</a>${sc ? ` › <a href="#cat-${c.id}/${sc.id}">${esc(sc.nome)}</a>` : ''}</div>
+    <div class="art-cab">
+      <h1>${esc(a.t)}</h1>
+      ${a.alt ? `<p class="alt">${fmt(a.alt)}</p>` : ''}
+      <div class="meta-art"><span class="dot" style="--c:${corCat(a.c)}"></span><span>${esc(c.nome)}</span><span class="sep">·</span><span>${Math.max(1, Math.round(palavras / 200))} min de leitura</span><span class="sep">·</span><span>${a.secs.length} seções</span>${gv.length + dg.length ? `<span class="sep">·</span><span>${gv.length + dg.length} ${gv.length + dg.length > 1 ? 'ilustrações' : 'ilustração'}</span>` : ''}${nO + nI ? `<span class="sep">·</span><a href="#${a.id}" data-ir="rel">${nLig(grau(a.id))}</a>` : ''}${NOVOS.has(a.id) ? '<span class="sep">·</span><span class="selo-novo">novo</span>' : ''}${lidoAntes ? '<span class="sep">·</span><span>já lido</span>' : ''}</div>
+    </div>
     <div class="art">
-      <article class="body">
-        <h1>${esc(a.t)}</h1>
-        <div class="meta-art"><span>${Math.max(1, Math.round(palavras / 200))} min de leitura</span><span class="sep">·</span><span>${a.secs.length} seções</span>${gv.length + dg.length ? `<span class="sep">·</span><span>${gv.length + dg.length} ${gv.length + dg.length > 1 ? 'ilustrações' : 'ilustração'}</span>` : ''}${lidoAntes ? '<span class="sep">·</span><span>já lido</span>' : ''}</div>
-        ${a.alt ? `<p class="alt">${fmt(a.alt)}</p>` : ''}
+      <article class="body" aria-label="${esc(a.t)}">
         <p class="lead">${fmt(a.lead)}</p>
         ${figLead}
-        <nav class="toc" aria-label="Seções"><b>Seções</b>${a.secs.map((s, k) => `<a href="#${a.id}" data-s="${k}">${esc(s[0])}</a>`).join('')}</nav>
+        <nav class="toc sumario" aria-label="Seções"><b>Sumário</b><ol>${a.secs.map((s, k) => `<li${FIC.test(s[0]) ? ' class="fic-item"' : ''}><span aria-hidden="true">${ROMANO(k + 1)}</span><a href="#${a.id}" data-s="${k}">${esc(s[0])}</a></li>`).join('')}</ol></nav>
         ${secsHTML}
         ${curHTML}
         ${croHTML}
@@ -687,10 +1078,10 @@ function article(a) {
         ${orn()}
         <h2>Ver também</h2>
         <div class="see">${(a.ver || []).filter(v => byId[v]).map(v => `<a href="#${v}"${temaCls(v)}>${esc(byId[v].t)}<small>${esc(catOf[byId[v].c].nome)}</small>${temaSym(v)}</a>`).join('')}</div>
-        ${citado.length ? `<h2>Citado em</h2><p>${citado.map(x => `<a href="#${x.id}">${esc(x.t)}</a>`).join(' · ')}</p>` : ''}
+        ${relacoes(a)}
         ${rec.length ? `<h2>Continue a leitura</h2><div class="see">${rec.map(r => cardA(r.x, r.why)).join('')}</div>` : ''}
-        <h2>Leituras</h2>
-        <ul class="fontes">${(a.fontes || []).map(f => `<li>${fmt(f)}</li>`).join('')}</ul>
+        <h2>Fontes e leituras</h2>
+        <ol class="fontes">${(a.fontes || []).map(f => `<li>${fmt(f)}</li>`).join('')}</ol>
         ${galeria.length ? `<h2>Galeria</h2><div class="galeria">${galeria.map(k => plate(k)).join('')}</div>` : ''}
         <div class="pn">
           <a href="#${prev.id}"><small>Anterior em ${esc(c.nome)}</small>← ${esc(prev.t)}</a>
@@ -699,43 +1090,110 @@ function article(a) {
       </article>
       <aside class="box" aria-label="Ficha">
         <h3>${esc(a.t)}${temaSym(a.id)}</h3>${fig}
-        <dl><dt>Categoria</dt><dd><a href="#cat-${c.id}">${esc(c.nome)}</a></dd>${sc ? `<dt>Subcategoria</dt><dd>${esc(sc.nome)}</dd>` : ''}${(a.info || []).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${fmt(v)}</dd>`).join('')}${a.ano != null ? `<dt>Na linha do tempo</dt><dd>${fmtAno(a.ano)}</dd>` : ''}</dl>
+        <dl><dt>Categoria</dt><dd><a href="#cat-${c.id}">${esc(c.nome)}</a></dd>${sc ? `<dt>Estante</dt><dd><a href="#cat-${c.id}/${sc.id}">${esc(sc.nome)}</a></dd>` : ''}${(a.info || []).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${fmt(v)}</dd>`).join('')}${a.ano != null ? `<dt>Na linha do tempo</dt><dd>${fmtAno(a.ano)}</dd>` : ''}${nO + nI ? `<dt>Relações</dt><dd><a href="#${a.id}" data-ir="rel">remete a ${nO} · citado por ${nI}</a></dd>` : ''}</dl>
         <div class="box-acts"><button class="chip" type="button" data-fav="${a.id}" aria-pressed="${fav.has(a.id)}">${ICO.estrela(fav.has(a.id))}<span>${fav.has(a.id) ? 'Na estante' : 'Guardar'}</span></button><button class="chip" type="button" data-copiar>${ICO.elo}<span>Copiar link</span></button></div>
         <nav class="box-toc" aria-label="Neste artigo"><b>Neste artigo</b>${a.secs.map((s, k) => `<a href="#${a.id}" data-s="${k}">${esc(s[0])}</a>`).join('')}</nav>
       </aside>
     </div></div></section>`;
   main.querySelectorAll('.toc a, .box-toc a').forEach(l => l.addEventListener('click', e => { e.preventDefault(); document.getElementById('s-' + l.dataset.s).scrollIntoView({behavior: 'smooth'}); }));
   if (a.fig === 'heptagrama') bindPlanets(main, () => {});
+  ligaRel();
 }
 
-function category(c) {
+function category(c, subId) {
   const items = A.filter(a => a.c === c.id).sort(sortPt);
-  /* subcategorias: os mesmos cartões, agrupados; artigos sem subcategoria vão para "Outros" */
-  const subs = (DD.subcats || {})[c.id] || [];
-  const card = a => `<a href="#${a.id}"${temaCls(a.id)}>${esc(a.t)}<small>${esc(plain(a.lead).split('. ')[0])}.</small>${temaSym(a.id)}</a>`;
-  const usados = new Set(subs.flatMap(s => s.artigos));
+  /* estantes (subcategorias); artigos sem estante vão para "Outros verbetes" */
+  const subs = ((DD.subcats || {})[c.id] || []).map(s => ({id: s.id, nome: s.nome, desc: s.desc, L: s.artigos.filter(id => byId[id]).map(id => byId[id]).sort(sortPt)})).filter(s => s.L.length);
+  const usados = new Set(subs.flatMap(s => s.L.map(a => a.id)));
   const resto = items.filter(a => !usados.has(a.id));
-  const grupos = subs.length
-    ? subs.map(s => `<section class="subcat rv" id="sub-${s.id}"><h2>${esc(s.nome)}</h2><p>${esc(s.desc)} · ${s.artigos.filter(id => byId[id]).length} artigos</p><div class="see">${s.artigos.filter(id => byId[id]).map(id => card(byId[id])).join('')}</div></section>`).join('') + (resto.length ? `<section class="subcat"><h2>Outros</h2><div class="see">${resto.map(card).join('')}</div></section>` : '')
-    : `<div class="see">${items.map(card).join('')}</div>`;
+  const estantes = subs.concat(resto.length ? [{id: 'outros', nome: subs.length ? 'Outros verbetes' : 'Todos os verbetes', desc: subs.length ? 'Verbetes ainda sem estante própria' : '', L: resto}] : []);
+  const anos = items.filter(a => a.ano != null).map(a => a.ano);
+  const k = C.indexOf(c) + 1;
+  const MODOS = [['est', 'Por estante'], ['az', 'A–Z'], ['crono', 'Cronológica'], ['cit', 'Mais citados']];
+  let modo = subId ? 'est' : store.get('ordem-cat', 'est');
+  if (!MODOS.some(m => m[0] === modo)) modo = 'est';
+  const secao = (id, nome, desc, L, kick) => `<section class="subcat" id="sub-${id}" aria-labelledby="h-sub-${id}"><div class="subcat-h"><h2 id="h-sub-${id}">${esc(nome)}</h2><span class="n">${L.length}</span>${desc ? `<p>${esc(desc)}</p>` : ''}</div><div class="fichas">${L.map(a => ficha(a, kick ? kick(a) : '')).join('')}</div></section>`;
+  const estDe = a => subOf[a.id] && subOf[a.id].nome || '';
+  const pinta = () => {
+    if (modo === 'est') return estantes.map(s => secao(s.id, s.nome, s.desc, s.L)).join('');
+    if (modo === 'az') return `<div class="fichas">${items.map(a => ficha(a, estDe(a))).join('')}</div>`;
+    if (modo === 'cit') return `<div class="fichas">${items.slice().sort((x, y) => grau(y.id) - grau(x.id) || sortPt(x, y)).map(a => ficha(a, `citado por ${INN[a.id].size}`)).join('')}</div>`;
+    const ev = items.filter(a => a.ano != null).sort((x, y) => x.ano - y.ano), {E} = erasTL(A.filter(a => a.ano != null));
+    const sem = items.filter(a => a.ano == null);
+    return E.map(e => [e, ev.filter(a => eraDe(E, a.ano) === e)]).filter(x => x[1].length).map(([e, L], i) => secao('era-' + i, e[2], '', L, estDe)).join('') + (sem.length ? secao('sem-data', 'Sem data na linha do tempo', 'Conceitos e símbolos que atravessam as épocas', sem, estDe) : '');
+  };
   main.innerHTML = `<section class="band wmh">${wm('flor-da-vida', 'right:-260px;top:-240px')}<div class="wrap">
-    <div class="crumb"><a href="#inicio">Início</a> › Categorias</div>
-    <div class="pageh"><h1>${esc(c.nome)}</h1><p>${esc(c.desc)}. ${items.length} artigos.</p></div>
+    <div class="crumb"><a href="#inicio">Início</a> › Salas › ${esc(c.nome)}</div>
+    <div class="pageh"><span class="k" style="color:${corCat(c.id)}">Sala ${ROMANO(k)}</span><h1>${esc(c.nome)}</h1><p>${esc(c.desc)}. ${items.length} ${items.length === 1 ? 'verbete' : 'verbetes'}${subs.length ? ` em ${subs.length} estantes` : ''}${anos.length > 1 ? `, de ${fmtAno(Math.min(...anos))} a ${fmtAno(Math.max(...anos))}` : ''}.</p></div>
     ${orn()}
-    ${subs.length ? `<div class="chips" role="navigation" aria-label="Subcategorias">${subs.map(s => `<button class="chip" type="button" data-ir="sub-${s.id}">${esc(s.nome)}</button>`).join('')}${C.filter(x => x.id !== c.id).map(x => `<a class="chip" href="#cat-${x.id}" style="border-style:dashed">${esc(x.nome)} →</a>`).join('')}</div>` : ''}
-    ${grupos}
+    ${subs.length ? `<nav class="subnav" aria-label="Estantes">${subs.map(s => `<button class="chip" type="button" data-sub="${s.id}">${esc(s.nome)} <small>${s.L.length}</small></button>`).join('')}</nav>` : ''}
+    <div class="barra">
+      <label class="filtro">${ICO.lupa}<input type="search" placeholder="Filtrar nesta sala" aria-label="Filtrar verbetes de ${esc(c.nome)}" autocomplete="off"></label>
+      <div class="chips" role="group" aria-label="Ordenar">${MODOS.map(([m, n]) => `<button class="chip" type="button" data-modo="${m}" aria-pressed="${m === modo}">${n}</button>`).join('')}</div>
+      <span class="barra-n" aria-live="polite"></span>
+    </div>
+    <div id="cat-lista"></div>
+    <p class="vazio" hidden>Nenhum verbete desta sala corresponde ao filtro. Tente a <a href="#indice">busca no índice</a>.</p>
+    <nav class="outras" aria-label="Outras salas"><span class="k">Outras salas</span>${C.filter(x => x.id !== c.id).map(x => `<a href="#cat-${x.id}"><span class="dot" style="--c:${corCat(x.id)}"></span> ${esc(x.nome)} <small>(${A.filter(a => a.c === x.id).length})</small></a>`).join('')}<a href="#indice">Índice de A a Z</a></nav>
   </div></section>`;
+  const lista = main.querySelector('#cat-lista'), inp = main.querySelector('.filtro input'), nEl = main.querySelector('.barra-n'), vazio = main.querySelector('.vazio');
+  let aplica = () => {};
+  const conta = (n, ativo) => {
+    lista.querySelectorAll('.ficha').forEach(f => { f.hidden = f.dataset.txt === '0'; });
+    lista.querySelectorAll('.subcat').forEach(s => { s.hidden = !s.querySelector('.ficha:not([hidden])'); });
+    nEl.textContent = ativo ? `${n} de ${items.length} verbetes` : `${items.length} verbetes`;
+    vazio.hidden = n > 0;
+  };
+  const render = () => {
+    lista.innerHTML = pinta();
+    main.querySelectorAll('[data-modo]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modo === modo)));
+    aplica = filtroTexto(inp, [...lista.querySelectorAll('.ficha')], conta);
+    aplica();
+  };
+  inp.addEventListener('input', () => aplica());
+  render();
+  main.querySelectorAll('[data-modo]').forEach(b => b.addEventListener('click', () => { modo = b.dataset.modo; store.set('ordem-cat', modo); render(); }));
+  const irSub = id => { if (modo !== 'est') { modo = 'est'; render(); } inp.value = ''; aplica(); const t = document.getElementById('sub-' + id); if (t) t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+  main.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click', () => irSub(b.dataset.sub)));
+  if (subId) setTimeout(() => { const t = document.getElementById('sub-' + subId); if (t) t.scrollIntoView(); }, 60);
 }
 
-function indexView() {
+function indexView(modo) {
   const groups = {};
   A.slice().sort(sortPt).forEach(a => { const L = norm(a.t)[0].toUpperCase(); (groups[L] = groups[L] || []).push(a); });
+  const soNovos = modo === 'novos' && NOVOS.size > 0;
   main.innerHTML = `<section class="band wmh">${wm('zodiaco', 'right:-280px;top:-220px')}<div class="wrap">
     <div class="pageh"><h1>Índice de A a Z</h1><p>Todos os ${A.length} artigos, em ordem alfabética.</p></div>
     ${orn()}
+    <div class="barra solta">
+      <label class="filtro">${ICO.lupa}<input type="search" placeholder="Filtrar o índice" aria-label="Filtrar o índice" autocomplete="off"></label>
+      <div class="chips" role="group" aria-label="Categorias">${C.map(c => `<button class="chip" type="button" data-cat="${c.id}" aria-pressed="false"><span class="dot" style="--c:${corCat(c.id)}"></span>${esc(c.nome)}</button>`).join('')}${NOVOS.size ? `<button class="chip" type="button" data-novos aria-pressed="${soNovos}">Novos <small>(${NOVOS.size})</small></button>` : ''}</div>
+      <span class="barra-n" aria-live="polite"></span>
+    </div>
     <nav class="letras-az" aria-label="Letras">${Object.keys(groups).map(L => `<a href="#indice" data-ir="az-${L}">${L}</a>`).join('')}</nav>
-    <div class="az">${Object.keys(groups).map(L => `<section id="az-${L}"><h2>${L}</h2><ul>${groups[L].map(a => `<li><a href="#${a.id}">${esc(a.t)}</a> <small>${esc(catOf[a.c].nome)}</small></li>`).join('')}</ul></section>`).join('')}</div>
+    <div class="az">${Object.keys(groups).map(L => `<section id="az-${L}"><h2>${L}<small>${groups[L].length}</small></h2><ul>${groups[L].map(a => `<li data-id="${a.id}" data-c="${a.c}"><span class="dot" style="--c:${corCat(a.c)}" aria-hidden="true"></span><a href="#${a.id}">${esc(a.t)}</a>${NOVOS.has(a.id) ? ' <span class="selo-novo">novo</span>' : ''} <small>${esc(catOf[a.c].nome)}</small></li>`).join('')}</ul></section>`).join('')}</div>
+    <p class="vazio" hidden>Nenhum verbete corresponde ao filtro.</p>
   </div></section>`;
+  const inp = main.querySelector('.filtro input'), lis = [...main.querySelectorAll('.az li')], nEl = main.querySelector('.barra-n');
+  const cats = new Set();
+  let novos = soNovos;
+  const conta = () => {
+    let n = 0;
+    lis.forEach(li => { const ok = li.dataset.txt !== '0' && (!cats.size || cats.has(li.dataset.c)) && (!novos || NOVOS.has(li.dataset.id)); li.hidden = !ok; if (ok) n++; });
+    main.querySelectorAll('.az section').forEach(s => {
+      const vis = s.querySelectorAll('li:not([hidden])').length;
+      s.hidden = !vis; s.querySelector('h2 small').textContent = vis;
+      const l = main.querySelector(`.letras-az [data-ir="${s.id}"]`); if (l) { if (vis) l.removeAttribute('aria-disabled'); else l.setAttribute('aria-disabled', 'true'); }
+    });
+    nEl.textContent = n === A.length ? `${A.length} verbetes` : `${n} de ${A.length} verbetes`;
+    main.querySelector('.vazio').hidden = n > 0;
+  };
+  const aplica = filtroTexto(inp, lis, conta);
+  inp.addEventListener('input', aplica);
+  main.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => { const on = !cats.has(b.dataset.cat); if (on) cats.add(b.dataset.cat); else cats.delete(b.dataset.cat); b.setAttribute('aria-pressed', String(on)); conta(); }));
+  const bn = main.querySelector('[data-novos]');
+  if (bn) bn.addEventListener('click', () => { novos = !novos; bn.setAttribute('aria-pressed', String(novos)); history.replaceState(null, '', novos ? '#indice/novos' : '#indice'); conta(); });
+  aplica();
 }
 
 function notFound(h) {
@@ -749,8 +1207,8 @@ function route() {
   const [rn, ...rp] = h.split('/');
   figN = 0;
   if (!h || h === 'inicio') { home(); document.title = 'Templo Esotérico'; }
-  else if (h === 'indice') { indexView(); document.title = 'Índice · Templo Esotérico'; }
-  else if (h.startsWith('cat-') && catOf[h.slice(4)]) { category(catOf[h.slice(4)]); document.title = catOf[h.slice(4)].nome + ' · Templo Esotérico'; }
+  else if (rn === 'indice') { indexView(rp[0]); document.title = 'Índice · Templo Esotérico'; }
+  else if (rn.startsWith('cat-') && catOf[rn.slice(4)]) { category(catOf[rn.slice(4)], rp[0]); document.title = catOf[rn.slice(4)].nome + ' · Templo Esotérico'; }
   else if (byId[h]) { article(byId[h]); document.title = byId[h].t + ' · Templo Esotérico'; hist.add(h); }
   else if (R[rn]) { let t; try { t = R[rn].render(rp.join('/'), window.TEMPLO); } catch (err) { console.error(err); main.innerHTML = `<section class="band"><div class="wrap pageh"><h1>${esc(R[rn].nome)}</h1><p>Este instrumento não pôde ser aberto neste navegador.</p></div></section>`; } document.title = (t || R[rn].nome) + ' · Templo Esotérico'; }
   else notFound(h);
@@ -942,7 +1400,7 @@ document.getElementById('rand').addEventListener('click', () => {
 });
 
 /* Contexto compartilhado com os instrumentos de recursos/ferramentas.js */
-window.TEMPLO = {A, C, byId, catOf, esc, fmt, plain, norm, sortPt, fmtAno, sy, go, main, store, fav, hist, OUT, INN, subOf, GRAV, gravDe, plate, diag, cardA, orn, wm, reveal, TEMA, temaSym, temaCls, PL, ZOD, PL_IDS, ZOD_IDS, D: DD, ICO, G, rotaSVG, bindPlanets, marca, buscar};
+window.TEMPLO = {A, C, byId, catOf, esc, fmt, plain, norm, sortPt, fmtAno, sy, go, main, store, fav, hist, OUT, INN, subOf, GRAV, gravDe, plate, diag, cardA, orn, wm, reveal, TEMA, temaSym, temaCls, PL, ZOD, PL_IDS, ZOD_IDS, D: DD, ICO, G, rotaSVG, bindPlanets, marca, buscar, ficha, corCat, grau, NOVOS, relacoes, erasTL};
 
 /* Cursor: um pequeno símbolo dourado surge e some ao entrar em links e botões */
 if (window.SIMBOLOS && matchMedia('(hover: hover) and (pointer: fine)').matches) {
