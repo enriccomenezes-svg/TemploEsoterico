@@ -18,7 +18,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
+html{scroll-padding-top:100px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Alegreya,Georgia,"Times New Roman",serif;overflow-x:clip}
 a{color:var(--rub);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
@@ -64,7 +64,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:16px}
 .pt .g{font:22px/1 "Segoe UI Symbol","Noto Sans Symbols",sans-serif;color:var(--rub);width:1.6em}
 .pt em{color:var(--soft)}
 .hint{font-size:15px;color:var(--soft);margin-top:14px}
-.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;border-top:1px solid var(--rule)}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .cat h2{font-size:30px;color:var(--rub)}
 .cat h2 a{color:inherit;text-decoration:none}
 .cat p{margin:4px 0 12px;color:var(--soft);font-size:15px}
@@ -96,7 +96,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:16px}
 .toc{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin:18px 0 6px;padding:10px 0;border-block:1px solid var(--rule)}
 .toc b{font-weight:500;color:var(--soft)}
 aside.box{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--bg)}
-@media(min-width:900px){aside.box{position:sticky;top:84px}}
+@media(min-width:900px){aside.box{position:sticky;top:104px}}
 .box h3{background:var(--band);color:var(--bandink);font-size:24px;padding:14px 16px}
 .box .figb{padding:14px;border-bottom:1px solid var(--rule);background:var(--tint)}
 .box .figb svg{width:100%;height:auto;display:block}
@@ -124,13 +124,42 @@ aside.box{border:1px solid var(--rule);border-radius:10px;overflow:hidden;backgr
 footer{border-top:1px solid var(--rule);color:var(--soft);font-size:15px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px}
 footer b{color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:24px}
+/* símbolos decorativos: desenhos em simbolos/, todos aria-hidden */
+.sym{fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible}
+.faixa{display:flex;justify-content:center;align-items:center;gap:clamp(10px,2.4vw,26px);color:#e2b955;opacity:.5;padding-top:7px}
+.faixa .sym{width:12px;height:12px}
+.faixa::before,.faixa::after{content:"";flex:0 1 140px;height:1px;background:linear-gradient(to right,transparent,currentColor)}
+.faixa::after{transform:scaleX(-1)}
+footer .faixa{color:var(--gold);opacity:.6;padding:0 0 26px}
+.orn{display:flex;align-items:center;gap:16px;color:var(--gold)}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(to right,transparent,var(--rule) 75%)}
+.orn::after{transform:scaleX(-1)}
+.orn .sym{width:auto;height:28px}
+.body .orn{margin-top:40px}
+.body .orn+h2{margin-top:14px}
+.pageh+.orn{margin-bottom:26px}
+.wmh{position:relative;isolation:isolate;overflow:hidden}
+.wm{position:absolute;z-index:-1;pointer-events:none;color:var(--gold);opacity:.07;width:min(72vw,640px);aspect-ratio:1;animation:spin 600s linear infinite}
+.wm .sym{width:100%;height:100%}
+.see a{position:relative}
+.see a.has-sym{padding-right:50px}
+.see a .sym{position:absolute;top:13px;right:12px;width:auto;height:24px;max-width:30px;color:var(--gold)}
+.box h3{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.box h3 .sym{width:auto;height:30px;max-width:72px;color:#e2b955}
+.loader{display:flex;align-items:center;gap:14px;color:var(--soft)}
+.loader .sym{width:44px;height:44px;color:var(--gold);animation:spin 2.4s linear infinite}
+.sigil{position:fixed;z-index:50;pointer-events:none;width:16px;height:16px;color:var(--gold);animation:sigil .95s ease-out forwards}
+@keyframes sigil{0%{opacity:0;transform:translateY(4px) scale(.7)}30%{opacity:.9}100%{opacity:0;transform:translateY(-10px) scale(1)}}
+@keyframes sigilfade{0%,100%{opacity:0}35%{opacity:.85}}
+@media(prefers-reduced-motion:reduce){.wm,.loader .sym{animation:none}.sigil{animation-name:sigilfade}}
 @media(max-width:1000px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:899px){.art{grid-template-columns:minmax(0,1fr)}aside.box{order:-1}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.rota{max-width:440px}.srch{order:3;flex-basis:100%;max-width:none;margin-left:0}nav.top{margin-left:auto}}
-@media(max-width:600px){.cats{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}table.pt{font-size:14px}.pt td,.pt th{padding:6px 4px}.mark span{font-size:22px}nav.top a,nav.top button{padding:10px 8px}}
+@media(max-width:600px){header .faixa{display:none}.cats{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}table.pt{font-size:14px}.pt td,.pt th{padding:6px 4px}.mark span{font-size:22px}nav.top a,nav.top button{padding:10px 8px}}
 </style>
 </head>
 <body>
+<script src="simbolos/simbolos.js"></script>
 <header>
   <div class="wrap">
     <a class="mark" href="#inicio" aria-label="Templo Esotérico, início">
@@ -147,11 +176,14 @@ footer b{color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-si
       <ul id="res" class="res" role="listbox" hidden></ul>
     </div>
   </div>
+  <div class="faixa" data-faixa="planetas" aria-hidden="true"></div>
 </header>
 
-<main id="main"><div class="band wrap"><p>Abrindo o códice…</p></div></main>
+<main id="main"><div class="band wrap"><div class="loader"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#s-ouroboros"/></svg><p>Abrindo o códice…</p></div></div></main>
 
-<footer class="band">
+<footer class="band wmh">
+  <div class="wm" data-wm="pedra-filosofal" aria-hidden="true" style="right:-180px;bottom:-300px"></div>
+  <div class="faixa" data-faixa="signos" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <b>Templo Esotérico</b>
@@ -191,6 +223,28 @@ const PL = [
   {g:'☽', n:'Lua', m:'prata', d:'dies Lunae'}
 ];
 const ZOD = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+
+/* Símbolos decorativos (simbolos/simbolos.js). Todo uso é aria-hidden. */
+const sy = (id, cls) => window.SIMBOLOS ? SIMBOLOS.svg(id, cls) : '';
+const PL_IDS = ['saturno', 'jupiter', 'marte', 'sol', 'venus', 'mercurio', 'lua'];
+const ZOD_IDS = ['aries', 'touro', 'gemeos', 'cancer', 'leao', 'virgem', 'libra', 'escorpiao', 'sagitario', 'capricornio', 'aquario', 'peixes'];
+const ORN = ['ouroboros', 'estrela-oito', 'olho-providencia', 'quatro-elementos'];
+let ornK = 0;
+const orn = () => `<div class="orn" aria-hidden="true">${sy(ORN[ornK++ % ORN.length])}</div>`;
+const wm = (id, style) => `<div class="wm" aria-hidden="true" style="${style}">${sy(id)}</div>`;
+/* Símbolo de cada tema. Temas sem símbolo óbvio ficam de fora por enquanto. */
+const TEMA = {
+  'hermetismo': 'caduceu', 'hermes-trismegisto': 'caduceu', 'corpus-hermeticum': 'caduceu', 'tabua-esmeralda': 'tabua-esmeralda',
+  'alquimia': 'tria-prima', 'paracelso': 'tria-prima', 'pedra-filosofal': 'pedra-filosofal', 'quatro-elementos': 'quatro-elementos', 'ouroboros': 'ouroboros',
+  'cabala': 'arvore-da-vida', 'arvore-da-vida': 'arvore-da-vida', 'sefer-yetzirah': 'letras-maes',
+  'astrologia': 'zodiaco', 'sete-planetas': 'heptagrama',
+  'pitagorismo': 'tetraktys', 'pitagoras': 'tetraktys', 'tetraktys': 'tetraktys', 'pentagrama': 'pentagrama',
+  'heka': 'olho-horus', 'john-dee': 'monada', 'agrippa': 'kamea-saturno'
+};
+const temaSym = id => TEMA[id] ? sy(TEMA[id]) : '';
+const temaCls = id => TEMA[id] ? ' class="has-sym"' : '';
+document.querySelectorAll('[data-faixa]').forEach(el => { el.innerHTML = (el.dataset.faixa === 'signos' ? ZOD_IDS : PL_IDS).map(id => sy(id)).join(''); });
+document.querySelectorAll('[data-wm]').forEach(el => { el.innerHTML = sy(el.dataset.wm); });
 const pt = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return [300 + r * Math.cos(a), 300 + r * Math.sin(a)]; };
 
 function rotaSVG(full) {
@@ -264,8 +318,8 @@ function home() {
       <p class="hint">Os sete planetas na ordem caldeia. Toque num deles na roda para ler sobre as correspondências.</p>
     </div>
   </div></section>
-  <section class="band"><div class="wrap cats" style="padding-top:28px">${cats}</div></section>
-  <section class="band tl"><div class="wrap">
+  <section class="band wmh">${wm('flor-da-vida', 'right:-220px;top:60px')}<div class="wrap">${orn()}</div><div class="wrap cats" style="padding-top:28px">${cats}</div></section>
+  <section class="band tl wmh">${wm('zodiaco', 'left:-240px;top:-200px;color:#e2b955;opacity:.06')}<div class="wrap">
     <h2>Quatro mil anos de saber oculto</h2>
     <p class="sub">Cada ponto está em sua data real. Repare como a maior parte da produção se concentra nos primeiros séculos da era cristã, no Egito romano, e renasce na Europa do século XV.</p>
     <div class="fig" id="tlfig"><svg id="tlsvg" aria-hidden="true"></svg></div>
@@ -328,8 +382,9 @@ function article(a) {
         <p class="lead">${fmt(a.lead)}</p>
         <nav class="toc" aria-label="Seções"><b>Seções</b>${a.secs.map((s, k) => `<a href="#${a.id}" data-s="${k}">${esc(s[0])}</a>`).join('')}</nav>
         ${a.secs.map((s, k) => `<h2 id="s-${k}">${esc(s[0])}</h2><p>${fmt(s[1])}</p>`).join('')}
+        ${orn()}
         <h2>Ver também</h2>
-        <div class="see">${(a.ver || []).filter(v => byId[v]).map(v => `<a href="#${v}">${esc(byId[v].t)}<small>${esc(catOf[byId[v].c].nome)}</small></a>`).join('')}</div>
+        <div class="see">${(a.ver || []).filter(v => byId[v]).map(v => `<a href="#${v}"${temaCls(v)}>${esc(byId[v].t)}<small>${esc(catOf[byId[v].c].nome)}</small>${temaSym(v)}</a>`).join('')}</div>
         <h2>Leituras</h2>
         <ul class="fontes">${(a.fontes || []).map(f => `<li>${fmt(f)}</li>`).join('')}</ul>
         <div class="pn">
@@ -338,7 +393,7 @@ function article(a) {
         </div>
       </article>
       <aside class="box" aria-label="Ficha">
-        <h3>${esc(a.t)}</h3>${fig}
+        <h3>${esc(a.t)}${temaSym(a.id)}</h3>${fig}
         <dl><dt>Categoria</dt><dd><a href="#cat-${c.id}">${esc(c.nome)}</a></dd>${(a.info || []).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${fmt(v)}</dd>`).join('')}${a.ano != null ? `<dt>Na linha do tempo</dt><dd>${fmtAno(a.ano)}</dd>` : ''}</dl>
       </aside>
     </div></div></section>`;
@@ -348,18 +403,20 @@ function article(a) {
 
 function category(c) {
   const items = A.filter(a => a.c === c.id).sort(sortPt);
-  main.innerHTML = `<section class="band"><div class="wrap">
+  main.innerHTML = `<section class="band wmh">${wm('flor-da-vida', 'right:-260px;top:-240px')}<div class="wrap">
     <div class="crumb"><a href="#inicio">Início</a> › Categorias</div>
     <div class="pageh"><h1>${esc(c.nome)}</h1><p>${esc(c.desc)}. ${items.length} artigos.</p></div>
-    <div class="see">${items.map(a => `<a href="#${a.id}">${esc(a.t)}<small>${esc(plain(a.lead).split('. ')[0])}.</small></a>`).join('')}</div>
+    ${orn()}
+    <div class="see">${items.map(a => `<a href="#${a.id}"${temaCls(a.id)}>${esc(a.t)}<small>${esc(plain(a.lead).split('. ')[0])}.</small>${temaSym(a.id)}</a>`).join('')}</div>
   </div></section>`;
 }
 
 function indexView() {
   const groups = {};
   A.slice().sort(sortPt).forEach(a => { const L = norm(a.t)[0].toUpperCase(); (groups[L] = groups[L] || []).push(a); });
-  main.innerHTML = `<section class="band"><div class="wrap">
+  main.innerHTML = `<section class="band wmh">${wm('zodiaco', 'right:-280px;top:-220px')}<div class="wrap">
     <div class="pageh"><h1>Índice de A a Z</h1><p>Todos os ${A.length} artigos, em ordem alfabética.</p></div>
+    ${orn()}
     <div class="az">${Object.keys(groups).map(L => `<section><h2>${L}</h2><ul>${groups[L].map(a => `<li><a href="#${a.id}">${esc(a.t)}</a> <small>${esc(catOf[a.c].nome)}</small></li>`).join('')}</ul></section>`).join('')}</div>
   </div></section>`;
 }
@@ -417,6 +474,23 @@ document.getElementById('rand').addEventListener('click', () => {
   let a; do { a = A[Math.floor(Math.random() * A.length)]; } while (A.length > 1 && a.id === cur);
   go(a.id);
 });
+
+/* Cursor: um pequeno símbolo dourado surge e some ao entrar em links e botões */
+if (window.SIMBOLOS && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const SIG = [...PL_IDS, 'fogo', 'agua', 'ar', 'terra', 'enxofre', 'sal', ...ZOD_IDS];
+  let cur = null;
+  document.addEventListener('pointerover', e => {
+    const el = e.target.closest('a, button, .pl');
+    if (el === cur) return;
+    cur = el;
+    if (!el) return;
+    document.body.insertAdjacentHTML('beforeend', sy(SIG[Math.floor(Math.random() * SIG.length)], 'sigil'));
+    const s = document.body.lastElementChild;
+    s.style.left = (e.clientX + 12) + 'px';
+    s.style.top = (e.clientY - 24) + 'px';
+    s.addEventListener('animationend', () => s.remove());
+  });
+}
 
 route();
 }

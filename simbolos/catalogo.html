@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de símbolos · Templo Esotérico</title>
+<style>
+body{margin:0;padding:24px;background:#110e0d;color:#ece5d9;font:15px/1.4 Georgia,serif}
+h1{font-weight:600;margin:0 0 6px}
+p{color:#b4aa9c;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+figure{margin:0;padding:12px;border:1px solid #2e2724;border-radius:8px;text-align:center}
+figure.wide{grid-column:span 3}
+.sym{width:96px;height:96px;color:#d9ae4c;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.wide .sym{width:100%}
+figcaption{margin-top:8px;font-size:13px}
+figcaption code{display:block;color:#8a7e72;font-size:12px}
+</style>
+</head>
+<body>
+<script src="simbolos.js"></script>
+<h1>Catálogo de símbolos</h1>
+<p>Cada símbolo também existe como arquivo avulso em <code>simbolos/svg/</code>. Para alterar um desenho, edite <code>gerar.py</code> e rode <code>python simbolos/gerar.py</code>.</p>
+<div class="grid" id="g"></div>
+<script>
+const L = SIMBOLOS.lista;
+document.getElementById('g').innerHTML = Object.keys(L).map(id => `<figure class="${L[id][1] > 64 ? 'wide' : ''}">${SIMBOLOS.svg(id)}<figcaption>${L[id][0]}<code>${id}</code></figcaption></figure>`).join('');
+</script>
+</body>
+</html>
