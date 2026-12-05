@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="recursos/ferramentas.css">
 <style>
 /* VOICE  everyday reference, hushed and learned, like a scholar's codex
    IDEA   an alchemical codex: white page (albedo), black ink (nigredo), vermilion rubrics (rubedo), gold leaf (citrinitas)
@@ -156,6 +157,161 @@ footer .faixa{color:var(--gold);opacity:.6;padding:0 0 26px}
 @media(max-width:899px){.art{grid-template-columns:minmax(0,1fr)}aside.box{order:-1}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.rota{max-width:440px}.srch{order:3;flex-basis:100%;max-width:none;margin-left:0}nav.top{margin-left:auto}}
 @media(max-width:600px){header .faixa{display:none}.cats{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}table.pt{font-size:14px}.pt td,.pt th{padding:6px 4px}.mark span{font-size:22px}nav.top a,nav.top button{padding:10px 8px}}
+
+/* ════════ EXPANSÃO: tudo abaixo acrescenta, nada acima foi retirado ════════ */
+:root{--vel:light-dark(#f3ede3,#1d1816);--sombra:light-dark(0 1px 2px rgb(60 40 20/.08),0 1px 2px rgb(0 0 0/.4))}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");font-feature-settings:"onum","liga";text-rendering:optimizeLegibility}
+.body p,.lead{hyphens:auto;-webkit-hyphens:auto}
+/* cabeçalho: menu, tema, progresso */
+nav.top a.on{background:#2a2321;box-shadow:inset 0 -2px 0 #e2b955}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;border-radius:8px;border:1px solid #4a3f3a;background:#211b19;color:var(--bandink);cursor:pointer;font:inherit;font-size:15px}
+.hbtn:hover{background:#2a2321}
+.hbtn svg{width:20px;height:20px}
+.menu-btn{display:none}
+#prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--rub),#e2b955);transition:width .1s linear}
+@media(max-width:760px){.menu-btn{display:inline-flex;margin-left:auto}nav.top{display:none;order:4;flex-basis:100%;margin-left:0}nav.top.open{display:flex}nav.top a,nav.top button{flex:1 1 auto;text-align:center}}
+/* entrada das páginas e revelação suave */
+main.entra>*{animation:entra .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.vis{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){main.entra>*{animation:none}.rv{opacity:1;transform:none;transition:none}}
+/* rubricas e numeração das seções */
+.body{counter-reset:sec}
+.body h2[id^="s-"]{counter-increment:sec}
+.body h2[id^="s-"]::before{content:counter(sec,upper-roman)". ";color:var(--rub);font-size:.8em}
+.meta-art{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:15px;color:var(--soft);margin:12px 0 4px}
+.meta-art .sep{opacity:.5}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;text-decoration:none}
+.chip:hover{border-color:var(--rub)}
+.chip[aria-pressed=true],.chip.on{background:var(--rub);border-color:var(--rub);color:#fff}
+.chip svg{width:16px;height:16px}
+/* gravuras e diagramas */
+figure.plate,figure.diag{margin:26px 0;padding:12px;background:var(--tint);border:1px solid var(--rule);border-radius:4px;box-shadow:var(--sombra);position:relative}
+figure.plate::before,figure.diag::before{content:"";position:absolute;inset:5px;border:1px solid var(--rule);pointer-events:none;border-radius:2px}
+.plate-img{display:block;width:100%;padding:0;border:0;background:#1a1614;cursor:zoom-in;position:relative;z-index:1;border-radius:2px;overflow:hidden}
+.plate-img img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;transition:transform .5s ease}
+.plate-img:hover img{transform:scale(1.015)}
+figure.plate.retrato .plate-img img{max-height:460px}
+figcaption{font-size:15px;line-height:1.5;color:var(--ink);margin-top:10px;padding:0 4px;position:relative;z-index:1}
+.fig-n{font:700 13px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rub);margin-right:6px}
+.cred{display:block;color:var(--soft);font-size:13px;margin-top:4px}
+.cred a{color:var(--soft)}
+figure.diag{background:var(--bg)}
+.diag-svg{display:block;width:100%;height:auto;max-height:620px;position:relative;z-index:1}
+.diag-svg text{font-family:Alegreya,Georgia,serif}
+.diag-svg text.gl,.diag-svg .gl{font-family:"Segoe UI Symbol","Noto Sans Symbols","DejaVu Sans",sans-serif}
+.symg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.passos{list-style:none;margin:0;padding:6px 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;position:relative;z-index:1}
+.passos li{position:relative;padding:12px 12px 12px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--tint)}
+.passos .pn-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--rub);color:#fff;font:700 14px/1 Alegreya,serif;margin-bottom:6px}
+.passos b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;line-height:1.1}
+.passos b a{color:inherit}
+.passos small{display:block;color:var(--soft);font-size:14px;line-height:1.35;margin-top:4px}
+.passos.cadeia .pn-n{background:var(--gold)}
+.letras{display:grid;gap:12px;position:relative;z-index:1}
+.lg{display:grid;grid-template-columns:minmax(8em,12em) minmax(0,1fr);gap:12px;align-items:center;padding:10px;border:1px solid var(--rule);border-radius:8px;background:var(--tint)}
+.lg-h b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:21px}
+.lg-h small{color:var(--soft);font-size:14px}
+.lg-l{display:flex;flex-wrap:wrap;gap:6px}
+.lg-l span{display:grid;place-items:center;width:42px;height:46px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);font:30px/1 "Times New Roman","SBL Hebrew","Ezra SIL",serif;color:var(--c)}
+@media(max-width:520px){.lg{grid-template-columns:minmax(0,1fr)}}
+.tratados{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;position:relative;z-index:1}
+.tratados span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:6px;border:1px solid var(--rule);border-radius:6px;background:var(--tint);font:700 18px/1 "Cormorant Garamond",serif}
+.tratados span.dest{grid-column:span 2;background:var(--bg);border-color:var(--gold)}
+.tratados span.falta{border-style:dashed;color:var(--soft);background:none;text-decoration:line-through}
+.tratados small{font:400 12px/1.3 Alegreya,serif;color:var(--soft);text-align:center;margin-top:4px}
+/* quadros informativos */
+.quadro{margin:30px 0;padding:18px 20px;border:1px solid var(--rule);border-left:4px solid var(--gold);background:var(--tint);border-radius:4px}
+.quadro h3{font-size:24px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.quadro h3 .sym{width:26px;height:26px;color:var(--gold)}
+.quadro ul{margin:0;padding-left:1.1em}
+.quadro li{margin:0 0 10px}
+.quadro .src{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.quadro.rubro{border-left-color:var(--rub)}
+.cronolista{list-style:none;margin:0;padding:0;position:relative}
+.cronolista::before{content:"";position:absolute;left:5.4em;top:6px;bottom:6px;width:1px;background:var(--rule)}
+.cronolista li{display:grid;grid-template-columns:5em 1fr;gap:18px;padding:5px 0;align-items:baseline;position:relative}
+.cronolista li::after{content:"";position:absolute;left:calc(5.4em - 4px);top:14px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--gold)}
+.cronolista li.eu::after{background:var(--rub);border-color:var(--rub)}
+.cronolista b{font-weight:500;color:var(--gold);text-align:right;font-size:15px;white-space:nowrap}
+.cronolista li.eu span{font-weight:700}
+/* ficha lateral: sumário com destaque da seção atual */
+.box-toc{border-top:1px solid var(--rule);padding:10px 16px 14px;font-size:15px}
+.box-toc b{display:block;color:var(--soft);font-size:14px;font-weight:400;margin-bottom:4px}
+.box-toc a{display:block;padding:5px 0 5px 12px;border-left:2px solid var(--rule);color:var(--ink);text-decoration:none}
+.box-toc a.on{border-left-color:var(--rub);color:var(--rub)}
+.box-acts{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 14px}
+@media(max-width:899px){.box-toc{display:none}}
+/* cartões e grades novas */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17em),1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none;position:relative;overflow:hidden;transition:border-color .2s,transform .2s,box-shadow .2s}
+.card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 24px rgb(0 0 0/.08)}
+.card h3{font-size:26px;color:var(--ink)}
+.card p{margin:0;color:var(--soft);font-size:15px;line-height:1.45}
+.card .sym{width:44px;height:44px;color:var(--gold);margin-bottom:4px}
+.card .big{position:absolute;right:-26px;bottom:-26px;width:120px;height:120px;opacity:.08;margin:0}
+.card.thumb{padding:0}
+.card.thumb img{display:block;width:100%;height:160px;object-fit:cover;background:#1a1614}
+.card.thumb .in{padding:14px 16px 16px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.sec-h h2{font-size:clamp(30px,3.6vw,42px)}
+.sec-h p{margin:0;color:var(--soft)}
+.subcat{margin-top:30px}
+.subcat h2{font-size:30px;color:var(--rub);display:flex;align-items:center;gap:10px}
+.subcat>p{color:var(--soft);margin:2px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.letras-az{display:flex;flex-wrap:wrap;gap:4px;margin:-8px 0 22px;position:sticky;top:var(--hh,96px);background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--rule)}
+.letras-az a{display:grid;place-items:center;min-width:36px;min-height:36px;border-radius:6px;text-decoration:none;font:700 19px/1 "Cormorant Garamond",serif}
+.letras-az a:hover{background:var(--tint)}
+.home-duo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:860px){.home-duo{grid-template-columns:minmax(0,1fr)}}
+.folha{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;align-items:start;padding:20px;border:1px solid var(--rule);background:var(--tint);border-radius:6px;position:relative}
+.folha img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px;background:#1a1614}
+.folha h3{font-size:34px}
+.folha .k{font:700 13px/1 Alegreya,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--rub)}
+@media(max-width:520px){.folha{grid-template-columns:minmax(0,1fr)}.folha img{aspect-ratio:16/9}}
+.lista-simples{list-style:none;margin:0;padding:0}
+.lista-simples li{border-top:1px solid var(--rule)}
+.lista-simples li a{display:flex;justify-content:space-between;gap:12px;padding:9px 0;color:var(--ink);text-decoration:none}
+.lista-simples li a:hover{color:var(--rub)}
+.lista-simples small{color:var(--soft);font-size:14px;white-space:nowrap}
+.faixa-img{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 14px;scrollbar-width:thin}
+.faixa-img a{flex:0 0 auto;scroll-snap-align:start;width:180px;color:var(--bandink);text-decoration:none;font-size:14px;line-height:1.3}
+.faixa-img img{display:block;width:180px;height:220px;object-fit:cover;border-radius:3px;border:1px solid #3a302c;margin-bottom:6px;background:#211b19;transition:transform .3s}
+.faixa-img a:hover img{transform:translateY(-3px)}
+.galeria{columns:4 220px;column-gap:16px}
+.galeria figure{break-inside:avoid;margin:0 0 16px;padding:8px;border:1px solid var(--rule);background:var(--tint);border-radius:4px}
+.galeria figure .plate-img img{max-height:none}
+.galeria figcaption{font-size:14px;margin-top:8px}
+/* lightbox */
+dialog#lb{border:0;padding:0;background:transparent;max-width:min(96vw,1100px);max-height:96vh;color:#efe8dc}
+dialog#lb::backdrop{background:rgb(12 9 8/.88)}
+#lb .lb-in{display:flex;flex-direction:column;gap:10px;align-items:center}
+#lb img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:3px;background:#1a1614}
+#lb p{margin:0;max-width:60em;text-align:center;font-size:15px}
+#lb p a{color:#e2b955}
+#lb .lb-bar{display:flex;gap:8px}
+/* voltar ao topo */
+#topo{position:fixed;right:max(16px,2vw);bottom:18px;z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid var(--rule);background:var(--bg);color:var(--rub);cursor:pointer;box-shadow:0 6px 18px rgb(0 0 0/.15);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;transform:translateY(8px)}
+#topo.vis{opacity:1;pointer-events:auto;transform:none}
+#topo svg{width:22px;height:22px}
+/* busca */
+.res li.tipo{padding:8px 10px 2px;color:var(--soft);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.res li a.mais{color:var(--rub);font-size:15px}
+.res mark,.busca-res mark{background:light-dark(#f6e3b3,#4a3a15);color:inherit;border-radius:2px;padding:0 1px}
+.busca-res{list-style:none;padding:0;margin:0}
+.busca-res li{padding:14px 0;border-top:1px solid var(--rule)}
+.busca-res li a{font:700 24px/1.1 "Cormorant Garamond",serif;text-decoration:none}
+.busca-res li p{margin:4px 0 0;color:var(--soft);font-size:15px}
+/* formulários das ferramentas */
+.campo{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--soft)}
+.campo select,.campo input{font:16px Alegreya,Georgia,serif;min-height:44px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--rub);background:var(--rub);color:#fff;font:inherit;font-size:16px;cursor:pointer;text-decoration:none}
+.btn.sec{background:var(--bg);color:var(--rub)}
+.btn:hover{filter:brightness(1.08)}
+.nota{font-size:14px;color:var(--soft)}
+@media print{header,footer,#topo,.box-toc,.box-acts,.pn,.meta-art button{display:none!important}body{background:none}.art{grid-template-columns:1fr}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -166,17 +322,22 @@ footer .faixa{color:var(--gold);opacity:.6;padding:0 0 26px}
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#e2b955" stroke-width="1.6"/><path d="M20 4 34 28H6Z" fill="none" stroke="#ef6450" stroke-width="1.6"/><rect x="13" y="16" width="14" height="12" fill="none" stroke="#efe8dc" stroke-width="1.4"/><circle cx="20" cy="22" r="4" fill="#e2b955"/></svg>
       <span>Templo Esotérico</span>
     </a>
-    <nav class="top" aria-label="Principal">
+    <button class="hbtn menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="navtop" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <nav class="top" id="navtop" aria-label="Principal">
       <a href="#inicio">Início</a>
       <a href="#indice">Índice</a>
+      <a href="#explorar">Explorar</a>
+      <a href="#estante">Estante</a>
       <button id="rand" type="button">Aleatório</button>
     </nav>
     <div class="srch" role="search">
       <input id="q" type="search" placeholder="Buscar artigos (tecla /)" autocomplete="off" aria-label="Buscar artigos" aria-controls="res" aria-autocomplete="list">
       <ul id="res" class="res" role="listbox" hidden></ul>
     </div>
+    <button class="hbtn" id="tema" type="button" aria-label="Tema: automático" title="Tema: automático"></button>
   </div>
   <div class="faixa" data-faixa="planetas" aria-hidden="true"></div>
+  <div id="prog" aria-hidden="true"></div>
 </header>
 
 <main id="main"><div class="band wrap"><div class="loader"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#s-ouroboros"/></svg><p>Abrindo o códice…</p></div></div></main>
@@ -191,11 +352,19 @@ footer .faixa{color:var(--gold);opacity:.6;padding:0 0 26px}
     </div>
     <div>
       <p><a href="#indice">Índice de A a Z</a><br><a href="#cat-tradicoes">Tradições</a> · <a href="#cat-textos">Textos</a><br><a href="#cat-figuras">Figuras</a> · <a href="#cat-simbolos">Símbolos</a></p>
+      <p><a href="#explorar">Explorar</a> · <a href="#cronologia">Cronologia</a> · <a href="#mapa">Mapa</a><br><a href="#observatorio">Observatório</a> · <a href="#simbolario">Símbolos</a> · <a href="#gravuras">Gravuras</a></p>
+      <p class="nota">Gravuras e fotografias: domínio público ou CC0, via Wikimedia Commons. Cada legenda leva à página de origem.</p>
     </div>
   </div>
 </footer>
 
+<button id="topo" type="button" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<dialog id="lb" aria-label="Imagem ampliada"><div class="lb-in"><img alt=""><p></p><div class="lb-bar"><button class="btn sec" type="button" data-lb="-1">← Anterior</button><button class="btn" type="button" data-lb="0">Fechar</button><button class="btn sec" type="button" data-lb="1">Próxima →</button></div></div></dialog>
+
 <script src="artigos.js"></script>
+<script src="recursos/dados.js"></script>
+<script src="recursos/diagramas.js"></script>
+<script src="recursos/ferramentas.js"></script>
 <script>
 {
 const A = window.ARTIGOS || [], C = window.CATEGORIAS || [];
@@ -246,6 +415,56 @@ const temaCls = id => TEMA[id] ? ' class="has-sym"' : '';
 document.querySelectorAll('[data-faixa]').forEach(el => { el.innerHTML = (el.dataset.faixa === 'signos' ? ZOD_IDS : PL_IDS).map(id => sy(id)).join(''); });
 document.querySelectorAll('[data-wm]').forEach(el => { el.innerHTML = sy(el.dataset.wm); });
 const pt = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return [300 + r * Math.cos(a), 300 + r * Math.sin(a)]; };
+
+/* ───── Expansão: dados complementares, memória do leitor, grafo de citações ───── */
+Object.assign(TEMA, {'decanos': 'zodiaco', 'livro-dos-mortos': 'ankh', 'zohar': 'arvore-da-vida', 'zosimo': 'ouroboros', 'picatrix': 'heptagrama'});
+const DD = window.TEMPLO_DADOS || {};
+const GRAV = DD.gravuras || {};
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('te-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('te-' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const fav = {
+  list: () => store.get('fav', []).filter(id => byId[id]),
+  has: id => fav.list().includes(id),
+  toggle(id) { const l = fav.list(), i = l.indexOf(id); if (i < 0) l.unshift(id); else l.splice(i, 1); store.set('fav', l); return i < 0; }
+};
+const hist = {
+  list: () => store.get('hist', []).filter(h => byId[h.id]),
+  add(id) { const l = hist.list().filter(h => h.id !== id); l.unshift({id, t: Date.now()}); store.set('hist', l.slice(0, 80)); },
+  lidos: () => new Set(hist.list().map(h => h.id))
+};
+/* Quem cita quem: links [[id]] no texto e listas "ver também" */
+const OUT = {}, INN = {};
+A.forEach(a => { OUT[a.id] = new Set(); INN[a.id] = new Set(); });
+A.forEach(a => {
+  const txt = [a.lead, a.alt || '', ...a.secs.map(s => s[1]), ...(a.info || []).map(i => i[1])].join(' ');
+  for (const m of txt.matchAll(/\[\[([a-z0-9-]+)/g)) if (byId[m[1]] && m[1] !== a.id) OUT[a.id].add(m[1]);
+  (a.ver || []).forEach(v => { if (byId[v] && v !== a.id) OUT[a.id].add(v); });
+});
+A.forEach(a => OUT[a.id].forEach(b => INN[b].add(a.id)));
+const subOf = {};
+Object.values(DD.subcats || {}).forEach(L => L.forEach(s => s.artigos.forEach(id => { subOf[id] = s; })));
+const gravDe = id => Object.keys(GRAV).filter(k => GRAV[k].artigos.includes(id));
+let figN = 0;
+function plate(k, cls) {
+  const g = GRAV[k]; if (!g) return '';
+  const port = g.h > g.w * 1.15, alt = esc(plain(g.leg));
+  return `<figure class="plate rv${port ? ' retrato' : ''}${cls ? ' ' + cls : ''}"><button class="plate-img" type="button" data-g="${k}" aria-label="Ampliar imagem"><img src="imagens/${g.arq}" width="${g.w}" height="${g.h}" loading="lazy" decoding="async" alt="${alt}"></button><figcaption><span class="fig-n">Fig. ${++figN}</span>${fmt(g.leg)}<span class="cred">${esc(g.tipo)} · ${esc(g.data)} · <a href="${g.fonte}" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure>`;
+}
+function diag(k) {
+  const D = window.DIAGRAMAS; if (!D || !D[k]) return '';
+  const r = D[k]();
+  return `<figure class="diag rv">${r.html}<figcaption><span class="fig-n">Fig. ${++figN}</span>${fmt(r.leg)}</figcaption></figure>`;
+}
+const cardA = (a, nota) => `<a href="#${a.id}"${temaCls(a.id)}>${esc(a.t)}<small>${nota ? esc(nota) : esc(catOf[a.c].nome)}</small>${temaSym(a.id)}</a>`;
+const ICO = {
+  estrela: on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
+  elo: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  sol: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  lua: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4a8 8 0 1 0 5 13.5A7 7 0 0 1 15 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+  auto: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>`
+};
 
 function rotaSVG(full) {
   const R = 190, P = PL.map((p, i) => pt(R, i * 360 / 7));
@@ -324,9 +543,38 @@ function home() {
     <p class="sub">Cada ponto está em sua data real. Repare como a maior parte da produção se concentra nos primeiros séculos da era cristã, no Egito romano, e renasce na Europa do século XV.</p>
     <div class="fig" id="tlfig"><svg id="tlsvg" aria-hidden="true"></svg></div>
     <ol>${ev.map((a, k) => `<li><a href="#${a.id}" data-e="${k}"><b>${fmtAno(a.ano)}</b><span>${esc(a.anoTxt || a.t)}</span></a></li>`).join('')}</ol>
-  </div></section>`;
+    <p style="margin-top:22px"><a class="btn" href="#cronologia">Abrir a cronologia ilustrada →</a></p>
+  </div></section>
+  ${homeExtra()}`;
   bindPlanets(main, () => go('sete-planetas'));
   drawTL(ev);
+}
+
+/* Acréscimos da página inicial: folha do dia, leituras recentes, instrumentos, gravuras */
+function homeExtra() {
+  const hoje = new Date(), dia = Math.floor((hoje - new Date(hoje.getFullYear(), 0, 0)) / 864e5) + hoje.getFullYear() * 366;
+  const ordem = A.slice().sort(sortPt), fa = ordem[dia % ordem.length], fg = gravDe(fa.id)[0];
+  const img = fg ? `<img src="imagens/${GRAV[fg].arq}" alt="" loading="lazy">` : `<div style="aspect-ratio:3/4;display:grid;place-items:center;color:var(--gold)">${sy(TEMA[fa.id] || 'estrela-oito')}</div>`;
+  const h = hist.list().slice(0, 6);
+  const quando = t => { const d = Math.round((Date.now() - t) / 864e5); return d < 1 ? 'hoje' : d === 1 ? 'ontem' : `há ${d} dias`; };
+  const lista = h.length
+    ? `<h2 style="font-size:30px;margin-bottom:10px">Continue lendo</h2><ul class="lista-simples">${h.map(x => `<li><a href="#${x.id}">${esc(byId[x.id].t)}<small>${quando(x.t)}</small></a></li>`).join('')}</ul><p class="nota" style="margin-top:10px"><a href="#estante">Sua estante: favoritos e histórico →</a></p>`
+    : `<h2 style="font-size:30px;margin-bottom:10px">Por onde começar</h2><ul class="lista-simples">${['hermetismo', 'cabala', 'alquimia', 'sete-planetas', 'neoplatonismo', 'gnosticismo'].filter(id => byId[id]).map(id => `<li><a href="#${id}">${esc(byId[id].t)}<small>${esc(catOf[byId[id].c].nome)}</small></a></li>`).join('')}</ul>`;
+  const F = window.TEMPLO_FERRAMENTAS || [];
+  const tiras = Object.keys(GRAV).map(k => { const g = GRAV[k], alvo = g.artigos[0] || 'gravuras'; return `<a href="#${alvo}"><img src="imagens/${g.arq}" alt="" loading="lazy" decoding="async">${esc(g.tipo)}, ${esc(g.data)}${g.artigos[0] ? ` · ${esc(byId[g.artigos[0]].t)}` : ''}</a>`; }).join('');
+  return `<section class="band"><div class="wrap home-duo">
+      <article class="folha rv"><a href="#${fa.id}" tabindex="-1" aria-hidden="true">${img}</a><div><span class="k">Folha do dia</span><h3 style="margin:8px 0"><a href="#${fa.id}" style="color:inherit;text-decoration:none">${esc(fa.t)}</a></h3><p style="margin:0 0 12px">${fmt(fa.lead)}</p><a class="btn sec" href="#${fa.id}">Ler o artigo</a></div></article>
+      <div class="rv">${lista}</div>
+    </div></section>
+    <section class="band wmh" style="padding-top:0">${wm('estrela-oito', 'left:-260px;top:-80px')}<div class="wrap">
+      ${orn()}
+      <div class="sec-h" style="margin-top:26px"><h2>Gabinete de instrumentos</h2><p>Ferramentas para percorrer o saber antigo por outros caminhos.</p></div>
+      <div class="cards">${F.map(t => `<a class="card rv" href="#${t.id}">${sy(t.sym)}<h3>${esc(t.nome)}</h3><p>${esc(t.desc)}</p>${sy(t.sym, 'big')}</a>`).join('')}</div>
+    </div></section>
+    <section class="band tl"><div class="wrap">
+      <div class="sec-h"><h2>Gravuras, manuscritos e relíquias</h2><p class="sub" style="margin:0"><a href="#gravuras" style="color:#e2b955">Ver a galeria completa →</a></p></div>
+      <div class="faixa-img">${tiras}</div>
+    </div></section>`;
 }
 
 let tlObs = null;
@@ -336,11 +584,13 @@ function drawTL(ev) {
   if (!s) return;
   const ERAS = [[-2400,-800,'Egito faraônico'],[-800,-323,'Grécia clássica'],[-323,-30,'Helenismo'],[-30,476,'Roma'],[476,1400,'Idade Média'],[1400,1650,'Renascimento']];
   const draw = () => {
+    if (!s.isConnected || !s.clientWidth) return;
     const W = s.clientWidth, H = s.clientHeight, L = 8, Rm = 8, x = y => L + (y + 2400) / 4050 * (W - L - Rm);
     const narrow = W < 520;
     let o = '';
     ERAS.forEach(([a, b, n], k) => {
       const x1 = x(a), x2 = x(b), w = x2 - x1;
+      if (w < 3) return;
       o += `<rect x="${x1}" y="${H - 64}" width="${w - 2}" height="34" fill="${k % 2 ? '#2a2220' : '#3a2e2a'}"/>`;
       if (w > n.length * 7.6 + 10) o += `<text x="${x1 + 8}" y="${H - 42}" font-size="14" fill="#d8cdbf">${n}</text>`;
     });
@@ -373,20 +623,75 @@ function article(a) {
   const same = A.filter(x => x.c === a.c).sort(sortPt), i = same.indexOf(a);
   const prev = same[(i - 1 + same.length) % same.length], next = same[(i + 1) % same.length];
   const fig = a.fig && FIG[a.fig] ? `<div class="figb">${FIG[a.fig]()}</div>` : '';
+  /* acréscimos: subcategoria, tempo de leitura, figuras intercaladas nas seções */
+  const sc = subOf[a.id], lidoAntes = hist.lidos().has(a.id);
+  const palavras = plain([a.lead, ...a.secs.map(s => s[1])].join(' ')).split(/\s+/).length;
+  const gv = gravDe(a.id), dg = ((window.DIAGRAMAS_ARTIGO || {})[a.id] || []).filter(k => window.DIAGRAMAS && DIAGRAMAS[k]);
+  let gi = 0, di = 0;
+  const figLead = gv[gi] ? plate(gv[gi++]) : '';
+  const secsHTML = a.secs.map((s, k) => {
+    let extra = '';
+    if (k % 2 === 0) extra = dg[di] ? diag(dg[di++]) : (k > 0 && gv[gi] ? plate(gv[gi++]) : '');
+    else extra = gv[gi] ? plate(gv[gi++]) : (dg[di] ? diag(dg[di++]) : '');
+    return `<h2 id="s-${k}">${esc(s[0])}</h2><p>${fmt(s[1])}</p>${extra}`;
+  }).join('') + dg.slice(di).map(diag).join('');
+  const galeria = gv.slice(gi);
+  /* curiosidades documentadas */
+  const cur = (DD.curiosidades || {})[a.id] || [];
+  const curHTML = cur.length ? `<aside class="quadro rv"><h3>${sy('olho-providencia')}Curiosidades documentadas</h3><ul>${cur.map(([t, s]) => `<li>${fmt(t)}<span class="src">Fonte: ${fmt(s)}</span></li>`).join('')}</ul></aside>` : '';
+  /* contexto histórico: este artigo e seus vizinhos na linha do tempo */
+  const viz = new Set([...(a.ver || []), ...OUT[a.id], ...INN[a.id]]);
+  let cro = [];
+  if (a.ano != null) cro.push({ano: a.ano, txt: a.anoTxt || a.t, eu: 1});
+  (DD.eventos || []).forEach(([ano, txt, art]) => { if (art === a.id) cro.push({ano, txt, eu: 1}); });
+  viz.forEach(id => { const r = byId[id]; if (r && r.ano != null) cro.push({ano: r.ano, txt: r.anoTxt || r.t, id}); });
+  const vistos = new Set();
+  cro = cro.filter(x => { const k = x.ano + plain(x.txt); if (vistos.has(k)) return false; vistos.add(k); return true; }).sort((x, y) => x.ano - y.ano);
+  if (cro.length > 11) { const meus = cro.filter(x => x.eu), ref = meus.length ? meus.reduce((s, x) => s + x.ano, 0) / meus.length : 0; cro = [...meus, ...cro.filter(x => !x.eu).sort((x, y) => Math.abs(x.ano - ref) - Math.abs(y.ano - ref)).slice(0, Math.max(3, 11 - meus.length))].sort((x, y) => x.ano - y.ano); }
+  const croHTML = cro.length >= 3 ? `<section class="quadro rubro rv"><h3>${sy('ouroboros')}Contexto histórico</h3><ol class="cronolista">${cro.map(x => `<li class="${x.eu ? 'eu' : ''}"><b>${fmtAno(x.ano)}</b><span>${x.id ? `<a href="#${x.id}">${fmt(x.txt)}</a>` : fmt(x.txt)}</span></li>`).join('')}</ol><p class="nota" style="margin:10px 0 0">Em destaque, os marcos deste artigo; os demais vêm de artigos ligados a ele. <a href="#cronologia">Cronologia completa →</a></p></section>` : '';
+  /* instrumentos ligados ao tema */
+  const lug = (DD.lugares || []).filter(l => l.art.includes(a.id));
+  const tools = [];
+  if (a.c === 'tradicoes' && DD.comparador && DD.comparador.tradicoes[a.id]) { const outra = (a.ver || []).find(v => DD.comparador.tradicoes[v]) || 'hermetismo'; tools.push(`<a class="chip" href="#comparador/${a.id},${outra === a.id ? 'neoplatonismo' : outra}">${sy('vesica-piscis')}Comparar tradições</a>`); }
+  if (['astrologia', 'sete-planetas', 'decanos', 'picatrix', 'mitraismo'].includes(a.id)) tools.push(`<a class="chip" href="#observatorio">${sy('zodiaco')}O céu de hoje no Observatório</a>`);
+  if (lug.length) tools.push(`<a class="chip" href="#mapa/${lug[0].id}">${sy('estrela-oito')}No mapa: ${esc(lug.map(l => l.n).slice(0, 3).join(', '))}</a>`);
+  if (DD.genealogia && DD.genealogia.nos.some(n => n.id === a.id)) tools.push(`<a class="chip" href="#genealogia/${a.id}">${sy('arvore-da-vida')}Na genealogia das tradições</a>`);
+  if ((DD.quiz || []).some(q => q.art === a.id)) tools.push(`<a class="chip" href="#quiz/${a.id}">${sy('tetraktys')}Teste seus conhecimentos</a>`);
+  /* citado em e recomendações */
+  const citado = [...INN[a.id]].filter(id => !(a.ver || []).includes(id)).map(id => byId[id]).sort(sortPt);
+  const lidos = hist.lidos(), jaVer = new Set([...(a.ver || []), a.id]);
+  const rec = A.filter(x => !jaVer.has(x.id)).map(x => {
+    let s = 0, why = '';
+    if (OUT[a.id].has(x.id)) { s += 3; why = 'citado neste artigo'; }
+    if (OUT[x.id].has(a.id)) { s += 3; why = why || 'cita este artigo'; }
+    const comuns = [...OUT[x.id]].filter(id => OUT[a.id].has(id)).length; s += comuns * .8; if (!why && comuns > 1) why = `${comuns} temas em comum`;
+    if (sc && subOf[x.id] === sc) { s += 1.5; why = why || sc.nome; }
+    if (x.c === a.c) s += .4;
+    if (lidos.has(x.id)) s -= 2.5;
+    return {x, s, why: why || catOf[x.c].nome};
+  }).filter(r => r.s > 0.5).sort((p, q) => q.s - p.s).slice(0, 3);
   main.innerHTML = `<section class="band"><div class="wrap">
-    <div class="crumb"><a href="#inicio">Início</a> › <a href="#cat-${c.id}">${esc(c.nome)}</a></div>
+    <div class="crumb"><a href="#inicio">Início</a> › <a href="#cat-${c.id}">${esc(c.nome)}</a>${sc ? ` › ${esc(sc.nome)}` : ''}</div>
     <div class="art">
       <article class="body">
         <h1>${esc(a.t)}</h1>
+        <div class="meta-art"><span>${Math.max(1, Math.round(palavras / 200))} min de leitura</span><span class="sep">·</span><span>${a.secs.length} seções</span>${gv.length + dg.length ? `<span class="sep">·</span><span>${gv.length + dg.length} ${gv.length + dg.length > 1 ? 'ilustrações' : 'ilustração'}</span>` : ''}${lidoAntes ? '<span class="sep">·</span><span>já lido</span>' : ''}</div>
         ${a.alt ? `<p class="alt">${fmt(a.alt)}</p>` : ''}
         <p class="lead">${fmt(a.lead)}</p>
+        ${figLead}
         <nav class="toc" aria-label="Seções"><b>Seções</b>${a.secs.map((s, k) => `<a href="#${a.id}" data-s="${k}">${esc(s[0])}</a>`).join('')}</nav>
-        ${a.secs.map((s, k) => `<h2 id="s-${k}">${esc(s[0])}</h2><p>${fmt(s[1])}</p>`).join('')}
+        ${secsHTML}
+        ${curHTML}
+        ${croHTML}
+        ${tools.length ? `<div class="chips rv" style="margin-top:22px">${tools.join('')}</div>` : ''}
         ${orn()}
         <h2>Ver também</h2>
         <div class="see">${(a.ver || []).filter(v => byId[v]).map(v => `<a href="#${v}"${temaCls(v)}>${esc(byId[v].t)}<small>${esc(catOf[byId[v].c].nome)}</small>${temaSym(v)}</a>`).join('')}</div>
+        ${citado.length ? `<h2>Citado em</h2><p>${citado.map(x => `<a href="#${x.id}">${esc(x.t)}</a>`).join(' · ')}</p>` : ''}
+        ${rec.length ? `<h2>Continue a leitura</h2><div class="see">${rec.map(r => cardA(r.x, r.why)).join('')}</div>` : ''}
         <h2>Leituras</h2>
         <ul class="fontes">${(a.fontes || []).map(f => `<li>${fmt(f)}</li>`).join('')}</ul>
+        ${galeria.length ? `<h2>Galeria</h2><div class="galeria">${galeria.map(k => plate(k)).join('')}</div>` : ''}
         <div class="pn">
           <a href="#${prev.id}"><small>Anterior em ${esc(c.nome)}</small>← ${esc(prev.t)}</a>
           <a href="#${next.id}" style="text-align:right"><small>Próximo em ${esc(c.nome)}</small>${esc(next.t)} →</a>
@@ -394,20 +699,31 @@ function article(a) {
       </article>
       <aside class="box" aria-label="Ficha">
         <h3>${esc(a.t)}${temaSym(a.id)}</h3>${fig}
-        <dl><dt>Categoria</dt><dd><a href="#cat-${c.id}">${esc(c.nome)}</a></dd>${(a.info || []).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${fmt(v)}</dd>`).join('')}${a.ano != null ? `<dt>Na linha do tempo</dt><dd>${fmtAno(a.ano)}</dd>` : ''}</dl>
+        <dl><dt>Categoria</dt><dd><a href="#cat-${c.id}">${esc(c.nome)}</a></dd>${sc ? `<dt>Subcategoria</dt><dd>${esc(sc.nome)}</dd>` : ''}${(a.info || []).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${fmt(v)}</dd>`).join('')}${a.ano != null ? `<dt>Na linha do tempo</dt><dd>${fmtAno(a.ano)}</dd>` : ''}</dl>
+        <div class="box-acts"><button class="chip" type="button" data-fav="${a.id}" aria-pressed="${fav.has(a.id)}">${ICO.estrela(fav.has(a.id))}<span>${fav.has(a.id) ? 'Na estante' : 'Guardar'}</span></button><button class="chip" type="button" data-copiar>${ICO.elo}<span>Copiar link</span></button></div>
+        <nav class="box-toc" aria-label="Neste artigo"><b>Neste artigo</b>${a.secs.map((s, k) => `<a href="#${a.id}" data-s="${k}">${esc(s[0])}</a>`).join('')}</nav>
       </aside>
     </div></div></section>`;
-  main.querySelectorAll('.toc a').forEach(l => l.addEventListener('click', e => { e.preventDefault(); document.getElementById('s-' + l.dataset.s).scrollIntoView({behavior: 'smooth'}); }));
+  main.querySelectorAll('.toc a, .box-toc a').forEach(l => l.addEventListener('click', e => { e.preventDefault(); document.getElementById('s-' + l.dataset.s).scrollIntoView({behavior: 'smooth'}); }));
   if (a.fig === 'heptagrama') bindPlanets(main, () => {});
 }
 
 function category(c) {
   const items = A.filter(a => a.c === c.id).sort(sortPt);
+  /* subcategorias: os mesmos cartões, agrupados; artigos sem subcategoria vão para "Outros" */
+  const subs = (DD.subcats || {})[c.id] || [];
+  const card = a => `<a href="#${a.id}"${temaCls(a.id)}>${esc(a.t)}<small>${esc(plain(a.lead).split('. ')[0])}.</small>${temaSym(a.id)}</a>`;
+  const usados = new Set(subs.flatMap(s => s.artigos));
+  const resto = items.filter(a => !usados.has(a.id));
+  const grupos = subs.length
+    ? subs.map(s => `<section class="subcat rv" id="sub-${s.id}"><h2>${esc(s.nome)}</h2><p>${esc(s.desc)} · ${s.artigos.filter(id => byId[id]).length} artigos</p><div class="see">${s.artigos.filter(id => byId[id]).map(id => card(byId[id])).join('')}</div></section>`).join('') + (resto.length ? `<section class="subcat"><h2>Outros</h2><div class="see">${resto.map(card).join('')}</div></section>` : '')
+    : `<div class="see">${items.map(card).join('')}</div>`;
   main.innerHTML = `<section class="band wmh">${wm('flor-da-vida', 'right:-260px;top:-240px')}<div class="wrap">
     <div class="crumb"><a href="#inicio">Início</a> › Categorias</div>
     <div class="pageh"><h1>${esc(c.nome)}</h1><p>${esc(c.desc)}. ${items.length} artigos.</p></div>
     ${orn()}
-    <div class="see">${items.map(a => `<a href="#${a.id}"${temaCls(a.id)}>${esc(a.t)}<small>${esc(plain(a.lead).split('. ')[0])}.</small>${temaSym(a.id)}</a>`).join('')}</div>
+    ${subs.length ? `<div class="chips" role="navigation" aria-label="Subcategorias">${subs.map(s => `<button class="chip" type="button" data-ir="sub-${s.id}">${esc(s.nome)}</button>`).join('')}${C.filter(x => x.id !== c.id).map(x => `<a class="chip" href="#cat-${x.id}" style="border-style:dashed">${esc(x.nome)} →</a>`).join('')}</div>` : ''}
+    ${grupos}
   </div></section>`;
 }
 
@@ -417,41 +733,171 @@ function indexView() {
   main.innerHTML = `<section class="band wmh">${wm('zodiaco', 'right:-280px;top:-220px')}<div class="wrap">
     <div class="pageh"><h1>Índice de A a Z</h1><p>Todos os ${A.length} artigos, em ordem alfabética.</p></div>
     ${orn()}
-    <div class="az">${Object.keys(groups).map(L => `<section><h2>${L}</h2><ul>${groups[L].map(a => `<li><a href="#${a.id}">${esc(a.t)}</a> <small>${esc(catOf[a.c].nome)}</small></li>`).join('')}</ul></section>`).join('')}</div>
+    <nav class="letras-az" aria-label="Letras">${Object.keys(groups).map(L => `<a href="#indice" data-ir="az-${L}">${L}</a>`).join('')}</nav>
+    <div class="az">${Object.keys(groups).map(L => `<section id="az-${L}"><h2>${L}</h2><ul>${groups[L].map(a => `<li><a href="#${a.id}">${esc(a.t)}</a> <small>${esc(catOf[a.c].nome)}</small></li>`).join('')}</ul></section>`).join('')}</div>
   </div></section>`;
 }
 
 function notFound(h) {
+  document.title = "Página não encontrada · Templo Esotérico";
   main.innerHTML = `<section class="band"><div class="wrap pageh"><h1>Página não encontrada</h1><p>Nenhum artigo se chama “${esc(h)}”. Tente a busca no topo ou o <a href="#indice">índice</a>.</p></div></section>`;
 }
 
+const R = window.TEMPLO_ROTAS = window.TEMPLO_ROTAS || {};
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
+  const [rn, ...rp] = h.split('/');
+  figN = 0;
   if (!h || h === 'inicio') { home(); document.title = 'Templo Esotérico'; }
   else if (h === 'indice') { indexView(); document.title = 'Índice · Templo Esotérico'; }
   else if (h.startsWith('cat-') && catOf[h.slice(4)]) { category(catOf[h.slice(4)]); document.title = catOf[h.slice(4)].nome + ' · Templo Esotérico'; }
-  else if (byId[h]) { article(byId[h]); document.title = byId[h].t + ' · Templo Esotérico'; }
+  else if (byId[h]) { article(byId[h]); document.title = byId[h].t + ' · Templo Esotérico'; hist.add(h); }
+  else if (R[rn]) { let t; try { t = R[rn].render(rp.join('/'), window.TEMPLO); } catch (err) { console.error(err); main.innerHTML = `<section class="band"><div class="wrap pageh"><h1>${esc(R[rn].nome)}</h1><p>Este instrumento não pôde ser aberto neste navegador.</p></div></section>`; } document.title = (t || R[rn].nome) + ' · Templo Esotérico'; }
   else notFound(h);
   window.scrollTo(0, 0);
+  depois(h ? (h.startsWith('cat-') ? 'cat' : rn) : 'inicio');
 }
 function go(id) { if (location.hash === '#' + id) route(); else location.hash = id; }
 window.addEventListener('hashchange', route);
 
-/* ───── Busca ───── */
+/* ───── Depois de cada página: transição, menu ativo, revelação, sumário ───── */
+const rvObs = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); rvObs.unobserve(e.target); } }), {rootMargin: '0px 0px -30px 0px'}) : null;
+function reveal() { main.querySelectorAll('.rv:not(.vis)').forEach(el => rvObs ? rvObs.observe(el) : el.classList.add('vis')); }
+const navtop = document.getElementById('navtop'), menuBtn = document.getElementById('menu');
+function depois(rn) {
+  main.classList.remove('entra'); void main.offsetWidth; main.classList.add('entra');
+  navtop.querySelectorAll('a').forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + rn));
+  navtop.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
+  reveal();
+  onScroll();
+}
+menuBtn.addEventListener('click', () => { const o = navtop.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); });
+const prog = document.getElementById('prog'), topo = document.getElementById('topo');
+let rafS = 0;
+function onScroll() {
+  rafS = 0;
+  topo.classList.toggle('vis', scrollY > 900);
+  const art = main.querySelector('article.body');
+  if (art) { const r = art.getBoundingClientRect(), tot = Math.max(1, r.height - innerHeight * .5); prog.style.width = Math.min(100, Math.max(0, -r.top / tot * 100)) + '%'; } else prog.style.width = '0';
+  const hs = main.querySelectorAll('.body h2[id^="s-"]');
+  if (hs.length) { let cur = 0; hs.forEach((h, k) => { if (h.getBoundingClientRect().top < 170) cur = k; }); main.querySelectorAll('.box-toc a').forEach((l, k) => l.classList.toggle('on', k === cur)); }
+}
+addEventListener('scroll', () => { if (!rafS) rafS = requestAnimationFrame(onScroll); }, {passive: true});
+topo.addEventListener('click', () => scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
+const hdr = document.querySelector('header');
+const medeHeader = () => document.documentElement.style.setProperty('--hh', hdr.offsetHeight + 'px');
+addEventListener('resize', medeHeader); medeHeader();
+
+/* ───── Tema: automático, claro, escuro ───── */
+const temaBtn = document.getElementById('tema'), TEMAS = [['auto', 'automático'], ['light', 'claro'], ['dark', 'escuro']];
+function aplicaTema(t) {
+  if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
+  const n = (TEMAS.find(x => x[0] === t) || TEMAS[0])[1];
+  temaBtn.innerHTML = t === 'light' ? ICO.sol : t === 'dark' ? ICO.lua : ICO.auto;
+  temaBtn.title = 'Tema: ' + n; temaBtn.setAttribute('aria-label', 'Tema: ' + n + '. Trocar');
+}
+aplicaTema(store.get('tema', 'auto'));
+temaBtn.addEventListener('click', () => { const i = TEMAS.findIndex(x => x[0] === (document.documentElement.dataset.theme || 'auto')); const t = TEMAS[(i + 1) % 3][0]; store.set('tema', t); aplicaTema(t); });
+
+/* ───── Lightbox das gravuras ───── */
+const lb = document.getElementById('lb');
+let lbSet = [], lbI = 0;
+function lbShow() {
+  const g = GRAV[lbSet[lbI]], img = lb.querySelector('img');
+  img.src = 'imagens/' + g.arq; img.alt = plain(g.leg);
+  lb.querySelector('p').innerHTML = `${fmt(g.leg)} <a href="${g.fonte}" target="_blank" rel="noopener">Fonte</a>${g.artigos[0] && location.hash.slice(1) !== g.artigos[0] ? ` · <a href="#${g.artigos[0]}" data-lbfecha>Ler: ${esc(byId[g.artigos[0]].t)}</a>` : ''}`;
+  lb.querySelectorAll('[data-lb="-1"],[data-lb="1"]').forEach(b => { b.hidden = lbSet.length < 2; });
+}
+function lightbox(btn) {
+  lbSet = [...new Set([...main.querySelectorAll('.plate-img[data-g]')].map(b => b.dataset.g))];
+  lbI = Math.max(0, lbSet.indexOf(btn.dataset.g));
+  lbShow();
+  if (lb.showModal) lb.showModal(); else window.open('imagens/' + GRAV[lbSet[lbI]].arq, '_blank');
+}
+lb.addEventListener('click', e => {
+  if (e.target.closest('[data-lbfecha]')) { lb.close(); return; }
+  const b = e.target.closest('[data-lb]');
+  if (b) { const d = +b.dataset.lb; if (!d) lb.close(); else { lbI = (lbI + d + lbSet.length) % lbSet.length; lbShow(); } }
+  else if (e.target === lb) lb.close();
+});
+lb.addEventListener('keydown', e => { if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && lbSet.length > 1) { lbI = (lbI + (e.key === 'ArrowRight' ? 1 : -1) + lbSet.length) % lbSet.length; lbShow(); } });
+
+/* ───── Cliques delegados: favoritos, copiar link, rolar até, ampliar ───── */
+document.addEventListener('click', e => {
+  const fv = e.target.closest('[data-fav]');
+  if (fv) { const on = fav.toggle(fv.dataset.fav); fv.setAttribute('aria-pressed', String(on)); fv.innerHTML = ICO.estrela(on) + `<span>${on ? 'Na estante' : 'Guardar'}</span>`; return; }
+  const cp = e.target.closest('[data-copiar]');
+  if (cp) { const s = cp.querySelector('span'); const ok = () => { s.textContent = 'Link copiado'; setTimeout(() => { s.textContent = 'Copiar link'; }, 2200); }; try { navigator.clipboard.writeText(location.href).then(ok, () => prompt('Copie o link:', location.href)); } catch (err) { prompt('Copie o link:', location.href); } return; }
+  const ir = e.target.closest('[data-ir]');
+  if (ir) { e.preventDefault(); const t = document.getElementById(ir.dataset.ir); if (t) t.scrollIntoView({behavior: 'smooth'}); return; }
+  const pg = e.target.closest('.plate-img[data-g]');
+  if (pg) lightbox(pg);
+});
+
+/* ───── Busca global: artigos, categorias, instrumentos e símbolos ───── */
 const q = document.getElementById('q'), res = document.getElementById('res');
-const idx = A.map(a => ({a, t: norm(a.t + ' ' + (a.alt || '')), b: norm(a.lead + ' ' + a.secs.map(s => s.join(' ')).join(' ') + ' ' + (a.info || []).flat().join(' '))}));
+const SL = window.SIMBOLOS ? SIMBOLOS.lista : {}, SD = DD.simbolos || {};
+const corpo = a => plain(a.lead + ' ' + a.secs.map(s => s[1]).join(' '));
+const idx = [
+  ...A.map(a => ({tipo: 'Artigos', href: '#' + a.id, t: a.t, sub: catOf[a.c].nome + (a.alt ? ' · ' + plain(a.alt) : ''), nt: norm(a.t + ' ' + (a.alt || '')), nb: norm(a.lead + ' ' + a.secs.map(s => s.join(' ')).join(' ') + ' ' + (a.info || []).flat().join(' ') + ' ' + gravDe(a.id).map(k => GRAV[k].leg).join(' ')), body: corpo(a)})),
+  ...C.map(c => ({tipo: 'Categorias', href: '#cat-' + c.id, t: c.nome, sub: c.desc, nt: norm(c.nome), nb: norm(c.desc)})),
+  ...Object.entries(DD.subcats || {}).flatMap(([cid, L]) => L.map(s => ({tipo: 'Categorias', href: '#cat-' + cid, t: s.nome, sub: 'em ' + catOf[cid].nome, nt: norm(s.nome), nb: norm(s.desc)}))),
+  ...(window.TEMPLO_FERRAMENTAS || []).map(f => ({tipo: 'Instrumentos', href: '#' + f.id, t: f.nome, sub: f.desc, nt: norm(f.nome + ' ' + (f.chaves || '')), nb: norm(f.desc)})),
+  ...Object.keys(SL).map(id => ({tipo: 'Símbolos', href: '#simbolario/' + id, t: SL[id][0], sub: SD[id] ? plain(SD[id][0]) : 'Símbolo', nt: norm(SL[id][0] + ' ' + id.replace(/-/g, ' ')), nb: norm(SD[id] ? SD[id][0] : '')}))
+];
+const TIPOS = ['Artigos', 'Categorias', 'Instrumentos', 'Símbolos'];
+function lev(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 9;
+  let p = Array.from({length: b.length + 1}, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; }
+  return p[b.length];
+}
+function pontua(o, terms) {
+  let sc = 0;
+  for (const t of terms) {
+    if (o.nt.includes(t)) sc += (o.nt.startsWith(t) ? 10 : new RegExp('(^|[^a-z0-9])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(o.nt) ? 8 : 5);
+    else if (o.nb.includes(t)) sc += 1 + Math.min(3, o.nb.split(t).length - 2);
+    else if (t.length >= 4 && o.nt.split(/[^a-z0-9]+/).some(w => w && lev(w, t) <= (t.length >= 7 ? 2 : 1))) sc += 4;
+    else return null;
+  }
+  return sc + (o.tipo === 'Artigos' ? .5 : 0);
+}
+/* realce sem acentos: mapeia cada caractere do texto à sua forma normalizada */
+function marca(txt, terms) {
+  let n = '', map = [];
+  for (let i = 0; i < txt.length; i++) { const c = txt[i].normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); for (const ch of c) { n += ch; map.push(i); } }
+  const on = new Array(txt.length).fill(false);
+  terms.forEach(t => { if (t.length < 2) return; let p = n.indexOf(t); while (p >= 0) { for (let k = p; k < p + t.length; k++) on[map[k]] = true; p = n.indexOf(t, p + t.length); } });
+  let out = '', open = false;
+  for (let i = 0; i < txt.length; i++) { if (on[i] && !open) { out += '<mark>'; open = true; } if (!on[i] && open) { out += '</mark>'; open = false; } out += esc(txt[i]); }
+  return out + (open ? '</mark>' : '');
+}
+function trecho(o, terms) {
+  if (!o.body) return marca(o.sub, terms);
+  const nb = o.body.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  let p = -1; for (const t of terms) { p = nb.indexOf(t); if (p >= 0) break; }
+  if (p < 0) return marca(o.body.slice(0, 150), terms) + (o.body.length > 150 ? ' …' : '');
+  const ini = Math.max(0, p - 60), fim = Math.min(o.body.length, p + 90);
+  return (ini ? '… ' : '') + marca(o.body.slice(ini, fim), terms) + (fim < o.body.length ? ' …' : '');
+}
+function buscar(texto) {
+  const s = norm(texto.trim()); if (!s) return {terms: [], todos: []};
+  const terms = s.split(/\s+/).filter(Boolean);
+  const todos = idx.map(o => ({o, sc: pontua(o, terms)})).filter(h => h.sc != null).sort((x, y) => y.sc - x.sc);
+  return {terms, todos};
+}
 let hits = [], sel = 0;
 function search() {
-  const s = norm(q.value.trim());
+  const s = q.value.trim();
   if (!s) { res.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
-  const terms = s.split(/\s+/);
-  hits = idx.map(o => {
-    let sc = 0;
-    for (const t of terms) { if (o.t.includes(t)) sc += o.t.startsWith(t) ? 10 : 6; else if (o.b.includes(t)) sc += 1 + Math.min(3, o.b.split(t).length - 2); else return null; }
-    return {a: o.a, sc};
-  }).filter(Boolean).sort((x, y) => y.sc - x.sc).slice(0, 8);
+  const {terms, todos} = buscar(s);
+  const lim = {Artigos: 6, Categorias: 2, Instrumentos: 2, 'Símbolos': 3};
+  hits = []; let html = '';
+  TIPOS.forEach(tp => { const L = todos.filter(h => h.o.tipo === tp).slice(0, lim[tp]); if (!L.length) return; html += `<li class="tipo" role="presentation">${tp}</li>`; L.forEach(h => { html += `<li role="option"><a href="${h.o.href}" data-k="${hits.length}">${marca(h.o.t, terms)}<small>${h.o.tipo === 'Artigos' && !norm(h.o.t + ' ' + h.o.sub).includes(terms[0]) ? trecho(h.o, terms) : marca(h.o.sub, terms)}</small></a></li>`; hits.push(h.o.href); }); });
+  if (todos.length) { html += `<li role="option"><a class="mais" href="#busca/${encodeURIComponent(s)}" data-k="${hits.length}">Ver ${todos.length === 1 ? "o resultado" : `todos os ${todos.length} resultados`} para “${esc(s)}” →</a></li>`; hits.push('#busca/' + encodeURIComponent(s)); }
   sel = 0;
-  res.innerHTML = hits.length ? hits.map((h, k) => `<li role="option"><a href="#${h.a.id}" class="${k === sel ? 'on' : ''}">${esc(h.a.t)}<small>${esc(catOf[h.a.c].nome)} · ${esc(plain(h.a.alt || ''))}</small></a></li>`).join('') : `<li class="none">Nada encontrado para “${esc(q.value)}”.</li>`;
+  res.innerHTML = html || `<li class="none">Nada encontrado para “${esc(s)}”. Tente outra grafia ou o <a href="#indice">índice</a>.</li>`;
+  res.querySelectorAll('a[data-k]').forEach(l => l.classList.toggle('on', +l.dataset.k === sel));
   res.hidden = false; q.setAttribute('aria-expanded', 'true');
 }
 function close() { res.hidden = true; q.setAttribute('aria-expanded', 'false'); }
@@ -459,21 +905,44 @@ q.addEventListener('input', search);
 q.addEventListener('focus', () => { if (q.value) search(); });
 q.addEventListener('keydown', e => {
   if (e.key === 'Escape') { close(); q.blur(); return; }
+  if (e.key === 'Enter' && (!hits.length || res.hidden) && q.value.trim()) { e.preventDefault(); go('busca/' + encodeURIComponent(q.value.trim())); q.value = ''; close(); q.blur(); return; }
   if (!hits.length || res.hidden) return;
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     e.preventDefault();
     sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length;
-    res.querySelectorAll('a').forEach((l, k) => l.classList.toggle('on', k === sel));
-  } else if (e.key === 'Enter') { e.preventDefault(); go(hits[sel].a.id); q.value = ''; close(); q.blur(); }
+    res.querySelectorAll('a[data-k]').forEach(l => l.classList.toggle('on', +l.dataset.k === sel));
+  } else if (e.key === 'Enter') { e.preventDefault(); go(hits[sel].slice(1)); q.value = ''; close(); q.blur(); }
 });
 res.addEventListener('click', e => { if (e.target.closest('a')) { q.value = ''; close(); } });
 document.addEventListener('click', e => { if (!e.target.closest('.srch')) close(); });
-document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== q && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); } });
+document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== q && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); } });
+/* Página de resultados completos */
+R.busca = {nome: 'Busca', render(p) {
+  const texto = p || '';
+  const {terms, todos} = buscar(texto);
+  const cont = TIPOS.map(tp => [tp, todos.filter(h => h.o.tipo === tp).length]).filter(x => x[1]);
+  main.innerHTML = `<section class="band"><div class="wrap" style="max-width:900px">
+    <div class="pageh"><h1>Busca</h1><p>${texto ? `${todos.length} resultado${todos.length === 1 ? "" : "s"} para “${esc(texto)}”.` : 'Digite um termo.'}</p></div>
+    <form class="srch-pg" style="display:flex;gap:8px;margin:-10px 0 18px"><input class="campo" style="flex:1;font:17px Alegreya,serif;min-height:46px;padding:8px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)" type="search" value="${esc(texto)}" aria-label="Termo de busca"><button class="btn">Buscar</button></form>
+    ${cont.length > 1 ? `<div class="chips">${['Todos', ...cont.map(c => c[0])].map((tp, k) => `<button class="chip${k ? '' : ' on'}" type="button" data-tp="${tp}">${tp}${k ? ` (${cont[k - 1][1]})` : ''}</button>`).join('')}</div>` : ''}
+    <ul class="busca-res">${todos.map(h => `<li data-tp="${h.o.tipo}"><a href="${h.o.href}">${marca(h.o.t, terms)}</a><p><b style="color:var(--rub);font-weight:500">${h.o.tipo === 'Artigos' ? esc(h.o.sub.split(' · ')[0]) : h.o.tipo}</b> · ${trecho(h.o, terms)}</p></li>`).join('') || `<li>Nada encontrado. Experimente o <a href="#indice">índice de A a Z</a> ou o <a href="#conexoes">mapa de conexões</a>.</li>`}</ul>
+  </div></section>`;
+  main.querySelector('form').addEventListener('submit', e => { e.preventDefault(); const v = e.target.querySelector('input').value.trim(); if (v) go('busca/' + encodeURIComponent(v)); });
+  main.querySelectorAll('[data-tp]').forEach(b => { if (b.tagName !== 'BUTTON') return; b.addEventListener('click', () => { main.querySelectorAll('button[data-tp]').forEach(x => x.classList.toggle('on', x === b)); main.querySelectorAll('li[data-tp]').forEach(li => { li.hidden = b.dataset.tp !== 'Todos' && li.dataset.tp !== b.dataset.tp; }); }); });
+  return texto ? `Busca: ${texto}` : 'Busca';
+}};
+
+/* Aleatório: prefere artigos ainda não lidos */
 document.getElementById('rand').addEventListener('click', () => {
-  const cur = location.hash.slice(1);
-  let a; do { a = A[Math.floor(Math.random() * A.length)]; } while (A.length > 1 && a.id === cur);
+  const cur = location.hash.slice(1), lidos = hist.lidos();
+  const pool = A.filter(a => a.id !== cur && !lidos.has(a.id));
+  const base = pool.length ? pool : A.filter(a => a.id !== cur);
+  const a = base.length ? base[Math.floor(Math.random() * base.length)] : A[0];
   go(a.id);
 });
+
+/* Contexto compartilhado com os instrumentos de recursos/ferramentas.js */
+window.TEMPLO = {A, C, byId, catOf, esc, fmt, plain, norm, sortPt, fmtAno, sy, go, main, store, fav, hist, OUT, INN, subOf, GRAV, gravDe, plate, diag, cardA, orn, wm, reveal, TEMA, temaSym, temaCls, PL, ZOD, PL_IDS, ZOD_IDS, D: DD, ICO, G, rotaSVG, bindPlanets, marca, buscar};
 
 /* Cursor: um pequeno símbolo dourado surge e some ao entrar em links e botões */
 if (window.SIMBOLOS && matchMedia('(hover: hover) and (pointer: fine)').matches) {
