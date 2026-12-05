@@ -395,6 +395,273 @@ def _zodiaco():
 sym("zodiaco", "Zodíaco circular", _zodiaco())
 sym("heptagrama", "Heptagrama dos sete planetas", _heptagrama())
 
+# ═════════════ Ampliação do simbolário (lote "simbolos") ═════════════
+# Só acrescenta: nada acima foi alterado, e cada desenho abaixo tem base histórica
+# documentada (a descrição de cada um está em conteudo/simbolos.js).
+
+
+def _g(markup, x, y=0, s=1):
+    """Desloca (e escala) um trecho de desenho que não é um símbolo registrado."""
+    return f'<g transform="translate({f(x)} {f(y)}){"" if s == 1 else f" scale({f(s)})"}">{markup}</g>'
+
+
+def _linha(pts):
+    return path(poly(pts, close=False), ' fill="none"')
+
+
+# ───────────── Cruzes e monogramas ─────────────
+sym("chi-rho", "Chi-Rho ☧ (Constantino, 312)",
+    line(32, 8, 32, 58) + path("M32 8 L38.5 8 C46.5 8 46.5 24 38.5 24 L32 24", ' fill="none"') +
+    line(18, 21, 46, 47) + line(46, 21, 18, 47))
+sym("ichthys", "Ichthys, o peixe",
+    path("M8 21 Q32 54 56 32", ' fill="none"') + path("M8 43 Q32 10 56 32", ' fill="none"') + circle(46, 30, 1.2, True))
+sym("cruz-templaria", "Cruz pátea (Templo)",
+    path("M28.5 28.5 L22 7 L42 7 L35.5 28.5 L57 22 L57 42 L35.5 35.5 L42 57 L22 57 L28.5 35.5 L7 42 L7 22 Z"))
+sym("cruz-patriarcal", "Cruz patriarcal (de dupla trave)",
+    line(32, 5, 32, 59) + line(23, 16, 41, 16) + line(15, 28, 49, 28))
+
+
+def _cruz_celta():
+    cx, cy, a = 32, 23, 4   # centro e meia-largura dos braços
+    o = path(f"M28 3 L36 3 L36 {cy - a} L55 {cy - a} L55 {cy + a} L36 {cy + a} L36 56 L40 61 L24 61 L28 56 "
+             f"L28 {cy + a} L9 {cy + a} L9 {cy - a} L28 {cy - a} Z")
+    for r in (12, 15.5):
+        k = math.sqrt(r * r - a * a)
+        for sx, sy in ((1, -1), (1, 1), (-1, 1), (-1, -1)):
+            # arco de anel entre o braço vertical e o horizontal de cada quadrante
+            p1 = (cx + sx * a, cy + sy * k)
+            p2 = (cx + sx * k, cy + sy * a)
+            sweep = 1 if sx * sy < 0 else 0
+            o += path(f"M{f(p1[0])} {f(p1[1])} A{f(r)} {f(r)} 0 0 {sweep} {f(p2[0])} {f(p2[1])}", ' fill="none"')
+    return o
+
+
+sym("cruz-celta", "Cruz anelada (cruz celta)", _cruz_celta())
+
+# ───────────── Entrelaces ─────────────
+def _triquetra():
+    c = (32, 35)
+    d = 12.5                    # raio do triângulo dos centros; pontas a 2d do centro
+    r = d * math.sqrt(3)
+    o = ""
+    for k in range(3):
+        tip = polar(*c, 2 * d, k * 120)
+        far = polar(*c, d, k * 120 + 180)   # centro do terceiro círculo = ponta interna da vesica
+        o += path(f"M{f(tip[0])} {f(tip[1])} A{f(r)} {f(r)} 0 0 1 {f(far[0])} {f(far[1])} "
+                  f"A{f(r)} {f(r)} 0 0 1 {f(tip[0])} {f(tip[1])} Z")
+    return o + circle(*c, 2 * d - 6.5)
+
+
+sym("triquetra", "Triquetra", _triquetra())
+
+
+def _no_salomao():
+    """Duas alças fechadas e entrelaçadas (por cima, por baixo), desenhadas como faixas."""
+    hw = 2.6  # meia-largura da faixa
+
+    def contorno(vertical, off):
+        # estádio: lados retos de 18 a 46, extremidades semicirculares de raio 10 (+off)
+        rr = 10 + off
+        loc = []
+        for i in range(0, 181, 4):                       # semicírculo de baixo
+            t = math.radians(i)
+            loc.append((rr * math.cos(t), 14 + rr * math.sin(t)))
+        loc += [(-rr, 14 - k) for k in range(1, 28)]     # lado reto esquerdo, subindo
+        for i in range(180, 361, 4):                     # semicírculo de cima
+            t = math.radians(i)
+            loc.append((rr * math.cos(t), -14 + rr * math.sin(t)))
+        loc += [(rr, -14 + k) for k in range(1, 29)]     # lado reto direito, descendo (fecha)
+        return [(32 + x, 32 + y) if vertical else (32 + y, 32 + x) for x, y in loc]
+
+    over = {"v": [(22, 22), (42, 42)], "h": [(42, 22), (22, 42)]}  # onde cada alça passa por cima
+    o = ""
+    for key, vertical in (("v", True), ("h", False)):
+        corta = over["h" if key == "v" else "v"]  # passa por baixo onde a outra passa por cima
+        for off in (-hw, hw):
+            seg, segs = [], []
+            for x, y in contorno(vertical, off):
+                dentro = any(abs(x - cx) < hw + 1.6 and abs(y - cy) < hw + 1.6 for cx, cy in corta)
+                if dentro:
+                    if len(seg) > 1:
+                        segs.append(seg)
+                    seg = []
+                else:
+                    seg.append((x, y))
+            if len(seg) > 1:
+                segs.append(seg)
+            if len(segs) > 1 and segs[0][0] == segs[-1][-1]:
+                segs[0] = segs.pop() + segs[0][1:]
+            o += "".join(_linha(s) for s in segs)
+    return o
+
+
+sym("no-de-salomao", "Nó de Salomão", _no_salomao())
+
+
+def _triskele():
+    o = ""
+    for k in range(3):
+        ck = polar(32, 32, 13.5, k * 120)
+        base = math.atan2(32 - ck[1], 32 - ck[0])   # direção do centro da figura
+        pts = [(32, 32)]
+        n = 90
+        for i in range(n + 1):
+            t = i / n
+            r = 11.5 * (1 - 0.88 * t)
+            a = base + 0.35 + t * 2 * math.pi * 1.6
+            pts.append((ck[0] + r * math.cos(a), ck[1] + r * math.sin(a)))
+        o += _linha(pts)
+    return o + circle(32, 32, 1.6, True)
+
+
+sym("triskele", "Tríplice espiral (triskele)", _triskele())
+
+# ───────────── Estrelas e figuras geométricas ─────────────
+sym("pentaculo", "Pentáculo (pentagrama no círculo)",
+    star(32, 32, 24.5, 5, 2) + circle(32, 32, 24.5) + circle(32, 32, 28.5))
+
+
+def _unicursal():
+    P = [polar(32, 32, 26, k * 60) for k in range(6)]  # topo, sup. dir., inf. dir., base, inf. esq., sup. esq.
+    return path(poly([P[0], P[2], P[5], P[3], P[1], P[4]]))
+
+
+sym("hexagrama-unicursal", "Hexagrama unicursal", _unicursal())
+
+
+def _eneagrama():
+    P = {k: polar(32, 32, 25, (k % 9) * 40) for k in range(1, 10)}
+    return (circle(32, 32, 25) + path(poly([P[3], P[6], P[9]])) +
+            path(poly([P[1], P[4], P[2], P[8], P[5], P[7]])) +
+            "".join(circle(*P[k], 1.5, True) for k in P))
+
+
+sym("eneagrama", "Eneagrama (Gurdjieff)", _eneagrama())
+sym("triplice-recinto", "Tríplice recinto",
+    "".join(f'<rect x="{32 - s}" y="{32 - s}" width="{2 * s}" height="{2 * s}"/>' for s in (25, 16.5, 8)) +
+    line(32, 7, 32, 24) + line(32, 40, 32, 57) + line(7, 32, 24, 32) + line(40, 32, 57, 32))
+
+
+def _labirinto():
+    """Labirinto clássico de sete voltas (moedas de Cnossos), traçado a partir da "semente":
+    cruz, quatro ângulos e quatro pontos. Cada ponta livre à esquerda se liga, por cima, à
+    ponta livre seguinte à direita; a k-ésima ligação é um arco de raio (k + 1/2) em torno
+    do ponto logo acima da semente, e a última deixa a entrada embaixo."""
+    u = 25 / 7.5
+    cx, cy = 32, 30
+    X = lambda x: cx + (x - 0.5) * u
+    Y = lambda y: cy - (y - 2) * u          # semente em coordenadas com y para cima
+    esq = [(0, 2), (-1, 2), (-2, 2), (-2, 1), (-2, 0), (-2, -1), (-2, -2), (-1, -2)]
+    dir_ = [(1, 2), (2, 2), (2, 1), (2, 0), (2, -1), (2, -2), (1, -2), (0, -2)]
+    o = line(X(0), Y(2), X(0), Y(-2)) + line(X(-2), Y(0), X(2), Y(0))
+    for sx in (1, -1):
+        for sy in (1, -1):
+            o += _linha([(X(sx), Y(2 * sy)), (X(sx), Y(sy)), (X(2 * sx), Y(sy))])
+    for k, (pe, pd) in enumerate(zip(esq, dir_)):
+        R = (k + 0.5) * u
+
+        def entrada(pt):
+            x, y = pt
+            px, py = X(x), Y(y)
+            if y == 2:                       # sai para cima
+                return (px, cy - math.sqrt(max(R * R - (px - cx) ** 2, 0)))
+            if x in (-2, 2):                 # sai para o lado
+                return (cx + x / 2 * math.sqrt(R * R - (py - cy) ** 2), py)
+            return (px, cy + math.sqrt(R * R - (px - cx) ** 2))   # sai para baixo
+
+        a, b = entrada(pe), entrada(pd)
+        ang = lambda q: math.degrees(math.atan2(q[0] - cx, cy - q[1])) % 360
+        varre = (ang(b) - ang(a)) % 360
+        o += path(f"M{f(X(pe[0]))} {f(Y(pe[1]))} L{f(a[0])} {f(a[1])} "
+                  f"A{f(R)} {f(R)} 0 {1 if varre > 180 else 0} 1 {f(b[0])} {f(b[1])} L{f(X(pd[0]))} {f(Y(pd[1]))}",
+                  ' fill="none"')
+    return o
+
+
+sym("labirinto", "Labirinto clássico de sete voltas", _labirinto())
+
+# ───────────── Quadrados mágicos de Agrippa (De occulta philosophia, II, 22) ─────────────
+def _kamea_n(grid):
+    n = len(grid)
+    x0, L = 11, 42
+    c = L / n
+    fs = {4: 4.2, 5: 3.4}[n]
+    o = f'<rect x="{x0}" y="{x0}" width="{L}" height="{L}"/>'
+    for k in range(1, n):
+        o += line(x0 + k * c, x0, x0 + k * c, x0 + L) + line(x0, x0 + k * c, x0 + L, x0 + k * c)
+    where = {}
+    for r in range(n):
+        for col in range(n):
+            v = grid[r][col]
+            where[v] = (x0 + (col + .5) * c, x0 + (r + .5) * c)
+            o += (f'<text x="{f(x0 + col * c + c * .27)}" y="{f(x0 + r * c + c * .42)}" font-size="{fs}" '
+                  f'text-anchor="middle" fill="currentColor" stroke="none" font-family="Georgia,serif">{v}</text>')
+    seq = [where[v] for v in range(1, n * n + 1)]
+    o += circle(*seq[0], 1.4) + path(poly(seq, close=False), ' fill="none" stroke-opacity=".6"')
+    return o
+
+
+sym("kamea-jupiter", "Quadrado mágico de Júpiter (4 × 4, soma 34)",
+    _kamea_n([[4, 14, 15, 1], [9, 7, 6, 12], [5, 11, 10, 8], [16, 2, 3, 13]]))
+sym("kamea-marte", "Quadrado mágico de Marte (5 × 5, soma 65)",
+    _kamea_n([[11, 24, 7, 20, 3], [4, 12, 25, 8, 16], [17, 5, 13, 21, 9], [10, 18, 1, 14, 22], [23, 6, 19, 2, 15]]))
+
+# ───────────── O Tetragrama ─────────────
+_HE = path("M13 13 L46 13 C49 13 50 15 50 18 L50 51") + line(20, 24, 20, 51)
+_VAV = path("M26 13 L34 13 C37 13 38 15 38 18 L38 51")
+_YOD = path("M26 13 L34 13 C37 13 38 15 38 18 L38 23 C38 27 35 29 31 30")
+# lido da direita para a esquerda: Yod, He, Vav, He
+sym("tetragrammaton", "Tetragrama יהוה (YHWH)",
+    _g(_HE, 0) + _g(_VAV, 34) + _g(_HE, 70) + _g(_YOD, 104), 154, 64)
+
+# ───────────── Alquimia: sinais e aparelhos ─────────────
+sym("antimonio", "Antimônio ♁", circle(32, 40, 13) + line(32, 27, 32, 7) + line(23, 16, 41, 16))
+sym("alambique", "Alambique",
+    path("M12 44 C12 52 17 57 24 57 C31 57 36 52 36 44 C36 38 31 35 30 31 L30 27 L18 27 L18 31 C17 35 12 38 12 44 Z") +
+    path("M16 27 C16 15 32 15 32 27 Z") + line(31, 21, 50, 40) + line(32, 24.5, 49.5, 42) +
+    path("M46 41 C44 44 43 47 43 50 C43 55 46 58 51 58 C56 58 59 55 59 50 C59 46 57 43 53 41", ' fill="none"') +
+    path("M19 47 C21 45 23 49 25 47 C27 45 29 49 31 47", ' fill="none" stroke-opacity=".6"'))
+sym("pelicano", "Pelicano (vaso de circulação)",
+    circle(32, 45, 12) + line(29.5, 33.3, 29.5, 17) + line(34.5, 33.3, 34.5, 17) +
+    path("M29.5 17 C29.5 9 34.5 9 34.5 17", ' fill="none"') +
+    path("M30 12.5 C16 10 9 26 21.5 39.5", ' fill="none"') + path("M34 12.5 C48 10 55 26 42.5 39.5", ' fill="none"'))
+sym("atanor", "Atanor (forno filosofal)",
+    path("M19 58 L19 25 C19 12 45 12 45 25 L45 58 Z") + line(15, 58, 49, 58) + line(19, 25, 45, 25) +
+    path("M26 58 L26 50 C26 45 38 45 38 50 L38 58", ' fill="none"') +
+    path("M32 57 C29 55 30 52 32 49.5 C34 52 35 55 32 57 Z") +
+    '<ellipse cx="32" cy="36" rx="4.5" ry="6"/>' + line(32, 14.5, 32, 7) + circle(32, 5.5, 1.5))
+
+# ───────────── China: Taiji e trigramas ─────────────
+sym("taijitu", "Taijitu ☯ (yin e yang)",
+    circle(32, 32, 24) +
+    path("M32 8 A24 24 0 0 0 32 56 A12 12 0 0 0 32 32 A12 12 0 0 1 32 8 Z "
+         "M35 44 A3 3 0 1 0 29 44 A3 3 0 1 0 35 44 Z",
+         ' fill="currentColor" fill-opacity=".85" fill-rule="evenodd"') +
+    circle(32, 20, 3, True))
+
+
+def _bagua():
+    # Ordem do "Céu anterior" atribuída a Fu Xi (Shao Yong, séc. XI); o sul (Qian) no alto,
+    # a linha de baixo de cada trigrama voltada para o centro. 1 = yang (inteira), 0 = yin (partida).
+    T = [(0, "111"), (45, "011"), (90, "010"), (135, "001"), (180, "000"), (225, "100"), (270, "101"), (315, "110")]
+    o = place("taijitu", 21, 21, 22)
+    for ang, bits in T:
+        for k, b in enumerate(bits):
+            r = 17 + k * 4.4
+            hl = r * 0.3
+            cx, cy = polar(32, 32, r, ang)
+            tx, ty = math.cos(math.radians(ang)), math.sin(math.radians(ang))  # tangente
+            if b == "1":
+                o += line(cx - tx * hl, cy - ty * hl, cx + tx * hl, cy + ty * hl)
+            else:
+                g = 1.5
+                o += line(cx - tx * hl, cy - ty * hl, cx - tx * g, cy - ty * g)
+                o += line(cx + tx * g, cy + ty * g, cx + tx * hl, cy + ty * hl)
+    return o
+
+
+sym("bagua", "Os oito trigramas (bagua)", _bagua())
+
 # ───────────── Saída ─────────────
 TAGS = re.compile(r"<(path|circle|line|rect|ellipse|polygon|polyline)\b")
 

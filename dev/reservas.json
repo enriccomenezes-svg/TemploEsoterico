@@ -1,0 +1,8 @@
+{
+  "_leia": "IDs de artigos reservados por lote. Um lote só pode criar artigos da sua lista ou IDs novos que não estejam reservados para outro lote nem existam. Para criar algo fora da lista, confira antes com: node dev/validar.mjs",
+  "historia":  ["babilonia","misterios-isis","misterios-samotracia","cibele-atis","sabeus-harran","jabir","alquimia-chinesa","tantra","magia-medieval","caca-as-bruxas","mesmerismo","espiritismo"],
+  "filosofia": ["platao","porfirio","proclo","teurgia","pseudo-dionisio","pletao","pico-della-mirandola","cabala-crista","giordano-bruno","merkava","cabala-luriana","abraao-abulafia","sufismo","suhrawardi","ibn-arabi","mestre-eckhart","hesicasmo"],
+  "ordens":    ["rosacrucianismo","maconaria","templarios","golden-dawn","teosofia","helena-blavatsky","martinismo","eliphas-levi","aleister-crowley","ordo-templi-orientis","cagliostro","swedenborg","jacob-boehme","rudolf-steiner"],
+  "textos":    ["ars-notoria","clavicula-salomonis","lemegeton","tritemio","steganographia","atalanta-fugiens","rosarium-philosophorum","mutus-liber","splendor-solis","hieroglyphica","turba-philosophorum","fama-fraternitatis","sefer-raziel","i-ching","manuscrito-voynich"],
+  "simbolos":  ["caduceu","ankh","hexagrama","olho-de-horus","monada-hieroglifica","tria-prima","rosa-cruz","vesica-piscis","quadratura-circulo","olho-da-providencia","rebis","gematria","taro","microcosmo","anima-mundi"]
+}
