@@ -79,7 +79,7 @@ TEMPLO_AMPLIAR({
   ["Recepção","A *Steganographia* teve duas vidas. Na tradição esotérica, foi lida como manual de magia angélica e invocada para provar que espíritos podem transmitir pensamentos; Agrippa, Dee e muitos ocultistas a admiraram nesse sentido. Na história da criptografia, junto com a *Polygraphia*, marca o nascimento da cifra moderna no Ocidente, e David Kahn lhe dedicou páginas em *The Codebreakers* (1967). Hoje “esteganografia” designa as técnicas de esconder dados dentro de imagens e arquivos digitais."],
   ["Fatos, interpretações e crenças","*Fatos:* a carta a Bostius (1499), a acusação de Bovelles, a cópia de Dee (1563), a primeira edição de 1606, a inclusão no Índice em 1609 e a decifração do livro III por Ernst e Reeds estão documentadas. *Interpretações:* os estudiosos discutem se Tritêmio acreditava também numa dimensão angélica real do método — Brann tende a afirmá-lo — ou se usou os espíritos apenas como disfarce de um tratado técnico. *Crenças:* para leitores ocultistas, as conjurações funcionam de fato e permitem comunicação telepática por meio de anjos; essa leitura não encontra apoio no texto decifrado."]
  ],
- ver:["tritemio","john-dee","agrippa","sete-planetas","clavicula-salomonis"],
+ ver:["tritemio","john-dee","agrippa","sete-planetas","clavicula-salomonis","manuscrito-voynich"],
  fontes:["Thomas Ernst, “Schwarzweiße Magie: Der Schlüssel zum dritten Buch der Steganographia des Trithemius”, *Daphnis* 25, 1996","Jim Reeds, “Solved: The Ciphers in Book III of Trithemius's Steganographia”, *Cryptologia* 22, 1998","Noel L. Brann, *Trithemius and Magical Theology*, 1999","David Kahn, *The Codebreakers*, 1967"]},
 
 /* ───────── HIERÓGLIFOS E EMBLEMAS ───────── */
@@ -141,7 +141,7 @@ TEMPLO_AMPLIAR({
   ["Edições e recepção moderna","Em 1920 saiu em Londres uma tradução inglesa assinada “J. K.”, geralmente atribuída a Julius Kohn, com as pinturas do manuscrito Harley em preto e branco. Carl Gustav Jung e seus seguidores reproduziram e comentaram várias imagens, que se tornaram ícones da psicologia analítica e do esoterismo. O estudo de Völlnagel situou a obra na história da arte alemã, e em 2019 Stephen Skinner, Rafał T. Prinke e Georgiana Hedesan publicaram, com nova tradução de Joscelyn Godwin, uma edição comentada com as pinturas em cores."],
   ["Fatos, interpretações e crenças","*Fatos:* o manuscrito de Berlim é datado de 1531–1532 e o de Londres de 1582; a primeira impressão, de 1598, é a primeira a nomear Trismosin. *Interpretações:* o lugar de produção, a relação entre as cópias e o sentido de cada imagem — química, moral, astrológica — são temas de pesquisa; a leitura psicológica de Jung é uma interpretação moderna. *Crenças:* para a tradição, o livro é obra de Salomon Trismosin, mestre de Paracelso, que teria alcançado a pedra e vivido muito além da idade comum; não há documento que confirme sua existência."]
  ],
- ver:["alquimia","pedra-filosofal","rosarium-philosophorum","sete-planetas","paracelso"],
+ ver:["alquimia","pedra-filosofal","rosarium-philosophorum","sete-planetas","paracelso","mutus-liber"],
  fontes:["Jörg Völlnagel, *Splendor Solis oder Sonnenglanz: Studien zu einer alchemistischen Bilderhandschrift*, 2004","Stephen Skinner, Rafał T. Prinke, Georgiana Hedesan e Joscelyn Godwin, *Splendor Solis: The World's Most Famous Alchemical Manuscript*, 2019","J. K. [Julius Kohn] (trad.), *Splendor Solis: Alchemical Treatises of Solomon Trismosin*, Londres, Kegan Paul, 1920","Lawrence Principe, *The Secrets of Alchemy*, 2013"]},
 
 {id:"atalanta-fugiens", t:"Atalanta fugiens", c:"textos", alt:"Atalanta em fuga, de Michael Maier",
@@ -156,7 +156,7 @@ TEMPLO_AMPLIAR({
   ["Leituras","Para Hereward Tilton, autor de um estudo sobre Maier (2003), a obra é um exercício de alquimia ao mesmo tempo laboratorial e espiritual, ligado à piedade luterana e à defesa dos rosa-cruzes. Frances Yates a inseriu no seu quadro do “iluminismo rosa-cruz”, hipótese hoje vista com reserva. Estudiosos da música discutem se as fugas foram compostas por Maier ou adaptadas de modelos, e qual o papel de cantá-las na meditação do leitor. É frequente chamar a *Atalanta* de primeiro livro “multimídia”, o que é anacrônico, mas descreve bem sua ambição."],
   ["Fatos, interpretações e crenças","*Fatos:* o livro foi impresso em Oppenheim em 1617 e reemitido em 1618, com cinquenta emblemas, epigramas, fugas e discursos; Maier serviu a Rodolfo II. *Interpretações:* a atribuição das gravuras a Merian é tradicional e geralmente aceita; o sentido de cada emblema, a relação de Maier com o movimento rosa-cruz e a autoria da música são debatidos. *Crenças:* para leitores esotéricos, a *Atalanta* cifra o segredo completo da pedra filosofal e harmoniza a alma com a obra pela música; para Maier, os mitos antigos eram alegorias alquímicas ocultas pelos sábios, tese que a filologia moderna não aceita."]
  ],
- ver:["alquimia","tabua-esmeralda","pedra-filosofal","maria-judia","fama-fraternitatis"],
+ ver:["alquimia","tabua-esmeralda","pedra-filosofal","maria-judia","fama-fraternitatis","mutus-liber"],
  fontes:["H. M. E. de Jong, *Michael Maier's Atalanta Fugiens: Sources of an Alchemical Book of Emblems*, 1969","Joscelyn Godwin (ed.), *Atalanta Fugiens: An Edition of the Fugues, Emblems and Epigrams*, 1987","Hereward Tilton, *The Quest for the Phoenix: Spiritual Alchemy and Rosicrucianism in the Work of Count Michael Maier (1569–1622)*, 2003","Tara Nummedal e Donna Bilak (ed.), *Furnace and Fugue: A Digital Edition of Michael Maier's Atalanta fugiens (1618)*, University of Virginia Press, 2020"]},
 
 {id:"mutus-liber", t:"Mutus liber", c:"textos", alt:"O livro mudo",
@@ -203,7 +203,34 @@ TEMPLO_AMPLIAR({
   ["Fatos, interpretações e crenças","*Fatos:* o pergaminho data de 1404–1438; o códice esteve em Praga no século XVII, foi enviado a Kircher, comprado por Voynich em 1912 e doado a Yale em 1969; o texto não foi decifrado. *Interpretações:* se o texto é uma língua natural cifrada, uma língua artificial, uma escrita para um idioma pouco documentado ou um texto sem sentido é a questão em aberto; a compra por Rodolfo II é um relato de segunda mão. *Crenças:* para muitos leitores, o livro guarda um saber oculto — alquímico, mágico ou até extraterrestre; nenhuma dessas leituras tem apoio documental."]
  ],
  ver:["alquimia","john-dee","astrologia","steganographia","tritemio"],
- fontes:["Raymond Clemens (ed.), *The Voynich Manuscript*, Yale University Press, 2016","Mary E. D'Imperio, *The Voynich Manuscript: An Elegant Enigma*, National Security Agency, 1978","William Romaine Newbold, *The Cipher of Roger Bacon*, ed. Roland Grubb Kent, 1928","Lisa Fagin Davis, “How Many Glyphs and How Many Scribes? Digital Paleography and the Voynich Manuscript”, *Manuscript Studies* 5, 2020","Gordon Rugg, “An Elegant Hoax? A Possible Solution to the Voynich Manuscript”, *Cryptologia* 28, 2004"]}
+ fontes:["Raymond Clemens (ed.), *The Voynich Manuscript*, Yale University Press, 2016","Mary E. D'Imperio, *The Voynich Manuscript: An Elegant Enigma*, National Security Agency, 1978","William Romaine Newbold, *The Cipher of Roger Bacon*, ed. Roland Grubb Kent, 1928","Lisa Fagin Davis, “How Many Glyphs and How Many Scribes? Digital Paleography and the Voynich Manuscript”, *Manuscript Studies* 5, 2020","Gordon Rugg, “An Elegant Hoax? A Possible Solution to the Voynich Manuscript”, *Cryptologia* 28, 2004"]},
+    {id:"sefer-raziel", t:"Sefer Raziel", c:"textos", alt:"*Sefer Raziel ha-Malakh*, “Livro do anjo Raziel”", ano:1701, anoTxt:"Primeira edição impressa do *Sefer Raziel*, em Amsterdã",
+ lead:"Compilação hebraica de cosmologia, angelologia, astrologia e magia que a lenda atribui ao anjo Raziel, revelador dos segredos divinos a Adão. Reúne camadas que vão da Antiguidade tardia ao círculo dos pietistas asquenazes do século XIII; impressa em Amsterdã em 1701, tornou-se um dos livros mais difundidos da magia judaica popular, guardado em casa como amuleto.",
+ info:[["Língua","hebraico, com trechos em aramaico"],["Atribuição","o anjo Raziel, que o teria entregue a Adão"],["Camadas","*Sefer ha-Razim* (Antiguidade tardia), literatura dos palácios celestes, escritos de Eleazar de Worms (séc. XIII)"],["Primeira edição","Amsterdã, 1701"],["Homônimo latino","*Liber Razielis*, corte de Afonso X de Castela, 1259"]],
+ secs:[
+  ["A lenda do livro","O prefácio conta que Adão, expulso do Éden, orou pedindo entendimento, e que o anjo Raziel, cujo nome significa “segredo de Deus”, lhe trouxe um livro com os mistérios da criação, dos astros e dos nomes divinos. Os anjos, enciumados, o lançaram ao mar; Deus mandou que o príncipe das águas o devolvesse. O livro teria passado a Enoque, a Noé, que nele aprendeu a construir a arca, a Abraão e a Salomão. A cena pertence a uma família de lendas sobre livros primordiais revelados, como as que cercam Enoque ou [[hermes-trismegisto|Hermes Trismegisto]]; a própria introdução do *Sefer ha-Razim*, texto da Antiguidade tardia, já dizia que Raziel entregara a Noé “este livro dos mistérios”."],
+  ["Um livro feito de livros","O *Sefer Raziel* impresso não é uma obra única, mas uma antologia. Contém um tratado sobre a criação e a estrutura dos céus, listas de anjos que presidem meses, dias e horas, noções de astrologia, especulações sobre o nome divino de 72 letras e outros nomes secretos, receitas e modelos de amuletos. Gershom Scholem mostrou que boa parte do material vem dos escritos de Eleazar de Worms (c. 1176–1238), o grande mestre dos *Hasidei Ashkenaz*, sobretudo do *Sodei razaya* (“Segredos dos segredos”). Outra parte reproduz uma versão do *Sefer ha-Razim*. A mistura de cosmologia das letras, herdada do [[sefer-yetzirah|Sefer Yetzirah]], de visões dos palácios celestes da [[merkava|mística da Merkavá]] e de magia prática faz do livro um retrato da “cabala prática” popular."],
+  ["O Sefer ha-Razim","Em 1966, Mordecai Margalioth reconstruiu a partir de fragmentos da Guenizá do Cairo e de outras fontes, entre elas o próprio *Sefer Raziel*, um texto que chamou *Sefer ha-Razim*, o “Livro dos mistérios”, e datou dos séculos III–IV, na Palestina; outros estudiosos propõem datas mais tardias. A obra descreve sete firmamentos povoados por acampamentos de anjos e dá, para cada um, encantamentos de cura, amor, dano, adivinhação e proteção. Uma das preces invoca Hélio em grego transliterado, e muitos procedimentos têm paralelos nos [[papiros-magicos|Papiros mágicos gregos]]: é um dos testemunhos mais claros da magia judaica da Antiguidade tardia, em diálogo com o mundo greco-romano."],
+  ["O Liber Razielis latino","Em 1259, na corte de Afonso X, o Sábio, em Castela, foi composto um *Liber Razielis* em latim, também conhecido em castelhano, dividido em sete livros sobre astros, pedras, ervas, tempos, purificações e nomes de anjos. Embora invoque o mesmo anjo e a mesma lenda, é uma compilação diferente da hebraica impressa, ligada às traduções de ciência árabe e judaica promovidas por Afonso. O *Liber Razielis* circulou pela Europa latina, foi copiado em bibliotecas monásticas, como mostra Sophie Page para a abadia de Santo Agostinho de Cantuária, e integrou o repertório da [[magia-medieval|magia ritual medieval]] ao lado das obras salomônicas."],
+  ["Amuleto de papel","Depois da edição de Amsterdã (1701), o livro foi reimpresso muitas vezes, sobretudo na Europa oriental. A folha de rosto prometia que a casa onde estivesse ficaria protegida do fogo e de outros males, e muitas famílias o guardavam por isso, mesmo sem lê-lo. Era comum colocá-lo junto à mulher em trabalho de parto; o livro traz um modelo de amuleto contra Lilit com os nomes dos três anjos Senoi, Sansenoi e Semangelof, tirados do *Alfabeto de Ben Sira*. Alguns rabinos desconfiavam de tamanha popularidade, mas o *Sefer Raziel* permaneceu, até o século XX, um dos livros de magia mais presentes em lares judeus."],
+  ["Fatos, interpretações e crenças","Fatos: a edição de 1701, o caráter compósito do livro, o uso de escritos de Eleazar de Worms, a reconstrução do *Sefer ha-Razim* por Margalioth e a existência de um *Liber Razielis* latino de 1259 estão documentados. Interpretações: a datação das camadas, sobretudo do *Sefer ha-Razim*, varia entre os estudiosos; também se discute até que ponto essa magia era marginal ou integrada à religiosidade judaica comum. Crenças: a origem angélica do livro, sua transmissão de Adão a Salomão e o poder de proteger a casa contra o fogo pertencem à tradição e ao uso popular, não à história do texto."]
+ ],
+ ver:["sefer-yetzirah","cabala","papiros-magicos","merkava","magia-medieval","gematria"],
+ fontes:["Joshua Trachtenberg, *Jewish Magic and Superstition: A Study in Folk Religion*, 1939","Gershom Scholem, *Kabbalah*, 1974","Mordecai Margalioth (ed.), *Sepher ha-Razim*, Jerusalém, 1966","Michael A. Morgan (trad.), *Sepher ha-Razim: The Book of the Mysteries*, 1983","Sophie Page, *Magic in the Cloister: Pious Motives, Illicit Interests, and Occult Approaches to the Medieval Universe*, 2013","Steve Savedow (trad.), *Sepher Rezial Hemelach: The Book of the Angel Rezial*, 2000"]},
+    {id:"i-ching", t:"I Ching", c:"textos", alt:"*Yijing*, “Clássico das mutações”; *Zhouyi*", ano:-800, anoTxt:"Núcleo do *Zhouyi*, o *I Ching*, no fim dos Zhou ocidentais",
+ lead:"Livro chinês de adivinhação e sabedoria formado por 64 hexagramas, figuras de seis linhas inteiras ou partidas, com sentenças breves para cada figura e cada linha. Seu núcleo, o *Zhouyi*, data do fim da dinastia Zhou ocidental; os comentários chamados “Dez Asas”, acrescentados séculos depois, fizeram dele um tratado de cosmologia e o primeiro dos clássicos confucianos.",
+ info:[["Núcleo","*Zhouyi*: 64 hexagramas, sentenças e textos das linhas, c. séc. IX–VIII a.C."],["Comentários","“Dez Asas” (*Shiyi*), séc. IV–II a.C., atribuídas a Confúcio"],["Clássico","um dos Cinco Clássicos desde os Han (136 a.C.)"],["Manuscritos","Museu de Xangai (bambu, c. 300 a.C.); Mawangdui (seda, 168 a.C.)"],["Traduções","James Legge, 1882; Richard Wilhelm, 1924"]],
+ secs:[
+  ["As linhas e as figuras","O sistema parte de dois traços: a linha inteira (*yang*) e a partida (*yin*). Três linhas formam um trigrama; há oito: Qian (céu), Kun (terra), Zhen (trovão), Kan (água), Gen (montanha), Xun (vento), Li (fogo) e Dui (lago). Dois trigramas sobrepostos formam um hexagrama, e as combinações dão 64. Cada hexagrama tem um nome, uma “sentença” (*guaci*) e seis textos de linha (*yaoci*), lidos de baixo para cima. As linhas obtidas na consulta podem ser “velhas”, isto é, móveis, e transformar o hexagrama em outro: daí o nome “mutações”. Os textos são lacônicos. O primeiro hexagrama, Qian, diz apenas “origem, sucesso, proveito, firmeza”, e sua primeira linha: “dragão oculto; não aja”."],
+  ["Da adivinhação real ao clássico","Os reis Shang consultavam ossos e carapaças aquecidos; os Zhou desenvolveram a adivinhação com varetas de milefólio. Nos anos 1970, Zhang Zhenglang identificou em bronzes e ossos grupos de números que registram resultados desse tipo de consulta, antecedentes dos hexagramas. O *Zuozhuan* relata consultas ao *Zhouyi* nos séculos VII e VI a.C. As “Dez Asas”, entre elas o *Grande comentário* (*Xici*), transformaram o manual em filosofia: “um *yin*, um *yang*: isso é o Dao”. Segundo o *Shiji*, a queima de livros ordenada pelo primeiro imperador Qin, em 213 a.C., poupou os livros de adivinhação, e o *I Ching* atravessou a catástrofe intacto. Em 136 a.C., sob o imperador Wu dos Han, tornou-se um dos Cinco Clássicos do ensino oficial."],
+  ["O método das varetas","O *Grande comentário* descreve o procedimento: de cinquenta varetas, uma é posta de lado; as 49 restantes são divididas ao acaso em dois montes e contadas de quatro em quatro, em três operações que dão o número de uma linha, 6, 7, 8 ou 9. Repetido seis vezes, o processo forma o hexagrama; 6 e 9 são as linhas móveis. As probabilidades não são iguais, o que dá ao método uma assimetria que os comentadores discutiram. Pelo menos desde a dinastia Song usa-se também o lançamento de três moedas, mais rápido. A consulta supõe uma pergunta precisa e a leitura conjunta da sentença, das linhas móveis e do hexagrama resultante."],
+  ["Cosmologia e comentadores","Os eruditos Han ligaram os hexagramas ao calendário, aos cinco agentes e aos números, criando uma vasta cosmologia correlativa. Wang Bi (226–249) reagiu buscando o sentido moral e filosófico das figuras. Na dinastia Song, Shao Yong (1011–1077) difundiu diagramas que atribuía a Fu Xi, entre eles a sequência dita “anterior ao céu”, e Zhou Dunyi explicou o *taiji* num diagrama que se tornou célebre; Zhu Xi (1130–1200) devolveu ao livro seu caráter de manual de adivinhação. Na tradição taoísta, o *Zhouyi cantong qi*, atribuído a Wei Boyang, usa os hexagramas para marcar as fases da obra na [[alquimia-chinesa|alquimia chinesa]], interna e externa."],
+  ["No Ocidente","Os jesuítas na China leram o *I Ching* como vestígio de uma revelação primitiva. Em 1701, Joachim Bouvet enviou a Leibniz o diagrama de Shao Yong, e Leibniz notou que a sequência dos 64 hexagramas coincidia com a contagem em sua aritmética binária; publicou a comparação em 1703. James Legge traduziu o livro para o inglês em 1882, e Richard Wilhelm, para o alemão em 1924; a versão inglesa de Wilhelm, feita por Cary F. Baynes (1950), trouxe um prefácio de C. G. Jung sobre a “sincronicidade”. O compositor John Cage usou o livro para compor por acaso a *Music of Changes* (1951), e Philip K. Dick o pôs no centro de *O homem do castelo alto* (1962). Como o [[taro|tarô]], o *I Ching* tornou-se peça central da adivinhação moderna."],
+  ["Fatos, interpretações e crenças","Fatos: o *Zhouyi* é um texto em camadas, com núcleo do fim dos Zhou ocidentais e comentários posteriores; os manuscritos de Xangai e de Mawangdui confirmam sua antiguidade e mostram variações de ordem e de texto. Interpretações: estudiosos como Edward Shaughnessy e Richard Rutt leem o núcleo como manual de adivinhação da corte Zhou, cujas frases ganharam sentido filosófico depois; a coincidência observada por Leibniz é real na disposição de Shao Yong, mas não prova que os antigos chineses praticassem aritmética binária. Crenças: a autoria de Fu Xi, do rei Wen, do duque de Zhou e de Confúcio é tradicional; que a resposta do oráculo reflete o momento da consulta, como queria Jung, é uma convicção, não um resultado demonstrado."]
+ ],
+ ver:["alquimia-chinesa","taro","astrologia","babilonia","pitagorismo"],
+ fontes:["Richard J. Smith, *Fathoming the Cosmos and Ordering the World: The Yijing (I Ching, or Classic of Changes) and Its Evolution in China*, 2008","Edward L. Shaughnessy (trad.), *I Ching: The Classic of Changes*, 1996","Richard Rutt, *Zhouyi: The Book of Changes*, 1996","Richard John Lynn (trad.), *The Classic of Changes: A New Translation of the I Ching as Interpreted by Wang Bi*, 1994","Richard Wilhelm, *I Ging: Das Buch der Wandlungen*, 1924 (trad. inglesa de Cary F. Baynes, 1950)","G. W. Leibniz, “Explication de l’arithmétique binaire”, *Mémoires de l’Académie royale des sciences*, 1703"]}
+  
 
   ]
 ,
@@ -213,7 +240,10 @@ TEMPLO_AMPLIAR({
       {id:"medievais", nome:"Da Idade Média islâmica", desc:"Manuais que atravessaram o Mediterrâneo", artigos:["turba-philosophorum"]},
       {id:"grimorios", nome:"Grimórios", desc:"Livros de magia ritual sob o nome de Salomão: orações, pentáculos e catálogos de espíritos", artigos:["ars-notoria","clavicula-salomonis","lemegeton"]},
       {id:"emblemas", nome:"Hieróglifos e livros de emblemas", desc:"Quando a imagem passou a ensinar mais que as palavras: de Horapolo às séries alquímicas", artigos:["hieroglyphica","rosarium-philosophorum","splendor-solis","atalanta-fugiens","mutus-liber"]},
-      {id:"enigmas", nome:"Cifras, manifestos e enigmas", desc:"Escrita secreta, fraternidades invisíveis e o livro que ninguém lê", artigos:["steganographia","fama-fraternitatis","manuscrito-voynich"]}
+      {id:"enigmas", nome:"Cifras, manifestos e enigmas", desc:"Escrita secreta, fraternidades invisíveis e o livro que ninguém lê", artigos:["steganographia","fama-fraternitatis","manuscrito-voynich"]},
+    {"id":"hebraicos","artigos":["sefer-raziel"]},
+    {"id":"oraculos","artigos":["i-ching"]}
+  
     ],
     figuras: [
       {id:"renascimento", nome:"Magos do Renascimento", desc:"Médicos, tradutores e conselheiros de príncipes", artigos:["tritemio"]}
@@ -237,7 +267,10 @@ TEMPLO_AMPLIAR({
     "hieroglyphica": [["Horapolo dizia que o abutre significa “mãe” porque só haveria fêmeas na espécie; a razão verdadeira é que as duas palavras egípcias soavam iguais, *mut*.","Erik Iversen, *The Myth of Egypt and Its Hieroglyphs in European Tradition*, 1961"]],
     "atalanta-fugiens": [["Cada um dos cinquenta emblemas da *Atalanta fugiens* tem uma fuga a três vozes: Atalanta foge, Hipômenes a persegue e a maçã de ouro “demora” numa melodia lenta.","Joscelyn Godwin (ed.), *Atalanta Fugiens*, 1987"]],
     "fama-fraternitatis": [["O tirolês Adam Haslmayr, primeiro a responder publicamente aos rosa-cruzes, foi condenado às galés em 1612, dois anos antes da impressão da *Fama*.","Carlos Gilly, *Adam Haslmayr*, 1994"]],
-    "lemegeton": [["A lista de espíritos da *Goetia* foi publicada pela primeira vez por um adversário da magia: o médico Johann Weyer, que a imprimiu em 1577 para mostrar o absurdo dessas crenças.","Joseph H. Peterson (ed.), *The Lesser Key of Solomon*, 2001"]]
+    "lemegeton": [["A lista de espíritos da *Goetia* foi publicada pela primeira vez por um adversário da magia: o médico Johann Weyer, que a imprimiu em 1577 para mostrar o absurdo dessas crenças.","Joseph H. Peterson (ed.), *The Lesser Key of Solomon*, 2001"]],
+    "i-ching": [["Philip K. Dick contou ter decidido rumos do enredo de *O homem do castelo alto* (1962) consultando o *I Ching*, que os próprios personagens consultam no romance.","Lawrence Sutin, *Divine Invasions: A Life of Philip K. Dick*, 1989"]],
+    "sefer-raziel": [["A folha de rosto da edição de 1701 promete que a casa onde o livro estiver ficará protegida do fogo.","Joshua Trachtenberg, *Jewish Magic and Superstition*, 1939"]]
+  
   },
 
   eventos: [
@@ -274,7 +307,13 @@ TEMPLO_AMPLIAR({
     [1946, "Jung interpreta as gravuras do *Rosarium* em *A psicologia da transferência*", "rosarium-philosophorum"],
     [1998, "Jim Reeds publica a decifração do livro III da *Steganographia*", "steganographia"],
     [2007, "Julien Véronèse publica a edição crítica da *Ars notoria*", "ars-notoria"],
-    [2009, "Datação por radiocarbono do pergaminho do manuscrito Voynich: 1404–1438", "manuscrito-voynich"]
+    [2009, "Datação por radiocarbono do pergaminho do manuscrito Voynich: 1404–1438", "manuscrito-voynich"],
+    [1259,"Na corte de Afonso X de Castela é composto o *Liber Razielis* latino","sefer-raziel"],
+    [1701,"Primeira edição impressa do *Sefer Raziel*, em Amsterdã","sefer-raziel"],
+    [-168,"Um *I Ching* em seda, com ordem própria dos hexagramas, é sepultado na tumba 3 de Mawangdui","i-ching"],
+    [1703,"Leibniz publica a *Explicação da aritmética binária*, comparando-a aos hexagramas de Fu Xi","i-ching"],
+    [1924,"Richard Wilhelm publica a tradução alemã do *I Ching*","i-ching"]
+  
   ],
 
   lugares: [
@@ -293,7 +332,11 @@ TEMPLO_AMPLIAR({
     {id:"veneza", n:"Veneza", lat:45.44, lon:12.33, ano:1505, art:["hieroglyphica","clavicula-salomonis"], nota:""},
     {id:"florenca", n:"Florença", lat:43.77, lon:11.25, ano:1422, art:["hieroglyphica"], nota:""},
     {id:"londres", n:"Londres", lat:51.507, lon:-0.128, ano:1650, art:["lemegeton","splendor-solis","clavicula-salomonis"], nota:""},
-    {id:"basileia", n:"Basileia", lat:47.56, lon:7.59, ano:1572, art:["turba-philosophorum","lemegeton"], nota:""}
+    {id:"basileia", n:"Basileia", lat:47.56, lon:7.59, ano:1572, art:["turba-philosophorum","lemegeton"], nota:""},
+    {"id":"mawangdui","n":"Mawangdui (Changsha)","lat":28.2,"lon":113.03,"ano":-168,"art":["i-ching"],"nota":"Tumba 3, selada em 168 a.C., com um manuscrito em seda do *Yijing*."},
+    {"id":"youli","n":"Youli (Tangyin)","lat":35.92,"lon":114.36,"ano":-1050,"art":["i-ching"],"nota":"Segundo a tradição, o rei Wen, preso aqui, ordenou os 64 hexagramas."},
+    {"id":"amsterda-raziel","n":"Amsterdã","lat":52.37,"lon":4.9,"ano":1701,"art":["sefer-raziel"],"nota":"Primeira edição impressa do *Sefer Raziel ha-Malakh*."}
+  
   ],
 
   genealogia: {
@@ -309,7 +352,10 @@ TEMPLO_AMPLIAR({
       {id:"hieroglyphica", f:"Renascimento", ano:1505, t:"Horapolo"},
       {id:"tritemio", f:"Renascimento", ano:1500, t:"Tritêmio"},
       {id:"steganographia", f:"Renascimento", ano:1500, t:"Steganographia"},
-      {id:"fama-fraternitatis", f:"Renascimento", ano:1614, t:"Fama fraternitatis"}
+      {id:"fama-fraternitatis", f:"Renascimento", ano:1614, t:"Fama fraternitatis"},
+    {"id":"sefer-raziel","f":"Mística judaica","ano":1230,"t":"Sefer Raziel"},
+    {"id":"i-ching","f":"Ásia","ano":-800,"t":"I Ching"}
+  
     ],
     arestas: [
       ["alquimia", "turba-philosophorum", "a alquimia greco-egípcia passa ao árabe"],
@@ -324,7 +370,12 @@ TEMPLO_AMPLIAR({
       ["tritemio", "agrippa", "mestre e destinatário da primeira versão da *De occulta philosophia*"],
       ["steganographia", "john-dee", "Dee copia o manuscrito em 1563"],
       ["paracelso", "fama-fraternitatis", "a Fama exalta Paracelso"],
-      ["fama-fraternitatis", "atalanta-fugiens", "Maier, defensor dos rosa-cruzes"]
+      ["fama-fraternitatis", "atalanta-fugiens", "Maier, defensor dos rosa-cruzes"],
+    ["sefer-yetzirah","sefer-raziel","cosmologia das letras e dos nomes"],
+    ["merkava","sefer-raziel","anjos e firmamentos"],
+    ["sefer-raziel","magia-medieval","o *Liber Razielis* latino, 1259"],
+    ["i-ching","alquimia-chinesa","hexagramas no *Cantong qi*"]
+  
     ]
   },
 
@@ -341,7 +392,10 @@ TEMPLO_AMPLIAR({
     {q:"Em que cidade foi impresso o *Mutus liber*, em 1677?", o:["La Rochelle","Paris","Genebra","Lyon"], a:0, art:"mutus-liber"},
     {q:"A primeira impressão do *Splendor solis* atribuiu a obra a quem?", o:["Salomon Trismosin","Paracelso","Basílio Valentim","Nicolas Flamel"], a:0, art:"splendor-solis"},
     {q:"Que inscrição os irmãos rosa-cruzes teriam encontrado no túmulo de C. R., segundo a *Fama*?", o:["*Post CXX annos patebo*","*Solve et coagula*","*Ora et labora*","*Hen to pan*"], a:0, art:"fama-fraternitatis"},
-    {q:"Qual é a datação por radiocarbono do pergaminho do manuscrito Voynich?", o:["1404–1438","1250–1280","1580–1610","1880–1910"], a:0, art:"manuscrito-voynich"}
+    {q:"Qual é a datação por radiocarbono do pergaminho do manuscrito Voynich?", o:["1404–1438","1250–1280","1580–1610","1880–1910"], a:0, art:"manuscrito-voynich"},
+    {"q":"Quantos hexagramas tem o *I Ching*?","o":["64","8","72","22"],"a":0,"art":"i-ching"},
+    {"q":"Segundo a lenda, a quem o anjo Raziel entregou o seu livro?","o":["A Adão","A Moisés","A Elias","A Daniel"],"a":0,"art":"sefer-raziel"}
+  
   ],
 
   obras: [

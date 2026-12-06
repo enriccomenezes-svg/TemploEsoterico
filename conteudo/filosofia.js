@@ -61,7 +61,7 @@ TEMPLO_AMPLIAR({
     ["A árvore da lógica", "A *Isagoge*, breve introdução às *Categorias* de Aristóteles, foi traduzida para o latim por Boécio no início do século VI e tornou-se o livro de entrada de toda a lógica medieval. Nela Porfírio se recusa a decidir se gêneros e espécies existem em si, nos corpos ou só no pensamento, e essa abstenção abriu a querela dos universais. Os mestres medievais desenharam a partir dela a *árvore de Porfírio*, diagrama de divisões que desce da substância ao indivíduo. Assim o mesmo autor que editou a mística de Plotino forneceu às universidades o instrumento mais sóbrio do seu currículo."],
     ["Fatos, interpretações e crenças", "Documentado: a cronologia da estada em Roma, a edição das *Enéadas*, a *Vida de Plotino*, a *Isagoge*, o *Antro das ninfas*, a *Carta a Marcela* e o tratado sobre a abstinência, todos conservados; a queima do *Contra os cristãos*. Interpretação acadêmica: o perfil de Porfírio como crítico da teurgia vem em boa parte de Jâmblico e de Agostinho, seus adversários; estudiosos como Andrew Smith e Aaron Johnson mostram um pensador mais religioso e mais nuançado. Pierre Hadot atribuiu a Porfírio um comentário anônimo ao *Parmênides* preservado num palimpsesto de Turim, destruído num incêndio em 1904; a atribuição é aceita por muitos, mas não por todos. Crença: para a tradição neoplatônica posterior, Porfírio é um elo na \"corrente de ouro\" de sábios que transmite a verdade de Platão; para os apologistas cristãos, era o inimigo por excelência, embora Agostinho o chamasse de \"o mais douto dos filósofos\"."]
   ],
-  ver: ["plotino", "jamblico", "neoplatonismo", "oraculos-caldeus", "proclo"],
+  ver: ["plotino", "jamblico", "neoplatonismo", "oraculos-caldeus", "proclo", "teurgia"],
   fontes: [
     "Porfírio, *Vida de Plotino*, ed. e trad. Luc Brisson et al., *Porphyre, La Vie de Plotin*, 2 vols., 1982–1992",
     "Andrew Smith, *Porphyry's Place in the Neoplatonic Tradition*, 1974",
@@ -228,7 +228,7 @@ TEMPLO_AMPLIAR({
     ["Técnica e transmissão", "No século XI, Hai Gaon, chefe da academia de Pumbedita, na Babilônia, descreveu numa resposta aos sábios de Cairuão a prática dos que buscavam contemplar o carro: jejuar por certos dias, pôr a cabeça entre os joelhos e sussurrar hinos e louvores conhecidos pela tradição. Os textos dos Hekhalot passaram da Babilônia à Itália do Sul e daí, com a família Calônimo, à Renânia, onde os pietistas asquenazes (*Hasidei Ashkenaz*) dos séculos XII–XIII os copiaram e comentaram; é por esses manuscritos alemães que os conhecemos. Na Provença e na Catalunha, os primeiros cabalistas herdaram o vocabulário do trono, da glória (*kavod*) e dos nomes, e o [[sefer-yetzirah|Sefer Yetzirah]], muitas vezes copiado nos mesmos códices, forneceu as letras e as *sefirot*. A ideia de subir pelos céus aparece também no [[hermetismo]] e no [[gnosticismo]] da mesma época, como na ascensão pelas [[sete-planetas|sete esferas]]."],
     ["Fatos, interpretações e crenças", "Documentado: o texto de Ezequiel, as passagens da Mishná e do Talmude, a resposta de Hai Gaon e os manuscritos medievais dos Hekhalot, reunidos por Peter Schäfer na *Synopse zur Hekhalot-Literatur* (1981). Interpretação: Gershom Scholem viu na Merkavá um \"gnosticismo judaico\" antigo, contemporâneo dos rabinos do século II; Schäfer e David Halperin datam a redação bem mais tarde, entre o fim da Antiguidade e o início da Idade Média, e leem os textos como literatura, talvez ligada a disputas sobre o estudo da Torá. Rachel Elior relaciona-os à memória sacerdotal do Templo destruído; James Davila compara os \"descensores\" a xamãs. Se as viagens eram experiências reais, exercícios de imaginação ritual ou ficção piedosa, continua em aberto. Crença: para a tradição, Akiva e Ishmael realmente subiram ao trono, e os nomes e selos são eficazes; esses mesmos nomes reaparecem em amuletos e manuais de magia judaica até a época moderna."]
   ],
-  ver: ["cabala", "sefer-yetzirah", "gnosticismo", "hermetismo", "abraao-abulafia"],
+  ver: ["cabala", "sefer-yetzirah", "gnosticismo", "hermetismo", "abraao-abulafia", "sefer-raziel"],
   fontes: [
     "Gershom Scholem, *Jewish Gnosticism, Merkabah Mysticism, and Talmudic Tradition*, 1960",
     "Peter Schäfer (ed.), *Synopse zur Hekhalot-Literatur*, 1981",
@@ -391,7 +391,7 @@ TEMPLO_AMPLIAR({
     ["Processo e morte", "Em 1591 Bruno aceitou o convite do nobre veneziano Giovanni Mocenigo para ensinar-lhe a arte da memória. Em maio de 1592 Mocenigo o denunciou à Inquisição de Veneza, que o entregou a Roma em fevereiro de 1593. O processo durou sete anos e teve a participação do cardeal Roberto Belarmino. Bruno chegou a admitir erros, mas recusou-se por fim a abjurar. Condenado em 8 de fevereiro de 1600, teria dito aos juízes: \"Talvez tenhais mais medo de pronunciar esta sentença do que eu de recebê-la.\" Em 17 de fevereiro foi levado ao Campo de' Fiori, com a língua presa por uma mordaça, e queimado vivo. Em 1889, uma estátua de Ettore Ferrari foi erguida no local por iniciativa de círculos liberais e maçônicos, apesar dos protestos do Vaticano."],
     ["Fatos, interpretações e crenças", "Documentado: a cronologia das viagens e das publicações, a denúncia de Mocenigo, a extradição, a sentença e a execução. O processo completo se perdeu; um resumo (*Sommario*) foi encontrado em 1940 por Angelo Mercati e publicado em 1942, e mostra acusações sobre a Trindade, a encarnação, a transmigração das almas e a pluralidade dos mundos. Interpretação: Frances Yates, em 1964, apresentou Bruno como mago hermético que sonhava restaurar a religião egípcia e viu no heliocentrismo um símbolo solar; a tese renovou os estudos, mas foi criticada por historiadores da ciência como Robert Westman e por Hilary Gatti, que valorizam o Bruno filósofo natural. A ideia de que foi condenado \"por defender Copérnico\" simplifica um processo sobretudo teológico. Crença: o Bruno mártir da ciência e da razão é construção do século XIX; para muitos esoteristas, ele é o mago iniciado do Renascimento; ambas as imagens selecionam partes de uma obra mais complexa."]
   ],
-  ver: ["hermetismo", "marsilio-ficino", "corpus-hermeticum", "agrippa", "john-dee"],
+  ver: ["hermetismo", "marsilio-ficino", "corpus-hermeticum", "agrippa", "john-dee", "anima-mundi"],
   fontes: [
     "Frances A. Yates, *Giordano Bruno and the Hermetic Tradition*, 1964",
     "Hilary Gatti, *Giordano Bruno and Renaissance Science*, 1999",
@@ -496,7 +496,34 @@ TEMPLO_AMPLIAR({
     "Michel Chodkiewicz, *Le Sceau des saints: prophétie et sainteté dans la doctrine d'Ibn Arabî*, 1986",
     "Toshihiko Izutsu, *Sufism and Taoism: A Comparative Study of Key Philosophical Concepts*, 1983"
   ]
-}
+},
+    {id:"teurgia", t:"Teurgia", c:"tradicoes", alt:"grego *theourgía*, “obra divina”", ano:170, anoTxt:"Os Julianos e os *Oráculos caldeus*: nasce a teurgia",
+ lead:"Conjunto de ritos com que os platônicos da Antiguidade tardia buscavam a união com os deuses: não só pela razão, mas por atos, nomes e objetos que, segundo eles, os próprios deuses haviam instituído. Nasceu com os [[oraculos-caldeus|Oráculos caldeus]], no século II, recebeu sua defesa filosófica com [[jamblico|Jâmblico]] e foi praticada até o fim da escola de Atenas.",
+ info:[["Termo","grego *theourgía*: obra (*érgon*) dos deuses (*theoí*)"],["Origem","Juliano, o Caldeu, e seu filho Juliano, o Teurgo, séc. II"],["Texto-base","[[oraculos-caldeus|Oráculos caldeus]]"],["Defesa filosófica","[[jamblico|Jâmblico]], *Sobre os mistérios*, c. 300"],["Praticantes","[[proclo|Proclo]], Máximo de Éfeso, o imperador Juliano"]],
+ secs:[
+  ["Os Julianos e o nome","Segundo a *Suda*, enciclopédia bizantina do século X, Juliano, o Teurgo, filho de Juliano, o Caldeu, viveu sob Marco Aurélio e escreveu sobre ritos e oráculos em verso. Miguel Pselo, no século XI, afirma que foi ele o primeiro a se chamar “teurgo”. A palavra se opunha de propósito a *theológos*: o teólogo fala sobre os deuses; o teurgo age com eles. Os versos atribuídos aos Julianos, os [[oraculos-caldeus|Oráculos caldeus]], chegaram apenas em fragmentos citados por autores posteriores, mas bastaram para que os neoplatônicos os tratassem como escritura revelada. A mesma *Suda* atribui a Juliano o “milagre da chuva” que salvou o exército romano na guerra contra os quados, por volta de 172; Dião Cássio o creditava a um mago egípcio, e os cristãos, às preces dos soldados da legião Fulminata."],
+  ["O que se fazia","Os ritos combinavam purificações, preces e a recitação de “nomes bárbaros”, que um dos fragmentos dos *Oráculos* proíbe de traduzir ou alterar. O teurgo trabalhava com *symbola* e *synthémata*: senhas que os deuses teriam semeado na natureza, em pedras, plantas, animais, perfumes e sons. Num breve tratado *Sobre a arte hierática*, [[proclo|Proclo]] explica que o heliotrópio se volta para o Sol e o galo o saúda porque pertencem à mesma “cadeia” solar; conhecendo essas cadeias, o sacerdote pode atrair a presença divina. Havia ainda a arte telestática, que consagrava e “animava” estátuas com substâncias simpáticas, como já descrevia o *Asclépio* hermético, e o uso do *iynx*, a roda giratória de Hécate. O fim declarado não era o poder sobre o mundo, mas a purificação do “veículo” sutil da alma e sua elevação (*anagogé*) até os deuses."],
+  ["A defesa de Jâmblico","Na *Carta a Anebo*, [[porfirio|Porfírio]] levantou objeções: como deuses impassíveis podem ser movidos por sacrifícios e invocações? [[jamblico|Jâmblico]] respondeu sob o nome do sacerdote egípcio Abamon, numa obra que Ficino intitularia *De mysteriis Aegyptiorum*. Seu argumento central (II, 11) é que não é o pensamento que une o teurgo aos deuses, pois então os filósofos se uniriam a eles apenas teorizando; é “a execução perfeita de atos inefáveis” e “o poder dos símbolos silenciosos, compreendidos só pelos deuses”. Para Jâmblico, ao contrário de [[plotino|Plotino]], a alma desce inteira ao corpo e não pode subir sozinha: precisa dos meios que os deuses deram. Por isso a teurgia não constrange os deuses; torna o homem capaz de recebê-los. Ele distinguia ritos materiais, adequados à maioria, e um culto imaterial, reservado a poucos."],
+  ["Proclo, Juliano e os últimos praticantes","Eunápio, nas *Vidas dos sofistas*, conta que Máximo de Éfeso fez sorrir uma estátua de Hécate e acender as tochas que ela segurava; o jovem Juliano, futuro imperador, procurou-o por volta de 351 e foi iniciado. Marino, na *Vida de Proclo*, diz que seu mestre praticava as purificações caldeias, via aparições luminosas de Hécate e, com os ritos, fez chover numa seca da Ática; Proclo passou anos comentando os *Oráculos*. Com o fechamento da escola de Atenas por Justiniano, em 529, a prática deixa de ter instituição. Pselo preserva fragmentos, [[pletao|Pletão]] edita os *Oráculos* como obra de Zoroastro, e [[marsilio-ficino|Ficino]] traduz Jâmblico e Proclo: a lógica das simpatias passa ao *De vita* (1489) e à magia do Renascimento. Mais tarde, a palavra muda de sentido: no [[lemegeton|Lemegeton]] e na [[golden-dawn|Golden Dawn]], “teurgia” passa a designar a invocação de anjos, em oposição à goécia."],
+  ["Críticos: Porfírio, Plotino e Agostinho","No *De regressu animae*, conhecido pelas citações de Agostinho, Porfírio concede que a teurgia purifica a parte “espiritual” da alma, ligada às imagens, mas não a intelectual; seria útil a quem não pode filosofar, e dispensável ao filósofo. Plotino já zombava, no tratado *Contra os gnósticos*, de quem pretendia curar doenças com encantamentos; ainda assim, segundo a *Vida de Plotino* (10), aceitou que um sacerdote egípcio evocasse seu demônio pessoal no templo de Ísis em Roma. Agostinho, na *Cidade de Deus* (X, 9–10), recusa a distinção entre teurgia e goécia: ambas seriam culto a demônios com nomes diferentes. Essa leitura cristã marcou por séculos a reputação da teurgia como “magia” dos filósofos pagãos."],
+  ["Fatos, interpretações e crenças","Fatos: o termo aparece ligado aos Julianos; os fragmentos dos *Oráculos*, o *Sobre os mistérios*, a *Vida de Proclo* e as *Vidas* de Eunápio existem e descrevem as práticas; Agostinho cita Porfírio. Interpretações: E. R. Dodds (1947) definiu a teurgia como “magia aplicada a um fim religioso” e a viu como declínio do racionalismo grego; Gregory Shaw (1995) e estudos posteriores a leem como consequência coerente da psicologia de Jâmblico e da cosmologia platônica; Ilinca Tanaseanu-Döbler (2013) mostra que cada autor construiu sua própria “tradição” teúrgica. Crenças: que os deuses respondem a símbolos materiais, que estátuas podem ser animadas e que os ritos elevam a alma à união divina eram convicções dos praticantes; os prodígios atribuídos a Juliano, Máximo e Proclo vêm de biografias de discípulos e têm caráter hagiográfico."]
+ ],
+ ver:["jamblico","oraculos-caldeus","proclo","neoplatonismo","porfirio","marsilio-ficino"],
+ fontes:["E. R. Dodds, “Theurgy and Its Relationship to Neoplatonism”, *Journal of Roman Studies* 37, 1947","Hans Lewy, *Chaldaean Oracles and Theurgy*, 1956 (3ª ed., org. Michel Tardieu, 2011)","Emma C. Clarke, John M. Dillon e Jackson P. Hershbell (trad.), Jâmblico, *On the Mysteries*, 2003","Gregory Shaw, *Theurgy and the Soul: The Neoplatonism of Iamblichus*, 1995","Ilinca Tanaseanu-Döbler, *Theurgy in Late Antiquity: The Invention of a Ritual Tradition*, 2013","Mark Edwards (trad.), *Neoplatonic Saints: The Lives of Plotinus and Proclus by their Students*, 2000"]},
+    {id:"pletao", t:"Jorge Gemisto Pletão", c:"figuras", alt:"Georgios Gemistos Plethon", ano:1439, anoTxt:"Pletão em Florença reacende o debate entre Platão e Aristóteles",
+ lead:"Filósofo bizantino (c. 1355–1452) que, em Mistra, no Peloponeso, sonhou restaurar a religião dos antigos gregos sob forma platônica. Sua passagem por Florença, durante o Concílio de 1438–1439, reacendeu no Ocidente o interesse por [[platao|Platão]], e sua edição dos [[oraculos-caldeus|Oráculos caldeus]] os fez circular como “oráculos de Zoroastro”.",
+ info:[["Nascimento","Constantinopla, c. 1355"],["Morte","Mistra, 1452 (algumas fontes dizem 1454)"],["Obras","*Leis* (*Nómoi*), *Sobre as diferenças entre Aristóteles e Platão*, comentário aos *Oráculos mágicos*"],["Discípulo","Basílio Bessarion"],["Sepultura","Tempio Malatestiano, Rímini, desde 1464"]],
+ secs:[
+  ["Constantinopla e Mistra","Jorge Gemisto nasceu em Constantinopla por volta de 1355. Seu adversário Genádio Escolário afirmou mais tarde que ele aprendera, na corte otomana, com um judeu chamado Eliseu, as doutrinas de Zoroastro e de Averróis; os historiadores tratam a história com cautela. Entre 1405 e 1410 instalou-se em Mistra, capital do Despotado da Moreia, governado pelos Paleólogos, onde foi juiz, conselheiro e mestre de um círculo de discípulos. Adotou o sobrenome Pletão, que, como Gemisto, quer dizer “pleno”, e ecoava o nome de Platão. Em memoriais ao imperador Manuel II e ao déspota Teodoro II, por volta de 1416–1418, propôs reformar o Peloponeso: exército de cidadãos, terra redistribuída, impostos simplificados e uma sociedade dividida em classes, à maneira da *República*."],
+  ["Florença, 1439","Já idoso, Pletão acompanhou o imperador João VIII ao Concílio de Ferrara e Florença (1438–1439), que tentava unir as Igrejas grega e latina. Seu papel teológico foi pequeno; o filosófico, enorme. Em Florença falou aos humanistas sobre Platão e escreveu *Sobre as diferenças entre Aristóteles e Platão*, ataque à autoridade de Aristóteles na escolástica latina. O texto abriu uma longa polêmica: Genádio Escolário defendeu Aristóteles; Jorge de Trebizonda, na *Comparatio philosophorum Platonis et Aristotelis* (1458), atacou Platão e o próprio Pletão; seu discípulo Bessarion respondeu com *In calumniatorem Platonis* (1469). Décadas depois, no prefácio à tradução de Plotino (1492), [[marsilio-ficino|Ficino]] escreveu que Cosme de Médici, ao ouvir “Gemisto, chamado Pletão, quase um segundo Platão”, concebeu a ideia de uma Academia em Florença."],
+  ["Os Oráculos de Zoroastro","Pletão reuniu cerca de sessenta versos dos [[oraculos-caldeus|Oráculos caldeus]] a partir do material conservado por Miguel Pselo e os publicou com comentário, como *Oráculos mágicos dos magos discípulos de Zoroastro*. Na sua genealogia da sabedoria, exposta nas *Leis*, Zoroastro vinha primeiro, seguido por Eumolpo, Minos, Licurgo, Numa, Pitágoras e Platão, e depois pelos neoplatônicos; ele aceitava a cronologia antiga, transmitida por Plutarco, que punha Zoroastro cinco mil anos antes da Guerra de Troia. Essa linhagem dos “antigos teólogos” alimentou a *prisca theologia* de [[marsilio-ficino|Ficino]], que às vezes punha Zoroastro e às vezes [[hermes-trismegisto|Hermes Trismegisto]] à frente da cadeia, e a busca de [[pico-della-mirandola|Pico della Mirandola]] por uma concórdia entre todas as tradições."],
+  ["As Leis e o fogo","Nas *Leis* (*Nómoi*), Pletão expôs uma teologia de deuses helênicos ordenados de forma platônica: Zeus, o princípio supremo e “superessencial”; Posêidon, forma de todas as formas; Hera, a matéria; abaixo deles, deuses olímpicos, titânicos, os astros e os demônios. O livro trazia ainda um calendário, hinos e preces para um culto renovado. Depois da morte do autor, o manuscrito chegou às mãos de Genádio Escolário, então patriarca de Constantinopla sob os otomanos, que o queimou por volta de 1460, como ele mesmo relata numa carta, conservando apenas o índice e alguns capítulos para provar o paganismo da obra. O que restou foi editado por Charles Alexandre em 1858."],
+  ["Rímini","Em 1464, Sigismondo Pandolfo Malatesta, senhor de Rímini, comandava as tropas venezianas na Moreia. Ao voltar, levou de Mistra os restos de Pletão e os depositou num sarcófago no flanco externo do Tempio Malatestiano, a igreja que Leon Battista Alberti remodelara com decoração tão pagã que o papa Pio II acusou Sigismondo de idolatria. A inscrição latina chama Pletão de “o maior filósofo do seu tempo”. O gesto resume o destino da obra: perseguida no Oriente cristão, honrada pelos humanistas italianos."],
+  ["Fatos, interpretações e crenças","Fatos: a presença de Pletão em Florença, seus tratados, a edição comentada dos *Oráculos* e a queima das *Leis*, relatada pelo próprio Genádio, estão documentados. Interpretações: C. M. Woodhouse (1986) o chamou de “o último dos helenos”, um pagão convicto; Niketas Siniossoglou (2011) lê nele um platonismo radical e utópico; outros veem um reformador que usava a linguagem dos deuses como alegoria filosófica. O peso de Pletão na fundação de uma “Academia platônica” em Florença foi relativizado por James Hankins (1990), que mostrou que essa academia era um círculo informal, idealizado depois. Crenças: a antiguidade remotíssima de Zoroastro e a origem “mágica” persa dos *Oráculos*, aceitas por Pletão, não se sustentam; os *Oráculos* são do século II d.C. A história do mestre judeu Eliseu vem de um inimigo e não tem confirmação independente."]
+ ],
+ ver:["platao","oraculos-caldeus","marsilio-ficino","neoplatonismo","proclo","pico-della-mirandola"],
+ fontes:["C. M. Woodhouse, *George Gemistos Plethon: The Last of the Hellenes*, 1986","Brigitte Tambrun-Krasker (ed.), *Oracles chaldaïques: recension de Georges Gémiste Pléthon*, 1995","Brigitte Tambrun, *Pléthon: le retour de Platon*, 2006","Niketas Siniossoglou, *Radical Platonism in Byzantium: Illumination and Utopia in Gemistos Plethon*, 2011","James Hankins, *Plato in the Italian Renaissance*, 1990","Charles Alexandre (ed.), *Pléthon: Traité des lois*, 1858"]}
+  
 
   ],
 
@@ -505,14 +532,18 @@ TEMPLO_AMPLIAR({
     tradicoes: [
       {id: "judaica", nome: "Mística judaica", desc: "A tradição recebida e suas leituras", artigos: ["merkava", "cabala-luriana", "cabala-crista"]},
       {id: "mistica-islamica", nome: "Mística islâmica", desc: "O caminho sufi e a filosofia da iluminação", artigos: ["sufismo"]},
-      {id: "mistica-crista", nome: "Mística cristã", desc: "Oração, silêncio e união com Deus no Oriente e no Ocidente", artigos: ["hesicasmo"]}
+      {id: "mistica-crista", nome: "Mística cristã", desc: "Oração, silêncio e união com Deus no Oriente e no Ocidente", artigos: ["hesicasmo"]},
+    {"id":"filosofias","artigos":["teurgia"]}
+  
     ],
     figuras: [
       {id: "filosofos", nome: "Filósofos platônicos", desc: "Os mestres da Antiguidade tardia", artigos: ["platao", "porfirio", "proclo"]},
       {id: "renascimento", nome: "Magos do Renascimento", desc: "Médicos, tradutores e conselheiros de príncipes", artigos: ["pico-della-mirandola", "giordano-bruno"]},
       {id: "misticos-cristaos", nome: "Místicos cristãos", desc: "Teologia negativa, treva divina e nascimento de Deus na alma", artigos: ["pseudo-dionisio", "mestre-eckhart"]},
       {id: "mestres-islamicos", nome: "Mestres do Islã", desc: "Iluminação, imaginação e unidade do ser", artigos: ["suhrawardi", "ibn-arabi"]},
-      {id: "cabalistas", nome: "Cabalistas", desc: "Mestres da tradição recebida", artigos: ["abraao-abulafia"]}
+      {id: "cabalistas", nome: "Cabalistas", desc: "Mestres da tradição recebida", artigos: ["abraao-abulafia"]},
+    {"id":"filosofos","artigos":["pletao"]}
+  
     ]
   },
 
@@ -575,7 +606,10 @@ TEMPLO_AMPLIAR({
     ],
     "ibn-arabi": [
       ["O autógrafo da segunda redação das *Revelações de Meca*, concluído em 1238 em 37 volumes, pertenceu à fundação de Sadr al-Din al-Qunawi em Konya e está hoje no Museu de Artes Turcas e Islâmicas de Istambul.", "Claude Addas, *Quest for the Red Sulphur*, 1993; catálogo da Muhyiddin Ibn 'Arabi Society"]
-    ]
+    ],
+    "teurgia": [["Plotino, que zombava dos encantamentos, aceitou que um sacerdote egípcio evocasse seu demônio pessoal no templo de Ísis em Roma; segundo Porfírio, apareceu um deus, e não um simples demônio.","Porfírio, *Vida de Plotino*, 10"]],
+    "pletao": [["Os restos de Pletão estão num sarcófago na parede externa do Tempio Malatestiano, em Rímini, levados de Mistra por Sigismondo Malatesta em 1464.","C. M. Woodhouse, *George Gemistos Plethon*, 1986"]]
+  
   },
 
   /* ───────────── CRONOLOGIA ───────────── */
@@ -621,7 +655,13 @@ TEMPLO_AMPLIAR({
     [1600, "Giordano Bruno é queimado no Campo de' Fiori", "giordano-bruno"],
     [1665, "Sabatai Tsevi é proclamado messias com linguagem luriana", "cabala-luriana"],
     [1677, "Começa a publicação da *Kabbala denudata* de Knorr von Rosenroth", "cabala-crista"],
-    [1782, "Publicação da *Filocalia* em Veneza", "hesicasmo"]
+    [1782, "Publicação da *Filocalia* em Veneza", "hesicasmo"],
+    [172,"Segundo a *Suda*, Juliano, o Teurgo, faz chover sobre o exército de Marco Aurélio na guerra contra os quados","teurgia"],
+    [351,"O jovem Juliano, futuro imperador, é iniciado na teurgia por Máximo de Éfeso","teurgia"],
+    [1439,"Em Florença, durante o Concílio, Pletão escreve *Sobre as diferenças entre Aristóteles e Platão*","pletao"],
+    [1460,"O patriarca Genádio Escolário queima o manuscrito das *Leis* de Pletão","pletao"],
+    [1464,"Sigismondo Malatesta leva os restos de Pletão de Mistra para Rímini","pletao"]
+  
   ],
 
   /* ───────────── QUIZ ───────────── */
@@ -640,7 +680,10 @@ TEMPLO_AMPLIAR({
     {q: "Onde Giordano Bruno foi executado em 1600?", o: ["Campo de' Fiori, em Roma", "Praça de São Marcos, em Veneza", "Tower Hill, em Londres", "Place de Grève, em Paris"], a: 0, art: "giordano-bruno"},
     {q: "Que místico sufi foi executado em 922 após dizer \"Eu sou a Verdade\"?", o: ["al-Hallaj", "al-Junayd", "Rumi", "al-Ghazali"], a: 0, art: "sufismo"},
     {q: "Na filosofia de Suhrawardi, o princípio supremo é chamado…", o: ["Luz das Luzes", "Intelecto Ativo", "Ein Sof", "Pleroma"], a: 0, art: "suhrawardi"},
-    {q: "Em que cidade nasceu Ibn Arabi?", o: ["Múrcia", "Damasco", "Bagdá", "Fez"], a: 0, art: "ibn-arabi"}
+    {q: "Em que cidade nasceu Ibn Arabi?", o: ["Múrcia", "Damasco", "Bagdá", "Fez"], a: 0, art: "ibn-arabi"},
+    {"q":"Segundo Jâmblico, o que une o teurgo aos deuses?","o":["A execução de atos inefáveis e o poder de símbolos que só os deuses compreendem","O raciocínio filosófico","A observação dos astros","O jejum prolongado"],"a":0,"art":"teurgia"},
+    {"q":"Com que título Pletão publicou os *Oráculos caldeus*?","o":["*Oráculos mágicos dos magos discípulos de Zoroastro*","*Hinos órficos*","*Corpus Hermeticum*","*Versos áureos*"],"a":0,"art":"pletao"}
+  
   ],
 
   /* ───────────── MAPA ───────────── */
@@ -681,7 +724,12 @@ TEMPLO_AMPLIAR({
     {id: "murcia", n: "Múrcia", lat: 37.98, lon: -1.13, ano: 1165, art: ["ibn-arabi"], nota: "Cidade natal de Ibn Arabi."},
     {id: "andalus", art: ["ibn-arabi"]},
     {id: "meca", n: "Meca", lat: 21.42, lon: 39.83, ano: 1202, art: ["ibn-arabi"], nota: "Ibn Arabi começa ali as *Revelações de Meca* e conhece Nizam, musa do *Intérprete dos desejos*."},
-    {id: "damasco", n: "Damasco", lat: 33.51, lon: 36.29, ano: 1240, art: ["ibn-arabi"], nota: "Onde Ibn Arabi compôs os *Engastes da sabedoria* e está sepultado, no bairro de Salihiyya."}
+    {id: "damasco", n: "Damasco", lat: 33.51, lon: 36.29, ano: 1240, art: ["ibn-arabi"], nota: "Onde Ibn Arabi compôs os *Engastes da sabedoria* e está sepultado, no bairro de Salihiyya."},
+    {"id":"mistra","n":"Mistra","lat":37.07,"lon":22.37,"ano":1410,"art":["pletao"],"nota":"Capital do Despotado da Moreia, onde Pletão ensinou e escreveu as *Leis*."},
+    {"id":"rimini","n":"Rímini","lat":44.06,"lon":12.57,"ano":1464,"art":["pletao"],"nota":"Tempio Malatestiano, onde Sigismondo Malatesta depositou os restos de Pletão."},
+    {"id":"florenca","art":["pletao"]},
+    {"id":"atenas","art":["teurgia"]}
+  
   ],
 
   /* ───────────── GENEALOGIA ───────────── */
@@ -699,7 +747,10 @@ TEMPLO_AMPLIAR({
       {id: "abraao-abulafia", f: "Mística judaica", ano: 1280, t: "Abulafia"},
       {id: "cabala-luriana", f: "Mística judaica", ano: 1570, t: "Cabala luriana"},
       {id: "pico-della-mirandola", f: "Renascimento", ano: 1489, t: "Pico"},
-      {id: "giordano-bruno", f: "Renascimento", ano: 1584, t: "Giordano Bruno"}
+      {id: "giordano-bruno", f: "Renascimento", ano: 1584, t: "Giordano Bruno"},
+    {"id":"teurgia","f":"Platonismo","ano":180,"t":"Teurgia"},
+    {"id":"pletao","f":"Platonismo","ano":1439,"t":"Pletão"}
+  
     ],
     arestas: [
       ["neoplatonismo", "porfirio", "discípulo e editor de Plotino"],
@@ -727,7 +778,14 @@ TEMPLO_AMPLIAR({
       ["abraao-abulafia", "cabala-crista", "traduções de Flávio Mitridates"],
       ["cabala-luriana", "cabala-crista", "*Kabbala denudata* (1677–1684)"],
       ["hermetismo", "giordano-bruno", "o lamento do *Asclépio*"],
-      ["marsilio-ficino", "giordano-bruno", "magia espiritual do *De vita*"]
+      ["marsilio-ficino", "giordano-bruno", "magia espiritual do *De vita*"],
+    ["oraculos-caldeus","teurgia","os Julianos chamam de teurgia os ritos dos Oráculos"],
+    ["teurgia","jamblico","defesa filosófica no *Sobre os mistérios*"],
+    ["teurgia","proclo","prática dos ritos caldeus em Atenas"],
+    ["oraculos-caldeus","pletao","edita os Oráculos como obra “de Zoroastro”"],
+    ["proclo","pletao","teologia platônica dos deuses"],
+    ["pletao","marsilio-ficino","o projeto platônico de Cosme de Médici"]
+  
     ]
   },
 
@@ -793,7 +851,9 @@ TEMPLO_AMPLIAR({
         figuras: "[[pico-della-mirandola|Pico]], Reuchlin, Postel, [[agrippa|Agrippa]], Knorr von Rosenroth",
         simbolos: "[[arvore-da-vida|Árvore da Vida]], o nome YHSVH",
         legado: "Ocultismo moderno, Aurora Dourada, \"Qabalah\" hermética"
-      }
+      },
+    "teurgia": {"origem":"Império romano oriental; escola neoplatônica de Atenas","periodo":"séc. II–VI d.C.","principio":"Os deuses, que se revelam por símbolos semeados na natureza","cosmos":"Cadeias de simpatia ligam cada deus a pedras, plantas, animais e sons","caminho":"Purificações, preces, nomes inefáveis, estátuas consagradas","meta":"Elevação da alma e união com os deuses","textos":"[[oraculos-caldeus|Oráculos caldeus]], *Sobre os mistérios*","figuras":"os Julianos, [[jamblico|Jâmblico]], [[proclo|Proclo]], Máximo de Éfeso","simbolos":"o *iynx* (roda de Hécate), o heliotrópio que segue o Sol","legado":"Ficino, magia do Renascimento, “teurgia” da Golden Dawn"}
+  
     }
   },
 

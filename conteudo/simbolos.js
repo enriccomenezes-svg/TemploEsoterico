@@ -194,7 +194,47 @@ TEMPLO_AMPLIAR({
   ["Fatos, interpretações e crenças","*Documentado:* a fórmula de Demócrito, o argumento de Aristóteles, a cosmologia do *Timeu*, a melotesia de Manílio, as obras de Bernardo Silvestre, Hildegarda, Pico, Agrippa, Paracelso e Fludd, e a crítica da ciência do século XVII. *Interpretações acadêmicas:* historiadores discutem se a doutrina é uma metáfora, uma tese física ou um princípio teológico, e a resposta muda de autor para autor. *Crença:* a ideia de que as correspondências permitem agir sobre o corpo pelos astros, ou sobre o mundo pelo corpo (base da astrologia médica e da magia natural), é uma convicção das tradições esotéricas, não um fato verificado."]
  ],
  ver:["hermetismo","tabua-esmeralda","astrologia","paracelso","agrippa","quatro-elementos"],
- fontes:["George Perrigo Conger, *Theories of Macrocosms and Microcosms in the History of Philosophy*, 1922","Rudolf Allers, “Microcosmus: From Anaximandros to Paracelsus”, *Traditio* 2, 1944","Leonard Barkan, *Nature’s Work of Art: The Human Body as Image of the World*, 1975","Bernardo Silvestre, *Cosmographia* (ed. Peter Dronke, 1978)","Manílio, *Astronomica* (ed. e trad. G. P. Goold, Loeb, 1977)"]}
+ fontes:["George Perrigo Conger, *Theories of Macrocosms and Microcosms in the History of Philosophy*, 1922","Rudolf Allers, “Microcosmus: From Anaximandros to Paracelsus”, *Traditio* 2, 1944","Leonard Barkan, *Nature’s Work of Art: The Human Body as Image of the World*, 1975","Bernardo Silvestre, *Cosmographia* (ed. Peter Dronke, 1978)","Manílio, *Astronomica* (ed. e trad. G. P. Goold, Loeb, 1977)"]},
+    {id:"vesica-piscis", t:"Vesica piscis", c:"simbolos", alt:"latim, “bexiga de peixe”; mandorla", ano:-300, anoTxt:"Euclides, *Elementos* I.1: o triângulo equilátero nasce de dois círculos",
+ lead:"Figura em forma de amêndoa formada por dois círculos iguais, em que cada um passa pelo centro do outro. É o primeiro passo da geometria de Euclides, a moldura da *mandorla* em que a arte medieval mostrava o Cristo em glória e, desde o século XIX, um dos emblemas centrais da chamada geometria sagrada.",
+ info:[["Construção","dois círculos de mesmo raio, cada um pelo centro do outro"],["Proporção","altura : largura = √3 : 1"],["Primeiro uso documentado","Euclides, *Elementos* I.1, c. 300 a.C."],["Na arte","mandorla do Cristo em majestade; selos eclesiásticos ogivais"],["Outros nomes","mandorla (“amêndoa”); em alemão, *Fischblase*"]],
+ secs:[
+  ["A primeira proposição","Os *Elementos* de Euclides começam com um problema: construir um triângulo equilátero sobre um segmento dado AB. Traça-se o círculo de centro A que passa por B e o de centro B que passa por A; o ponto em que se cortam é o terceiro vértice. A região comum aos dois círculos é a *vesica piscis*. Seus dois pontos extremos formam com A e B dois triângulos equiláteros, e a reta que os une é a mediatriz de AB; a razão entre a altura e a largura da figura é √3. Repetindo a construção a partir dos novos pontos, obtém-se o hexágono e a rede de círculos que hoje se chama “flor da vida”. A área da figura é (2π/3 − √3/2) vezes o quadrado do raio."],
+  ["Arquimedes e os 153 peixes","Para medir o círculo, Arquimedes precisou de aproximações de √3 e usou a fração 265/153 como limite inferior. O número 153 é também o dos peixes da pesca milagrosa no Evangelho de João (21,11). Agostinho, nos *Tratados sobre o Evangelho de João* (122), já o explicava como número triangular de 17 (1 + 2 + … + 17 = 153). Autores modernos de geometria sagrada, como John Michell (1972), ligaram as duas coisas: os 153 peixes seriam uma alusão à “medida do peixe”, isto é, à *vesica piscis*. A coincidência aritmética é real; a intenção do evangelista é uma conjectura sem apoio nos textos antigos."],
+  ["Mandorla e selos","Na arte cristã, o Cristo em majestade aparece muitas vezes dentro de uma auréola em forma de amêndoa, a mandorla, rodeado pelos quatro seres viventes do Apocalipse, como no Portal Real da catedral de Chartres (c. 1145–1155); a mesma moldura envolve a Virgem em cenas de Assunção. A forma oval pontiaguda também foi a dos selos de bispos, abades, cabidos e senhoras nobres na Idade Média, em contraste com os selos redondos dos senhores laicos. A semelhança com o peixe cristão, o *ichthys*, é evidente, mas a ideia de que um derive do outro aparece só em autores modernos."],
+  ["Arcos góticos e o debate de Milão","O arco ogival equilátero é traçado com dois arcos de círculo, cada um centrado no ponto de apoio do outro: é metade de uma *vesica piscis*. Os construtores medievais trabalhavam com régua, compasso e esquadro, e dois métodos de projeto se opunham: *ad quadratum*, a partir do quadrado, e *ad triangulum*, a partir do triângulo equilátero. Em 1391, os responsáveis pela catedral de Milão consultaram o matemático Gabriele Stornaloco, de Piacenza, que propôs a elevação *ad triangulum*; o debate prosseguiu com o mestre francês Jean Mignot, que em 1400 sentenciou: “a arte sem a ciência não é nada”. James Ackerman (1949) mostrou como essa discussão revela a teoria arquitetônica do gótico tardio."],
+  ["Geometria sagrada moderna","No século XIX, antiquários e escritores ligados à [[maconaria|Maçonaria]] passaram a ver na *vesica* uma chave secreta dos construtores. Frederick Bligh Bond, arquiteto que escavou a abadia de Glastonbury, desenhou em 1919 a tampa do Chalice Well com dois círculos entrelaçados atravessados por uma lança. No século XX, John Michell, Keith Critchlow e Robert Lawlor fizeram da figura um símbolo da união dos opostos e da “matriz” de todas as formas, ao lado do [[hexagrama|hexagrama]], da [[tetraktys|tetraktys]] e do [[pentagrama|pentagrama]]; o movimento da Nova Era a popularizou em joias, logotipos e tatuagens."],
+  ["Fatos, interpretações e crenças","Fatos: a construção de Euclides, a razão √3, a fração 265/153 de Arquimedes, o uso da mandorla na arte e dos selos ogivais estão documentados. Interpretações: que os mestres medievais usassem conscientemente a *vesica* como módulo de projeto é defendido por análises métricas de catedrais, mas criticado por historiadores, que apontam a facilidade de encontrar qualquer figura num edifício complexo; o nome latino só se torna corrente com os antiquários modernos, e os construtores não deixaram explicação simbólica da figura. Crenças: a *vesica* como útero da criação, como chave de todas as proporções sagradas ou como código dos 153 peixes pertence à geometria sagrada esotérica, não às fontes antigas e medievais."]
+ ],
+ ver:["pitagorismo","tetraktys","pentagrama","hexagrama","quadratura-circulo","gematria"],
+ fontes:["Euclides, *Elementos*, livro I, proposição 1 (trad. Thomas L. Heath, *The Thirteen Books of Euclid’s Elements*, 1908)","Thomas L. Heath (trad.), *The Works of Archimedes*, 1897 (*Medida do círculo*)","James S. Ackerman, “‘Ars Sine Scientia Nihil Est’: Gothic Theory of Architecture at the Cathedral of Milan”, *The Art Bulletin* 31, 1949","Agostinho de Hipona, *Tratados sobre o Evangelho de João*, 122","John Michell, *City of Revelation*, 1972","Robert Lawlor, *Sacred Geometry: Philosophy and Practice*, 1982"]},
+    {id:"quadratura-circulo", t:"Quadratura do círculo", c:"simbolos", alt:"latim *quadratura circuli*", ano:-440, anoTxt:"Hipócrates de Quios quadra as lúnulas",
+ lead:"Problema de construir, só com régua e compasso, um quadrado de área igual à de um círculo dado. Ocupou geômetras por mais de dois mil anos, até que Ferdinand von Lindemann provou, em 1882, que é impossível. Para filósofos, alquimistas e místicos, tornou-se imagem do encontro entre o céu e a terra, o espírito e a matéria, e do esforço humano de medir o incomensurável.",
+ info:[["Problema","um quadrado de mesma área que um círculo, só com régua e compasso"],["Primeiras tentativas","Anaxágoras, Hipócrates de Quios, Antífon, Brisão (séc. V a.C.)"],["Impossibilidade","Lindemann prova que π é transcendente, 1882"],["Na alquimia","emblema XXI da [[atalanta-fugiens|Atalanta fugiens]], 1617"],["Na psicologia","C. G. Jung, *Psicologia e alquimia*, 1944"]],
+ secs:[
+  ["Um problema grego","Plutarco conta que Anaxágoras, preso em Atenas, ocupava-se em traçar a quadratura do círculo. Em *As aves* (414 a.C.), Aristófanes põe o astrônomo Méton prometendo “fazer o círculo quadrado”: o problema já era proverbial. Hipócrates de Quios, por volta de 440 a.C., conseguiu quadrar certas lúnulas, figuras limitadas por dois arcos, a primeira quadratura exata de uma figura curva, o que alimentou a esperança. Antífon inscreveu no círculo polígonos de lados cada vez mais numerosos, e Brisão comparou polígonos inscritos e circunscritos; Aristóteles criticou ambos. Arquimedes mostrou que a área do círculo é igual à de um triângulo retângulo cujos catetos são o raio e a circunferência, e cercou π entre 3 10/71 e 3 1/7."],
+  ["Dois mil anos de tentativas","Na Idade Média e no Renascimento, a quadratura atraiu matemáticos e filósofos. Nicolau de Cusa escreveu vários tratados sobre ela nos anos 1450, criticados por Regiomontano. Thomas Hobbes anunciou uma solução no *De corpore* (1655) e foi refutado por John Wallis numa polêmica de anos. Em 1775, a Academia de Ciências de Paris decidiu não examinar mais propostas de quadratura, de trissecção do ângulo, de duplicação do cubo e de moto-perpétuo. Johann Lambert provou em 1761 que π é irracional, e Lindemann, em 1882, que é transcendente: como os comprimentos construtíveis com régua e compasso são sempre algébricos, a construção exata é impossível. Ainda assim, em 1897 a Câmara de Indiana aprovou um projeto de lei baseado numa falsa quadratura, que o Senado deixou de lado."],
+  ["O céu redondo e a terra quadrada","O círculo, sem começo nem fim, foi associado ao céu, à eternidade e à perfeição; o quadrado, com seus quatro lados e ângulos, à terra, aos quatro [[quatro-elementos|elementos]] e às quatro direções. A cosmologia chinesa antiga dizia que “o céu é redondo e a terra, quadrada”. Vitrúvio (III, 1) escreveu que o corpo humano bem proporcionado se inscreve no círculo e no quadrado, ideia que Leonardo desenhou por volta de 1490 e que fez do homem um [[microcosmo|microcosmo]] em que céu e terra se encontram. Muitos historiadores da arte leem do mesmo modo a cúpula assentada sobre planta quadrada, de Santa Sofia às igrejas do Renascimento."],
+  ["O emblema de Maier e a pedra","No emblema XXI da [[atalanta-fugiens|Atalanta fugiens]] (1617), Michael Maier mostra um filósofo que traça com o compasso, numa parede, um círculo, um quadrado e um triângulo em torno de um homem e uma mulher. O mote diz: “Do homem e da mulher faze um círculo, depois um quadrado, depois um triângulo, depois um círculo, e terás a [[pedra-filosofal|pedra filosofal]]”. A sequência lê-se como passagem da unidade aos quatro elementos, destes aos três princípios e, de volta, à unidade perfeita da pedra. A quadratura do círculo tornou-se assim, na alquimia, uma imagem da própria Grande Obra, a reconciliação dos contrários."],
+  ["Cusa, Dante e Jung","Na *Douta ignorância* (1440), Nicolau de Cusa compara o intelecto humano diante da verdade a um polígono inscrito no círculo: quanto mais ângulos, mais se parece com ele, mas nunca se iguala, a menos que se dissolva numa identidade. No último canto do *Paraíso* (XXXIII, 133–138), Dante, diante da visão de Deus, diz-se como o geômetra que se empenha em medir o círculo e não encontra o princípio de que precisa. C. G. Jung, em *Psicologia e alquimia* (1944) e nos estudos sobre mandalas, tomou a *quadratura circuli* como símbolo do si-mesmo, a totalidade psíquica em que os opostos se unem."],
+  ["Fatos, interpretações e crenças","Fatos: a impossibilidade da construção exata com régua e compasso está provada desde 1882; aproximações muito boas existem, como a de Adam Kochański (1685) e as de Ramanujan (1913). Os textos de Plutarco, Aristófanes, Arquimedes, Maier, Cusa e Dante estão documentados. Interpretações: a leitura simbólica do círculo como céu e do quadrado como terra está nos autores citados; estendê-la a toda obra de arte em que aparecem as duas figuras é interpretação moderna. Crenças: os “quadradores” continuaram a anunciar soluções depois de 1882, e a piramidologia do século XIX, de John Taylor (1859) e Charles Piazzi Smyth (1864), afirmou que a Grande Pirâmide guardava a quadratura e o valor de π: hipóteses sem fundamento arqueológico."]
+ ],
+ ver:["atalanta-fugiens","pitagorismo","microcosmo","vesica-piscis","pedra-filosofal","quatro-elementos"],
+ fontes:["E. W. Hobson, *“Squaring the Circle”: A History of the Problem*, 1913","Thomas L. Heath, *A History of Greek Mathematics*, 2 vols., 1921","F. Lindemann, “Über die Zahl π”, *Mathematische Annalen* 20, 1882","H. M. E. de Jong, *Michael Maier’s Atalanta Fugiens: Sources of an Alchemical Book of Emblems*, 1969","C. G. Jung, *Psychologie und Alchemie*, 1944","Underwood Dudley, *Mathematical Cranks*, 1992"]},
+    {id:"anima-mundi", t:"Anima mundi", c:"simbolos", alt:"“alma do mundo”; grego *psychḗ toû kósmou*", ano:-360, anoTxt:"Platão descreve a alma do mundo no *Timeu*",
+ lead:"A ideia de que o universo é um ser vivo, dotado de uma alma que o anima, ordena e une todas as suas partes. Formulada por [[platao|Platão]] no *Timeu*, atravessou o [[neoplatonismo|neoplatonismo]], a escola de Chartres e a magia do Renascimento, e voltou na filosofia da natureza romântica e em leituras modernas da ecologia.",
+ info:[["Fonte","Platão, *Timeu* 30b–36d, c. 360 a.C."],["Composição","o Mesmo, o Outro e o Ser, divididos por razões harmônicas"],["Na Idade Média","identificada ao Espírito Santo por Abelardo e Guilherme de Conches"],["No Renascimento","*spiritus mundi* de [[marsilio-ficino|Ficino]]; Bruno; Fludd"],["Na era moderna","Schelling, *Von der Weltseele*, 1798"]],
+ secs:[
+  ["O Timeu","No *Timeu* (30b), Platão afirma que “este cosmos é verdadeiramente um ser vivo, dotado de alma e de intelecto, pela providência do deus”. O demiurgo fez a alma antes do corpo do mundo: misturou o Ser indivisível e o divisível, o Mesmo e o Outro, e dividiu a mistura segundo a série 1, 2, 3, 4, 9, 8, 27, preenchendo os intervalos com médias que dão as razões musicais 4:3, 3:2 e 9:8, herança do [[pitagorismo|pitagorismo]] e da [[tetraktys|tetraktys]]. Depois cortou essa faixa ao comprido, cruzou as duas tiras como um X e as curvou em círculos: o círculo do Mesmo move as estrelas fixas; o do Outro, dividido em sete, move os [[sete-planetas|sete planetas]]. No *Filebo* (29–30), Platão argumenta que, se nosso corpo vem do corpo do universo, nossa alma vem da alma dele: o germe da doutrina do [[microcosmo|microcosmo]]."],
+  ["Estoicos e neoplatônicos","Os estoicos conceberam o cosmos permeado por um sopro ígneo, o *pneuma*, que garante a “simpatia” entre todas as partes, fundamento da astrologia e da adivinhação. [[plotino|Plotino]] pôs a Alma como terceira realidade, depois do Uno e do Intelecto; a alma do todo e as almas individuais são irmãs, nascidas da mesma Alma (*Enéadas* IV, 3). No tratado *Contra os gnósticos* (II, 9), defende a beleza do mundo e de sua alma contra quem despreza o cosmos e seu artífice, alvo que inclui o [[gnosticismo|gnosticismo]]. Proclo comentou o *Timeu* longamente, e Calcídio, no século IV, traduziu para o latim parte do diálogo com um comentário que foi, por séculos, a principal fonte do platonismo na Europa latina."],
+  ["Chartres e o Concílio de Sens","No século XII, Pedro Abelardo sugeriu que a alma do mundo de Platão era uma imagem velada (*involucrum*) do Espírito Santo, e Guilherme de Conches, mestre ligado a Chartres, considerou a mesma identificação nas glosas a Boécio e ao *Timeu*. Guilherme de Saint-Thierry denunciou ambos, e o Concílio de Sens, em 1141, condenou proposições de Abelardo, entre elas essa. Guilherme de Conches recuou na obra posterior, o *Dragmaticon*. Pouco depois, Bernardo Silvestre, na *Cosmographia* (c. 1147), encenou a criação com figuras alegóricas: Noys, a providência; Endelequia, a alma do mundo; Natureza; e Silva, a matéria. Tullio Gregory (1955) mostrou o lugar central da *anima mundi* nessa renovação do platonismo."],
+  ["Ficino, Bruno e Fludd","[[marsilio-ficino|Marsílio Ficino]], na *Teologia platônica* (1482) e sobretudo no terceiro livro do *De vita* (1489), pôs entre a alma do mundo e o corpo do mundo um *spiritus mundi*, quintessência sutil pela qual as influências celestes descem às coisas; o mago pode captá-lo combinando ervas, pedras, músicas e imagens afins a cada astro. [[giordano-bruno|Giordano Bruno]], no *De la causa, principio et uno* (1584), fez do intelecto universal a faculdade principal da alma do mundo e afirmou que tudo é animado. Robert Fludd, no *Utriusque cosmi historia* (1617), publicou a gravura de Johann Theodor de Bry em que a Natureza, mulher nua com o Sol no peito e a Lua no ventre, está presa por uma corrente à mão de Deus e prende com outra um macaco: a arte humana, “macaca da natureza”."],
+  ["Do romantismo à ecologia","Kepler, na *Harmonia do mundo* (1619), atribuiu uma alma à Terra para explicar meteoros e ritmos naturais. Os platônicos de Cambridge falaram de um “espírito da natureza”. Schelling publicou em 1798 *Von der Weltseele*, uma hipótese da física superior sobre o organismo universal, e Goethe escreveu o poema *Weltseele*. No século XX, o psicólogo James Hillman defendeu, num ensaio de 1982, o “retorno da alma ao mundo”, e a hipótese Gaia de James Lovelock, um modelo científico de autorregulação da Terra, foi muitas vezes lida, contra a intenção do autor, como versão moderna da *anima mundi*."],
+  ["Fatos, interpretações e crenças","Fatos: os textos de Platão, Plotino, Calcídio, Abelardo, Guilherme de Conches, Ficino, Bruno, Fludd e Schelling existem e tratam da alma do mundo; a condenação de Sens está documentada. Interpretações: desde a Antiguidade se discute se a criação da alma no *Timeu* é literal, como lia Aristóteles, ou uma exposição didática, como sustentava Xenócrates; historiadores como D. P. Walker (1958) mostraram que o *spiritus mundi* é a peça que torna coerente a magia natural do Renascimento. Crenças: que o mundo é literalmente vivo e consciente, que a magia age por meio do seu espírito e que a Terra é um ser divino pertencem às tradições filosóficas e religiosas que adotaram a ideia, não a um resultado demonstrado."]
+ ],
+ ver:["platao","neoplatonismo","plotino","microcosmo","marsilio-ficino","giordano-bruno"],
+ fontes:["Francis M. Cornford, *Plato’s Cosmology: The Timaeus of Plato*, 1937","Tullio Gregory, *Anima mundi: la filosofia di Guglielmo di Conches e la scuola di Chartres*, 1955","Peter Dronke, *Fabula: Explorations into the Uses of Myth in Medieval Platonism*, 1974","D. P. Walker, *Spiritual and Demonic Magic from Ficino to Campanella*, 1958","F. W. J. Schelling, *Von der Weltseele*, 1798","Joscelyn Godwin, *Robert Fludd: Hermetic Philosopher and Surveyor of Two Worlds*, 1979"]}
+  
   ],
 
   subcats: {
@@ -204,7 +244,10 @@ TEMPLO_AMPLIAR({
       {id:"numero", artigos:["hexagrama"]},
       {id:"amuletos", artigos:["ankh", "olho-de-horus"]},
       {id:"emblemas", nome:"Emblemas e selos", desc:"Sinais de deuses, autores e ordens, e o que se disse deles depois", artigos:["caduceu", "monada-hieroglifica", "rosa-cruz", "olho-da-providencia"]},
-      {id:"leituras", nome:"Letras, números e cartas", desc:"Artes de ler sentido em alfabetos, somas e baralhos", artigos:["gematria", "taro"]}
+      {id:"leituras", nome:"Letras, números e cartas", desc:"Artes de ler sentido em alfabetos, somas e baralhos", artigos:["gematria", "taro"]},
+    {"id":"numero","artigos":["vesica-piscis","quadratura-circulo"]},
+    {"id":"cosmos","artigos":["anima-mundi"]}
+  
     ]
   },
 
@@ -240,7 +283,17 @@ TEMPLO_AMPLIAR({
     [1946, "Jung comenta as gravuras do *Rosarium* em *A psicologia da transferência*", "rebis"],
     [1948, "A bandeira de Israel traz o hexagrama", "hexagrama"],
     [1964, "C. H. Josten publica a tradução inglesa anotada da *Monas hieroglyphica*", "monada-hieroglifica"],
-    [2002, "Jim Ritter mostra que as “frações do olho de Hórus” são uma construção moderna", "olho-de-horus"]
+    [2002, "Jim Ritter mostra que as “frações do olho de Hórus” são uma construção moderna", "olho-de-horus"],
+    [-300,"Euclides abre os *Elementos* construindo o triângulo equilátero com dois círculos: a *vesica piscis*","vesica-piscis"],
+    [1391,"Gabriele Stornaloco propõe o traçado *ad triangulum* para a catedral de Milão","vesica-piscis"],
+    [1919,"Frederick Bligh Bond desenha a tampa do Chalice Well, em Glastonbury, com a *vesica piscis*","vesica-piscis"],
+    [-414,"Em *As aves*, de Aristófanes, o astrônomo Méton promete “fazer o círculo quadrado”","quadratura-circulo"],
+    [1775,"A Academia de Ciências de Paris decide não examinar mais quadraturas do círculo","quadratura-circulo"],
+    [1882,"Lindemann prova que π é transcendente: a quadratura com régua e compasso é impossível","quadratura-circulo"],
+    [1141,"O Concílio de Sens condena Abelardo, que identificara a alma do mundo ao Espírito Santo","anima-mundi"],
+    [1617,"Fludd publica a gravura da Natureza acorrentada a Deus e à arte","anima-mundi"],
+    [1798,"Schelling publica *Von der Weltseele*","anima-mundi"]
+  
   ],
 
   curiosidades: {
@@ -255,7 +308,11 @@ TEMPLO_AMPLIAR({
     "rebis": [["No emblema XXXVIII da *Atalanta fugiens* (1617), Michael Maier escreve que o rebis nasce, como o Hermafrodito, de dois montes, o de Mercúrio e o de Vênus.", "Michael Maier, *Atalanta fugiens*, 1617"]],
     "gematria": [["Depois da morte de Agripina, circulou em Roma um verso grego mostrando que o nome de Nero tinha o mesmo valor numérico que “matou a própria mãe”.", "Suetônio, *Vida de Nero*, 39"]],
     "taro": [["Court de Gébelin “leu” o tarô como livro egípcio em 1781, quarenta e um anos antes de Champollion decifrar os hieróglifos.", "Ronald Decker, Thierry Depaulis e Michael Dummett, *A Wicked Pack of Cards*, 1996"]],
-    "microcosmo": [["O *Homem vitruviano* de Leonardo ilustra uma passagem de Vitrúvio segundo a qual o corpo bem proporcionado, de braços e pernas abertos, se inscreve no círculo e no quadrado.", "Vitrúvio, *De architectura*, III, 1"]]
+    "microcosmo": [["O *Homem vitruviano* de Leonardo ilustra uma passagem de Vitrúvio segundo a qual o corpo bem proporcionado, de braços e pernas abertos, se inscreve no círculo e no quadrado.", "Vitrúvio, *De architectura*, III, 1"]],
+    "vesica-piscis": [["153, o número de peixes da pesca milagrosa (João 21,11), é o denominador da fração 265/153 que Arquimedes usou como limite inferior de √3.","Thomas L. Heath, *The Works of Archimedes*, 1897"]],
+    "quadratura-circulo": [["Em 1897, a Câmara de Indiana aprovou um projeto de lei baseado numa falsa quadratura do círculo; o Senado o engavetou depois que um professor de matemática interveio.","Underwood Dudley, *Mathematical Cranks*, 1992"]],
+    "anima-mundi": [["Na gravura de Fludd (1617), a Natureza segura numa mão a corrente que a liga a Deus e, na outra, a que prende um macaco: a arte humana, “macaca da natureza”.","Joscelyn Godwin, *Robert Fludd*, 1979"]]
+  
   },
 
   quiz: [
@@ -274,7 +331,11 @@ TEMPLO_AMPLIAR({
     {q:"Onde está o primeiro registro seguro de cartas de trunfos (1442)?", o:["Ferrara","Marselha","Paris","Bolonha"], a:0, art:"taro"},
     {q:"Quem afirmou em 1781 que o tarô era um livro egípcio?", o:["Antoine Court de Gébelin","Éliphas Lévi","Etteilla","Papus"], a:0, art:"taro"},
     {q:"A quem se atribui a fórmula do homem como “pequeno cosmos”?", o:["Demócrito","Heráclito","Plotino","Paracelso"], a:0, art:"microcosmo"},
-    {q:"Em que ano o movimento sionista adotou a estrela de seis pontas?", o:["1897","1848","1917","1948"], a:0, art:"hexagrama"}
+    {q:"Em que ano o movimento sionista adotou a estrela de seis pontas?", o:["1897","1848","1917","1948"], a:0, art:"hexagrama"},
+    {"q":"Qual é a razão entre a altura e a largura da *vesica piscis*?","o":["√3","√2","O número de ouro","π"],"a":0,"art":"vesica-piscis"},
+    {"q":"Quem provou, em 1882, que a quadratura do círculo com régua e compasso é impossível?","o":["Ferdinand von Lindemann","Carl Friedrich Gauss","Leonhard Euler","Johann Lambert"],"a":0,"art":"quadratura-circulo"},
+    {"q":"Em que diálogo Platão descreve a alma do mundo?","o":["*Timeu*","*Fédon*","*Banquete*","*Mênon*"],"a":0,"art":"anima-mundi"}
+  
   ],
 
   lugares: [
@@ -296,7 +357,11 @@ TEMPLO_AMPLIAR({
     {id:"florenca", n:"Florença", lat:43.77, lon:11.26, ano:1525, art:["olho-da-providencia", "microcosmo"]},
     {id:"alexandria", n:"Alexandria", lat:31.2, lon:29.92, ano:391, art:["ankh"]},
     {id:"paris", n:"Paris", lat:48.86, lon:2.35, ano:1781, art:["taro"]},
-    {id:"londres", n:"Londres e Mortlake", lat:51.51, lon:-0.13, ano:1909, art:["taro"]}
+    {id:"londres", n:"Londres e Mortlake", lat:51.51, lon:-0.13, ano:1909, art:["taro"]},
+    {"id":"milao","art":["vesica-piscis"]},
+    {"id":"chalice-well","n":"Glastonbury (Chalice Well)","lat":51.14,"lon":-2.7,"ano":1919,"art":["vesica-piscis"],"nota":"Tampa do poço desenhada por Frederick Bligh Bond com a *vesica piscis*."},
+    {"id":"sens","n":"Sens","lat":48.2,"lon":3.28,"ano":1141,"art":["anima-mundi"],"nota":"Concílio que condenou proposições de Abelardo, entre elas a da alma do mundo como Espírito Santo."}
+  
   ],
 
   genealogia: {
@@ -305,7 +370,10 @@ TEMPLO_AMPLIAR({
       {id:"tria-prima", f:"Hermético e alquímico", ano:1531, t:"Tria prima"},
       {id:"rebis", f:"Hermético e alquímico", ano:1550, t:"Rebis"},
       {id:"monada-hieroglifica", f:"Renascimento", ano:1564, t:"Mônada hieroglífica"},
-      {id:"taro", f:"Ocultismo moderno", ano:1781, t:"Tarô ocultista"}
+      {id:"taro", f:"Ocultismo moderno", ano:1781, t:"Tarô ocultista"},
+    {"id":"anima-mundi","f":"Platonismo","ano":-360,"t":"Anima mundi"},
+    {"id":"quadratura-circulo","f":"Grécia e mistérios","ano":-440,"t":"Quadratura do círculo"}
+  
     ],
     arestas: [
       ["gematria", "cabala", "a soma das letras na exegese mística"],
@@ -319,7 +387,12 @@ TEMPLO_AMPLIAR({
       ["monada-hieroglifica", "fama-fraternitatis", "o mito rosa-cruz: o sinal nas *Núpcias químicas* (1616)"],
       ["cabala", "taro", "os 22 arcanos e as 22 letras"],
       ["eliphas-levi", "taro", "*Dogme et rituel*, 1854–1856"],
-      ["taro", "golden-dawn", "o sistema de correspondências"]
+      ["taro", "golden-dawn", "o sistema de correspondências"],
+    ["platao","anima-mundi","o *Timeu*"],
+    ["anima-mundi","neoplatonismo","a alma do todo em Plotino"],
+    ["anima-mundi","marsilio-ficino","o *spiritus mundi* do *De vita*"],
+    ["quadratura-circulo","atalanta-fugiens","o emblema XXI de Maier"]
+  
     ]
   },
 
@@ -356,5 +429,14 @@ TEMPLO_AMPLIAR({
     ["china", "China: o Taiji e os trigramas", ["taijitu", "bagua"]],
     ["geometria", "Número e geometria", ["pentaculo", "hexagrama-unicursal", "eneagrama"]],
     ["cabala", "Cabala e letras", ["tetragrammaton", "kamea-jupiter", "kamea-marte"]]
-  ]
+  ],
+  /* liga símbolos já descritos aos artigos novos (bagua e taijitu são descritos neste lote, por isso o I Ching se liga aqui) */
+  simbolosArtigos: {
+    "vesica-piscis": ["vesica-piscis"],
+    "quadratura-circulo": ["quadratura-circulo"],
+    "flor-da-vida": ["vesica-piscis"],
+    "bagua": ["i-ching"],
+    "taijitu": ["i-ching"]
+  }
+  
 });
